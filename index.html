@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือภาพซิมการ์ดในไทย (v2 — ล็อกกฎโอนชื่อเสร็จก่อนส่งมอบ 100%)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+    }
+    body {
+      font-family: "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .tree-node {
+      transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
+    }
+    .tree-node:active { transform: translateY(1px); }
+    .tree-node.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .node-dim { opacity: 0.34; }
+    .goal-btn.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      :root {
+        --background: #ffffff;
+        --card: #ffffff;
+        --content: #f8fafc;
+        --border: #cbd5e1;
+        --card-border: #e2e8f0;
+        --foreground: #18181b;
+        --muted-foreground: #52525b;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+        --link: #0284c7;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #18181b !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      section, header, .tree-node, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .overflow-x-auto {
+        overflow: visible !important;
+      }
+      table {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 11px !important;
+      }
+      th, td {
+        padding: 6px 8px !important;
+      }
+      .node-dim {
+        opacity: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- HERO: Visual 2-Box Quick Answer -->
+    <header class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1.5 min-w-0 flex-1">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[var(--content)] border border-[var(--success)] text-xs font-semibold text-[var(--success)]">
+            <span>✓ v2 · ล็อกกฎเหล็ก: จ่ายเงิน → โอนชื่อก่อน → ค่อยส่งมอบซิม (100%)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug">
+            ซิมการ์ดในไทยมีกี่แบบ? และเมื่อ "โอนชื่อก่อนเสมอ" ตัวไหนขายต่อได้จริง?
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            สัญลักษณ์ทั้งหน้า:
+            <span class="inline-flex items-center gap-1 ml-2 font-semibold text-[var(--success)]">● ✓ ทำได้ง่าย / เหมาะ</span>
+            <span class="inline-flex items-center gap-1 ml-2 font-semibold text-[var(--warning)]">● ! ทำได้แต่ติดเงื่อนไข</span>
+            <span class="inline-flex items-center gap-1 ml-2 font-semibold text-[var(--error)]">● ✕ ทำไม่ได้</span>
+          </p>
+        </div>
+        <div class="no-print flex flex-wrap items-center gap-2 shrink-0">
+          <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity">
+            ดาวน์โหลด PDF พร้อมพิมพ์ (A4 3 หน้า)
+          </a>
+          <a href="./venn.html" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors">
+            แผนภาพ Venn 3 วง
+          </a>
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer">
+            พิมพ์หน้านี้
+          </button>
+        </div>
+      </div>
+
+      <!-- Visual 3-block overview: Consumer SIM vs M2M/IoT SIM vs Unregistered Dealer SIM -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 flex items-center gap-4">
+          <div class="w-20 h-20 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 80 80" class="w-16 h-16" aria-hidden="true">
+              <rect x="21" y="10" width="38" height="60" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <rect x="26" y="18" width="28" height="40" rx="3" fill="#ffffff"/>
+              <rect x="31" y="25" width="18" height="10" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+              <circle cx="36" cy="30" r="2" fill="#16a34a"/>
+              <rect x="40" y="29" width="6" height="2" rx="1" fill="#16a34a"/>
+              <circle cx="40" cy="64" r="2.2" fill="#0284c7"/>
+              <circle cx="61" cy="20" r="11" fill="#16a34a"/>
+              <path d="M56 20.5l3.2 3.2 6.8-7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0 space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--link)]">1. ซิมมือถือปกติที่คนทั่วไปใช้</div>
+            <div class="text-base font-semibold leading-snug">Consumer SIM (บุคคลทั่วไป)</div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--success)] font-medium">✓ โทรได้</span>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--success)] font-medium">✓ รับ OTP FB/ธนาคาร</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 flex items-center gap-4">
+          <div class="w-20 h-20 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 80 80" class="w-16 h-16" aria-hidden="true">
+              <rect x="18" y="10" width="42" height="60" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2.5"/>
+              <rect x="24" y="17" width="22" height="30" rx="2.5" fill="#ffffff" stroke="#a78bfa" stroke-width="1.5"/>
+              <rect x="28" y="21" width="5" height="7" rx="1" fill="#38bdf8"/>
+              <rect x="36" y="21" width="5" height="7" rx="1" fill="#34d399"/>
+              <rect x="28" y="32" width="5" height="7" rx="1" fill="#fbbf24"/>
+              <rect x="36" y="32" width="5" height="7" rx="1" fill="#f472b6"/>
+              <rect x="49" y="22" width="7" height="10" rx="1.5" fill="#ddd6fe" stroke="#7c3aed" stroke-width="1.2"/>
+              <rect x="24" y="53" width="30" height="10" rx="2" fill="#e9d5ff" stroke="#7c3aed" stroke-width="1.5"/>
+              <circle cx="62" cy="20" r="11" fill="#dc2626"/>
+              <path d="M58 16l8 8M66 16l-8 8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0 space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--primary)]">2. ซิมที่ใส่ในตู้ Vending Machine</div>
+            <div class="text-base font-semibold leading-snug">M2M / IoT SIM (เครื่องจักร)</div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--success)] font-medium">✓ ต่อเน็ตตู้ 39–125฿/ด.</span>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--error)] font-medium">✕ โทร/OTP ไม่ได้</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--success)] p-4 flex items-center gap-4">
+          <div class="w-20 h-20 rounded-2xl bg-[var(--card)] border border-[var(--card-border)] flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 80 80" class="w-16 h-16" aria-hidden="true">
+              <rect x="20" y="10" width="40" height="60" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+              <rect x="27" y="25" width="26" height="28" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+              <rect x="33" y="32" width="14" height="14" rx="2" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5"/>
+              <line x1="33" y1="39" x2="47" y2="39" stroke="#16a34a" stroke-width="1.5"/>
+              <line x1="40" y1="32" x2="40" y2="46" stroke="#16a34a" stroke-width="1.5"/>
+              <circle cx="62" cy="20" r="11" fill="#16a34a"/>
+              <path d="M57 20.5l3.2 3.2 6.8-7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0 space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--success)]">3. ซิมเปล่าที่ยังไม่ลงทะเบียน</div>
+            <div class="text-base font-semibold leading-snug">Unregistered Dealer SIM (ซิมเปล่าดีลเลอร์)</div>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--success)] font-medium">✓ ขายต่อได้ถูกกฎ 100%</span>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] text-[var(--success)] font-medium">✓ ไม่ต้องเสียเวลาโอนชื่อ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+        <strong class="text-[var(--foreground)]">จำเพิ่มอีกนิด:</strong> ซิมแผ่น (<strong class="text-[var(--foreground)]">Physical SIM</strong>) กับ <strong class="text-[var(--foreground)]">eSIM</strong> เป็นแค่รูปทรงชิป ไม่ใช่ประเภทสัญญาหรือกฎหมาย
+      </div>
+    </header>
+
+    <!-- STEP 1: Your Locked Rule + 3 Real Bottlenecks Left -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="space-y-1.5">
+        <div class="step-badge">STEP 1 · กฎที่ล็อกไว้แล้ว 100%</div>
+        <h2 class="text-lg sm:text-xl font-semibold">เมื่อคุณ "จ่าย → โอนชื่อเสร็จก่อน → ค่อยส่งซิม" ทุกครั้ง</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">ความเสี่ยงคดีซิมม้าจากการโอนลอยถูกตัดออกแล้ว — ตอนนี้ให้ดูแค่ <strong>ด่านจริงที่เหลือ</strong> ด้านล่างครับ</p>
+      </div>
+
+      <!-- Locked 4-step Flow -->
+      <div class="rounded-xl bg-[var(--content)] border-2 border-[var(--success)] p-4 space-y-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-[var(--success)]">
+          <span id="lock-check"></span>
+          <span>ขั้นตอนมาตรฐานของคุณ (ตัดความเสี่ยงโอนลอย = 0%)</span>
+        </div>
+        <div id="locked-flow" class="flex flex-col md:flex-row md:items-center gap-2"></div>
+        <div class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)] flex items-center gap-2">
+          <span class="font-semibold text-[var(--error)]">✕ ไม่ทำเด็ดขาด:</span>
+          <span>ส่งซิมที่ยังเป็นชื่อเรา/บริษัทไปให้ลูกค้าก่อนเปลี่ยนชื่อ (เราตัดวิธีนี้ออกจากการวิเคราะห์แล้ว)</span>
+        </div>
+      </div>
+
+      <!-- 3 REAL remaining hurdles after Transfer-First is locked -->
+      <div class="space-y-2.5">
+        <div class="text-sm font-semibold">ดังนั้น สิ่งที่เหลือให้เช็กจริง ๆ มีแค่ 3 ข้อนี้:</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--error)] text-[var(--error)]">ด่านที่ 1</span>
+              <span class="text-sm font-semibold">โทร / OTP ได้ไหม?</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              ซิม <strong>M2M / IoT</strong> ที่ใส่ตู้ Vending มัก <strong>ปิดเสียงโทรและ SMS OTP</strong> — ต่อให้โอนชื่อเสร็จ ลูกค้าก็เอาไปสมัคร Facebook หรือแอปธนาคารไม่ได้
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--warning)] text-[var(--warning)]">ด่านที่ 2</span>
+              <span class="text-sm font-semibold">ติดสัญญา &amp; โอนยากไหม?</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              ซิม <strong>รายเดือน/นิติบุคคล</strong> มักติดสัญญา 12–24 เดือน ต้องรอครบสัญญาและใช้เอกสาร DBD ไปโอนที่ศูนย์ (เทียบกับซิมเปล่าที่ไม่ต้องโอนเลย)
+            </p>
+          </div>
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--warning)] text-[var(--warning)]">ด่านที่ 3</span>
+              <span class="text-sm font-semibold">กระทบฟลีตตู้ Vending ไหม?</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+              ถ้าใช้บัญชี <strong>บริษัทตู้ Vending</strong> เบิกซิมมาโอนขายให้คนนอกซ้ำ ๆ เสี่ยงผิดเงื่อนไขค่ายมือถือ (Anti-Resale) และกระทบซิมตู้จริงทั้งฟลีต
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Interactive Visual Family Tree (Updated for Transfer-First 100%) -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="space-y-1.5">
+        <div class="step-badge">STEP 2 · แผนผังต้นไม้</div>
+        <h2 class="text-lg sm:text-xl font-semibold">ซิมการ์ดในไทยมีทั้งหมดกี่ประเภท? (3 ตระกูล 7 แบบ + ซิมเปล่า)</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">สัญลักษณ์ขายต่อบนทุกการ์ดคำนวณภายใต้กฎ <strong>"โอนชื่อเสร็จก่อนส่งมอบ 100%"</strong> — คลิกการ์ดเพื่ออ่านรายละเอียด</p>
+      </div>
+
+      <!-- Goal Filter -->
+      <div id="goal-buttons" class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      <div id="goal-summary" class="no-print rounded-xl bg-[var(--content)] border border-[var(--card-border)] px-4 py-3 text-xs sm:text-sm leading-relaxed"></div>
+
+      <!-- Root + SVG Branch Arrows (Desktop) -->
+      <div class="flex flex-col items-center">
+        <div class="px-5 py-3 rounded-xl bg-[var(--content)] border-2 border-[var(--border)] text-center max-w-md w-full">
+          <div class="text-sm font-semibold">ซิมการ์ดทั้งหมดในประเทศไทย</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">แยก 3 กิ่งตาม "ใครเป็นคนใช้"</div>
+        </div>
+        <svg viewBox="0 0 900 48" class="hidden md:block w-full h-12" aria-hidden="true">
+          <line x1="450" y1="0" x2="450" y2="20" stroke="var(--border)" stroke-width="2"/>
+          <line x1="150" y1="20" x2="750" y2="20" stroke="var(--border)" stroke-width="2"/>
+          <line x1="150" y1="20" x2="150" y2="41" stroke="var(--border)" stroke-width="2"/>
+          <polygon points="144,39 156,39 150,47" fill="var(--border)"/>
+          <line x1="450" y1="20" x2="450" y2="41" stroke="var(--border)" stroke-width="2"/>
+          <polygon points="444,39 456,39 450,47" fill="var(--border)"/>
+          <line x1="750" y1="20" x2="750" y2="41" stroke="var(--border)" stroke-width="2"/>
+          <polygon points="744,39 756,39 750,47" fill="var(--border)"/>
+        </svg>
+      </div>
+
+      <!-- 3 Family Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+          <div class="flex items-center gap-3 pb-2.5 border-b border-[var(--card-border)]">
+            <svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0" aria-hidden="true">
+              <rect x="6" y="6" width="36" height="36" rx="10" fill="#e0f2fe"/>
+              <rect x="17" y="11" width="14" height="26" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+              <circle cx="24" cy="33" r="1.4" fill="#0284c7"/>
+            </svg>
+            <div>
+              <div class="text-xs font-semibold text-[var(--link)]">กิ่งที่ 1 · คนทั่วไป</div>
+              <div class="text-sm font-semibold">Consumer SIM</div>
+            </div>
+          </div>
+          <div id="branch-consumer" class="space-y-2.5"></div>
+        </div>
+
+        <div class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+          <div class="flex items-center gap-3 pb-2.5 border-b border-[var(--card-border)]">
+            <svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0" aria-hidden="true">
+              <rect x="6" y="6" width="36" height="36" rx="10" fill="#ede9fe"/>
+              <rect x="14" y="14" width="20" height="23" rx="2" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+              <rect x="18" y="19" width="4" height="4" rx="0.5" fill="#c4b5fd"/>
+              <rect x="26" y="19" width="4" height="4" rx="0.5" fill="#c4b5fd"/>
+              <rect x="18" y="26" width="4" height="4" rx="0.5" fill="#c4b5fd"/>
+              <rect x="26" y="26" width="4" height="4" rx="0.5" fill="#c4b5fd"/>
+              <rect x="22" y="32" width="4" height="5" fill="#7c3aed"/>
+            </svg>
+            <div>
+              <div class="text-xs font-semibold text-[var(--primary)]">กิ่งที่ 2 · บริษัท/องค์กร</div>
+              <div class="text-sm font-semibold">Corporate SIM</div>
+            </div>
+          </div>
+          <div id="branch-corporate" class="space-y-2.5"></div>
+        </div>
+
+        <div class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+          <div class="flex items-center gap-3 pb-2.5 border-b border-[var(--card-border)]">
+            <svg viewBox="0 0 48 48" class="w-10 h-10 shrink-0" aria-hidden="true">
+              <rect x="6" y="6" width="36" height="36" rx="10" fill="#dcfce7"/>
+              <rect x="15" y="12" width="18" height="24" rx="3" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+              <rect x="19" y="16" width="10" height="10" rx="1.5" fill="#bbf7d0"/>
+              <rect x="19" y="30" width="10" height="3" rx="1" fill="#16a34a"/>
+            </svg>
+            <div>
+              <div class="text-xs font-semibold text-[var(--success)]">กิ่งที่ 3 · เครื่องจักร/ตู้</div>
+              <div class="text-sm font-semibold">M2M &amp; IoT SIM</div>
+            </div>
+          </div>
+          <div id="branch-machine" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Wholesale Unregistered Stock (Easiest Route) -->
+      <div class="rounded-2xl bg-[var(--content)] border-2 border-dashed border-[var(--success)] p-4 space-y-2.5">
+        <div class="flex items-center gap-2 text-xs font-semibold text-[var(--success)]">
+          <span id="blank-check"></span>
+          <span>ทางที่ง่ายกว่าการซื้อมาลงชื่อเราแล้วไปโอน: ซิมเปล่าที่ยังไม่ลงทะเบียน</span>
+        </div>
+        <div id="branch-special" class="grid grid-cols-1 gap-3"></div>
+      </div>
+
+      <!-- Visual Detail Inspector -->
+      <div id="node-detail" class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-5 space-y-4"></div>
+    </section>
+
+    <!-- STEP 3: Visual Icon Matrix (✓ / ! / ✕) -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="space-y-1.5">
+        <div class="step-badge">STEP 3 · ตารางสรุป</div>
+        <h2 class="text-lg sm:text-xl font-semibold">ตาราง ✓ / ! / ✕ (ภายใต้กฎโอนชื่อก่อนส่งมอบ 100%)</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">กดแถวไหนก็ได้เพื่อเด้งไปดูรายละเอียดซิมนั้นใน STEP 2</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--card-border)]">
+        <table class="w-full min-w-[740px] text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[var(--content)] border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+              <th class="py-3 px-3.5 font-medium">ประเภทซิม</th>
+              <th class="py-3 px-2.5 font-medium text-center">โทรได้</th>
+              <th class="py-3 px-2.5 font-medium text-center">OTP FB/ธนาคาร</th>
+              <th class="py-3 px-2.5 font-medium text-center">ใส่ตู้ Vending</th>
+              <th class="py-3 px-2.5 font-medium text-center">โอนขายเบอร์มงคล</th>
+              <th class="py-3 px-3.5 font-medium">ติดคอขวดอะไรจริง ๆ</th>
+            </tr>
+          </thead>
+          <tbody id="comparison-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 4: Visual 2-Bag Action Plan -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="space-y-1.5">
+        <div class="step-badge">STEP 4 · แยก 2 กระเป๋า</div>
+        <h2 class="text-lg sm:text-xl font-semibold">สรุปสั้นที่สุด: แผนที่คุ้มและไม่เจ็บตัว</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span id="bag-ok"></span>
+            <h3 class="text-base font-semibold">ควรทำ (✓)</h3>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-start gap-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] p-3">
+              <span class="text-[var(--success)] font-bold shrink-0">✓</span>
+              <span><strong>ตู้ Vending:</strong> ใส่ <strong>M2M / IoT SIM</strong> (~39–125฿/เดือน) ถูกที่สุด คุมทุกตู้ผ่าน Portal</span>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] p-3">
+              <span class="text-[var(--success)] font-bold shrink-0">✓</span>
+              <span><strong>เบอร์มงคล:</strong> ถ้าทำประจำ ใช้ <strong>ซิมเปล่าที่ยังไม่ลงทะเบียน</strong> (ไม่ต้องไปโอนชื่อที่ศูนย์) หรือแยกทำนายหน้าจับคู่เบอร์</span>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] p-3">
+              <span class="text-[var(--success)] font-bold shrink-0">✓</span>
+              <span><strong>กรณีมีซิมชื่อเราอยู่แล้วและโอนก่อน 100%:</strong> เช็กก่อนว่าไม่ใช่ M2M/IoT, ครบสัญญาแล้ว, และโอนชื่อเสร็จก่อนยื่นซิม</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span id="bag-no"></span>
+            <h3 class="text-base font-semibold">ไม่ต้องยุ่ง / ไม่คุ้ม (✕)</h3>
+          </div>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-start gap-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] p-3">
+              <span class="text-[var(--error)] font-bold shrink-0">✕</span>
+              <span><strong>M2M / IoT ขายเบอร์มงคล:</strong> โทรและรับ OTP Facebook/ธนาคารไม่ได้ ต่อให้โอนชื่อเสร็จก็ใช้แทนมือถือปกติไม่ได้</span>
+            </div>
+            <div class="flex items-start gap-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] p-3">
+              <span class="text-[var(--error)] font-bold shrink-0">✕</span>
+              <span><strong>เบิกซิมบริษัทตู้ Vending มาโอนขายประจำ:</strong> เสี่ยงผิดข้อห้าม Anti-Resale กระทบซิมตู้ที่กำลังทำเงินทั้งฟลีต + ต้นทุนเอกสารสูง</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-2">
+      หมายเหตุ: ภาพประกอบทั้งหมดเป็น SVG ในตัวไฟล์เพื่อโหลดเร็วและแสดงผลคมชัดทุกหน้าจอ (โหลดเร็วและพิมพ์เป็น A4 ได้คมชัด) · อ้างอิงประกาศ กสทช. และเงื่อนไข AIS Business / True Business / dtac / NT ณ 31 ธ.ค. 2569
+    </footer>
+  </div>
+
+  <script>
+    function statusCircle(kind, size = 20) {
+      if (kind === 'yes') {
+        return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" class="shrink-0" aria-label="ได้">
+          <circle cx="12" cy="12" r="11" fill="#16a34a"/>
+          <path d="M7.2 12.4l3.1 3.1 6.5-6.8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (kind === 'cond') {
+        return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" class="shrink-0" aria-label="มีเงื่อนไข">
+          <circle cx="12" cy="12" r="11" fill="#d97706"/>
+          <rect x="10.8" y="6.2" width="2.4" height="7.6" rx="1.2" fill="#ffffff"/>
+          <circle cx="12" cy="17.2" r="1.5" fill="#ffffff"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" class="shrink-0" aria-label="ไม่ได้">
+        <circle cx="12" cy="12" r="11" fill="#dc2626"/>
+        <path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function simSvg(kind) {
+      const svgs = {
+        pay: `<svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0" aria-hidden="true">
+          <rect x="12" y="16" width="40" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+          <path d="M32 27v10M29 29.5c0-1.4 1.3-2.2 3-2.2s3 .8 3 2.1c0 1.5-1.5 2-3 2.4-1.6.4-3 1-3 2.4 0 1.4 1.3 2.2 3 2.2s3-.8 3-2.1" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`,
+        shop: `<svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0" aria-hidden="true">
+          <path d="M12 26l5-14h30l5 14v4c0 4-3 7-7 7s-6-2-6-5c0 3-3 5-7 5s-7-2-7-5c0 3-2 5-6 5s-7-3-7-7v-4z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <rect x="17" y="37" width="30" height="19" rx="2" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+          <rect x="27" y="44" width="10" height="12" fill="#bae6fd"/>
+        </svg>`,
+        kyc: `<svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0" aria-hidden="true">
+          <circle cx="32" cy="24" r="9" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+          <path d="M16 50c0-8 7-13 16-13s16 5 16 13" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+          <path d="M12 22v-8h8M44 14h8v8M12 42v8h8M44 50h8v-8" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`,
+        hand: `<svg viewBox="0 0 64 64" class="w-11 h-11 shrink-0" aria-hidden="true">
+          <rect x="12" y="18" width="22" height="28" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <path d="M36 32h16m0 0l-5-5m5 5l-5 5" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        blank: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0" aria-hidden="true">
+          <rect x="16" y="8" width="32" height="48" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+          <rect x="24" y="23" width="16" height="18" rx="2" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+          <line x1="28" y1="29" x2="36" y2="29" stroke="#16a34a" stroke-width="1.8"/>
+          <line x1="28" y1="35" x2="36" y2="35" stroke="#16a34a" stroke-width="1.8"/>
+        </svg>`,
+        phone: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0" aria-hidden="true">
+          <rect x="18" y="8" width="28" height="48" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+          <rect x="23" y="15" width="18" height="30" rx="2" fill="#ffffff"/>
+          <circle cx="32" cy="50" r="2" fill="#0284c7"/>
+        </svg>`,
+        building: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0" aria-hidden="true">
+          <rect x="16" y="12" width="32" height="42" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2"/>
+          <rect x="23" y="20" width="6" height="6" rx="1" fill="#ffffff"/>
+          <rect x="35" y="20" width="6" height="6" rx="1" fill="#ffffff"/>
+          <rect x="23" y="31" width="6" height="6" rx="1" fill="#ffffff"/>
+          <rect x="35" y="31" width="6" height="6" rx="1" fill="#ffffff"/>
+          <rect x="28" y="43" width="8" height="11" fill="#7c3aed"/>
+        </svg>`,
+        vending: `<svg viewBox="0 0 64 64" class="w-12 h-12 shrink-0" aria-hidden="true">
+          <rect x="15" y="8" width="34" height="48" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2.2"/>
+          <rect x="20" y="14" width="18" height="24" rx="2" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+          <rect x="41" y="18" width="5" height="9" rx="1" fill="#86efac"/>
+          <rect x="20" y="43" width="24" height="8" rx="1.5" fill="#bbf7d0"/>
+        </svg>`
+      };
+      return svgs[kind] || svgs.blank;
+    }
+
+    function arrowHtml() {
+      return `
+        <div class="hidden md:flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 28 24" class="w-6 h-5">
+            <line x1="2" y1="12" x2="21" y2="12" stroke="var(--muted-foreground)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 6l8 6-8 6" fill="none" stroke="var(--muted-foreground)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex md:hidden items-center justify-center" aria-hidden="true">
+          <svg viewBox="0 0 24 22" class="w-5 h-4">
+            <line x1="12" y1="2" x2="12" y2="16" stroke="var(--muted-foreground)" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M6 12l6 7 6-7" fill="none" stroke="var(--muted-foreground)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderLockedFlow() {
+      const steps = [
+        { icon: 'pay', title: '1. ลูกค้าจ่ายเงิน', sub: 'ตกลงราคาเบอร์สวย' },
+        { icon: 'shop', title: '2. โอนชื่อให้เสร็จก่อน', sub: 'ที่ศูนย์ / แอปค่าย' },
+        { icon: 'kyc', title: '3. ชื่อเปลี่ยนเป็นลูกค้า', sub: 'ตัดชื่อเราออก 100%' },
+        { icon: 'hand', title: '4. ส่งมอบซิม', sub: 'ไม่เสี่ยงซิมม้าแล้ว!' }
+      ];
+      document.getElementById('locked-flow').innerHTML = steps.map((st, idx) => `
+        <div class="flex-1 rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3 flex items-center gap-2.5 min-w-0">
+          ${simSvg(st.icon)}
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-semibold leading-snug">${st.title}</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug">${st.sub}</div>
+          </div>
+        </div>
+        ${idx < steps.length - 1 ? arrowHtml() : ''}
+      `).join('');
+    }
+
+    const SIMS = [
+      {
+        id: 'prepaid',
+        branch: 'consumer',
+        icon: 'phone',
+        name: 'ซิมเติมเงินทั่วไป',
+        en: 'Consumer Prepaid',
+        short: 'ซิม 7-Eleven · เติมเงินเลี้ยงวัน',
+        what: 'ซิมมือถือปกติที่ใช้โทรออกและสมัคร Facebook / แอปธนาคารได้',
+        caps: { voice: 'yes', otp: 'yes', vending: 'cond', resale: 'cond' },
+        bottleneck: 'โอนผ่านแอป True/dtac หรือศูนย์ AIS/NT ได้ แต่ติดโควตา 5 ซิม/ค่ายถ้าถือเยอะ',
+        billing: 'หน้าซิม ~49–50฿ · เลี้ยงวัน ~10฿/เดือน',
+        legal: 'เมื่อโอนชื่อก่อนส่งมอบ 100% จะไม่ติดคดีซิมม้า แต่ยังติดเกณฑ์ถือครอง 6–100 ซิมของ กสทช. และข้อห้ามค่ายกรณีซื้อมาค้ากำไรในชื่อตนเอง',
+        vendingOutcome: 'ไม่คุ้ม — ต้องคอยเติมเงินเลี้ยงวันเอง',
+        luckyOutcome: 'โอนขายได้ (True/dtac ผ่านแอปง่ายกว่า) · ถ้าทำประจำใช้ "ซิมเปล่า" สะดวกกว่ามาก',
+        goals: ['personal', 'lucky']
+      },
+      {
+        id: 'postpaid',
+        branch: 'consumer',
+        icon: 'phone',
+        name: 'ซิมรายเดือนทั่วไป',
+        en: 'Consumer Postpaid',
+        short: 'จ่ายบิลสิ้นเดือน · แหล่งเบอร์ VIP',
+        what: 'ซิมมือถือปกติแบบจ่ายทีหลัง ค่ายมักเก็บเบอร์สวย 777/789 ไว้ขายพร้อมสัญญา',
+        caps: { voice: 'yes', otp: 'yes', vending: 'no', resale: 'cond' },
+        bottleneck: 'ติดสัญญา 12 เดือน + ต้องไปโอนที่ศูนย์เท่านั้น',
+        billing: '~299–1,199+฿/เดือน · มักติดสัญญา 12 เดือน',
+        legal: 'โอนเปลี่ยนชื่อได้หลังครบสัญญาและจ่ายยอดค้างหมดแล้วที่ศูนย์บริการเท่านั้น',
+        vendingOutcome: 'ไม่ควร — แพงเกินความจำเป็นสำหรับตู้ Vending',
+        luckyOutcome: 'โอนขายได้เมื่อครบสัญญา แต่ต้นทุนรอครบสัญญาสูง',
+        goals: ['personal']
+      },
+      {
+        id: 'tourist',
+        branch: 'consumer',
+        icon: 'phone',
+        name: 'ซิมนักท่องเที่ยว',
+        en: 'Tourist SIM',
+        short: 'พาสปอร์ตต่างชาติ · สูงสุด 60 วัน',
+        what: 'ซิมระยะสั้นสำหรับชาวต่างชาติที่มาเที่ยวไทย เติมเงินต่ออายุไม่ได้',
+        caps: { voice: 'yes', otp: 'cond', vending: 'no', resale: 'no' },
+        bottleneck: 'หมดอายุอัตโนมัติใน 60 วัน · ผูกพาสปอร์ตต่างชาติ',
+        billing: 'จ่ายเหมา 7–30 วัน (อายุสูงสุด 60 วัน)',
+        legal: 'กสทช. จำกัด 3 ซิมต่อ 1 พาสปอร์ตต่อค่าย · ใช้พาสปอร์ตตัวจริง',
+        vendingOutcome: 'ไม่ได้ — หมดอายุใน 60 วัน',
+        luckyOutcome: 'ไม่ได้ — ไม่เหมาะเป็นเบอร์ประจำตัว',
+        goals: []
+      },
+      {
+        id: 'corp_postpaid',
+        branch: 'corporate',
+        icon: 'building',
+        name: 'ซิมรายเดือนนิติบุคคล',
+        en: 'Corporate Postpaid',
+        short: 'ชื่อบริษัท · สัญญา 12–24 เดือน',
+        what: 'โทรและรับ OTP ได้เหมือนซิมคนทั่วไป แต่ออกบิลในชื่อบริษัท',
+        caps: { voice: 'yes', otp: 'yes', vending: 'cond', resale: 'cond' },
+        bottleneck: 'ติดสัญญา 12–24 ด. + เอกสาร DBD + เสี่ยงกระทบฟลีตตู้',
+        billing: 'บิลองค์กรรายเดือน · สัญญา 12–24 เดือน',
+        legal: 'โอนก่อนส่งมอบตัดความเสี่ยงซิมม้าได้จริง — เหลือแค่ตรวจสัญญา Anti-Resale, DBD ข้อ 3, VAT 7% และความเสี่ยงกระทบซิมในตู้ Vending ทั้งฟลีต',
+        vendingOutcome: 'ใช้ได้แต่แพงกว่าซิม M2M/IoT',
+        luckyOutcome: 'ทำได้แบบมีเงื่อนไขสูง (ต้องครบสัญญา + ใช้เอกสาร DBD ไปศูนย์ + ระวังโดนแบนบัญชีบริษัทตู้)',
+        goals: ['personal']
+      },
+      {
+        id: 'corp_prepaid',
+        branch: 'corporate',
+        icon: 'building',
+        name: 'ซิมเติมเงินนิติบุคคล',
+        en: 'Corporate Prepaid',
+        short: 'ชื่อบริษัท · ไม่ติดสัญญา 12 ด.',
+        what: 'ซิมเติมเงินที่จดในชื่อบริษัท ไม่มีสัญญาผูกมัดรายเดือนยาว',
+        caps: { voice: 'yes', otp: 'yes', vending: 'cond', resale: 'cond' },
+        bottleneck: 'ใช้เอกสาร DBD โอนที่ศูนย์ + โอกาสเจอเบอร์สวย ~6%',
+        billing: 'เติมเงินเลี้ยงวัน ~10฿/เดือน',
+        legal: 'โอนก่อนส่งมอบตัดความเสี่ยงซิมม้าได้ แต่ยังต้องใช้เอกสารบริษัทไปโอนที่ศูนย์และระวังเงื่อนไข Anti-Resale',
+        vendingOutcome: 'พอใช้ได้แต่คุมยากกว่า Portal ของ M2M',
+        luckyOutcome: 'ทำได้ง่ายกว่า Postpaid (ไม่ติดสัญญา) แต่โอกาสเจอเบอร์สวยในกล่องสุ่มต่ำ (~3/50) และยังต้องไปโอนที่ศูนย์',
+        goals: ['lucky']
+      },
+      {
+        id: 'm2m',
+        branch: 'machine',
+        icon: 'vending',
+        name: 'ซิม M2M (เครื่องต่อเครื่อง)',
+        en: 'M2M SIM',
+        short: 'ใส่ตู้ Vending · ปิดโทร & OTP',
+        what: 'ซิมเฉพาะทางให้ตู้ Vending คุยกับเซิร์ฟเวอร์/รับ QR PromptPay — ปิดเสียงโทรและ SMS OTP',
+        caps: { voice: 'no', otp: 'no', vending: 'yes', resale: 'no' },
+        bottleneck: 'ปิดโทร & SMS OTP ตั้งแต่ต้น แปลงเป็นเบอร์มือถือไม่ได้',
+        billing: 'True Business M2M ~39–229฿/เดือน (สัญญา 12–24 ด.)',
+        legal: 'แม้โอนชื่อเสร็จก็ยังโทรและรับ OTP Facebook/ธนาคารไม่ได้ จึงขายเป็นเบอร์มงคลไม่ได้',
+        vendingOutcome: 'เหมาะที่สุด! ถูก ประหยัด ปลอดภัย คุมทุกตู้ผ่านเว็บได้',
+        luckyOutcome: 'ไม่ได้ — ใช้แทนเบอร์มือถือปกติของลูกค้าไม่ได้',
+        goals: ['vending']
+      },
+      {
+        id: 'iot',
+        branch: 'machine',
+        icon: 'vending',
+        name: 'ซิม IoT / Gadget SIM',
+        en: 'IoT / Gadget SIM',
+        short: 'ต่อคลาวด์/กล้อง/จอตู้ · รายปี',
+        what: 'ใช้ต่อคลาวด์ กล้องวงจรปิด หรือจอโฆษณาบนตู้ Vending',
+        caps: { voice: 'no', otp: 'no', vending: 'yes', resale: 'no' },
+        bottleneck: 'เน้นเน็ตอุปกรณ์ คัดเบอร์สวยไม่ได้ โปรรายปีอาจหลุด',
+        billing: 'AIS Gadget SIM ~1,500฿/ปี (~125฿/เดือน)',
+        legal: 'รุ่นองค์กรปิดการโทร/OTP · Gadget SIM โปรรายปีอาจหลุดเมื่อเปลี่ยนเจ้าของ',
+        vendingOutcome: 'เหมาะกับตู้ที่มีจอโฆษณา/กล้อง/แดชบอร์ดคลาวด์',
+        luckyOutcome: 'ไม่ได้ — ออกแบบสำหรับอุปกรณ์ไม่ใช่โทรศัพท์คน',
+        goals: ['vending']
+      },
+      {
+        id: 'dealer_blank',
+        branch: 'special',
+        icon: 'blank',
+        name: 'ซิมเปล่าที่ยังไม่ลงทะเบียน (สต็อกตัวแทน / ดีลเลอร์)',
+        en: 'Unregistered Dealer SIM Stock',
+        short: 'ยังไม่ติดชื่อใคร · ไม่ต้องเสียเวลาไปโอนชื่อที่ศูนย์ · แยกขาดจากบัญชีตู้ Vending',
+        what: 'ซิมมือถือบุคคลทั่วไปที่ยังไม่เปิดใช้งาน — ลูกค้าจ่ายเงินปุ๊บ ลงทะเบียนเป็นชื่อลูกค้าเป็นชื่อแรกเลย ไม่ต้องนัดไปโอนชื่อและไม่เสี่ยงกระทบตู้ Vending',
+        caps: { voice: 'yes', otp: 'yes', vending: 'no', resale: 'yes' },
+        bottleneck: 'ไม่มีคอขวดโอนชื่อ (ระวังแค่วันหมดอายุหน้าซอง)',
+        billing: 'จ่ายต้นทุนคัดเบอร์ครั้งเดียว (ไม่เสียค่าเลี้ยงวัน)',
+        legal: 'ไม่นับโควตา 5 ซิมของร้าน · ปลอดภัย 100% ทั้งกฎหมายและบัญชีบริษัทตู้ Vending',
+        vendingOutcome: 'ไม่ใช้กับตู้ (ตู้ใช้ M2M / IoT)',
+        luckyOutcome: 'แนะนำที่สุด! ง่ายกว่า รวดเร็วกว่า และปลอดภัยต่อฟลีตตู้ที่สุด',
+        goals: ['lucky']
+      }
+    ];
+
+    const GOALS = [
+      { id: 'all', label: 'ดูทั้งหมด (ทุกกิ่ง)', msg: 'ภายใต้กฎ <strong>"โอนชื่อก่อนส่งมอบ 100%"</strong> — ดูช่อง <strong>ขาย</strong> บนการ์ดได้เลยว่าอันไหน ✓ ได้เลย / ! มีเงื่อนไข / ✕ ไม่ได้' },
+      { id: 'personal', label: 'โทร + สมัคร FB / OTP', msg: '<strong>ควรใช้:</strong> Consumer SIM หรือ Corporate Postpaid · <strong style="color:var(--error)">ห้ามเลือก:</strong> M2M และ IoT เพราะปิดโทร &amp; OTP' },
+      { id: 'vending', label: 'ใส่ตู้ Vending Machine', msg: '<strong>ควรใช้:</strong> M2M (~39–229฿/ด.) หรือ IoT / Gadget SIM (~125฿/ด.) · ถูกและคุมง่ายที่สุด' },
+      { id: 'lucky', label: 'ขายต่อเบอร์มงคล', msg: '<strong>ดีที่สุด (✓):</strong> ซิมเปล่าที่ยังไม่ลงทะเบียน · <strong>ทำได้แต่ติดเงื่อนไข (!):</strong> Prepaid/Corporate Prepaid ที่โอนก่อนส่งมอบ · <strong style="color:var(--error)">ไม่ได้ (✕):</strong> M2M / IoT' }
+    ];
+
+    let activeGoal = 'all';
+    let activeNodeId = 'corp_postpaid';
+
+    function miniCap(kind, label) {
+      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--card-border)] text-xs whitespace-nowrap">
+        ${statusCircle(kind, 13)}<span>${label}</span>
+      </span>`;
+    }
+
+    function renderGoals() {
+      const wrap = document.getElementById('goal-buttons');
+      wrap.innerHTML = GOALS.map(g => `
+        <button type="button" data-goal="${g.id}"
+          class="goal-btn ${g.id === activeGoal ? 'active' : 'bg-[var(--content)] text-[var(--foreground)]'} min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[var(--card-border)] text-xs sm:text-sm font-semibold text-left cursor-pointer transition-colors">
+          ${g.label}
+        </button>
+      `).join('');
+
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeGoal = btn.dataset.goal;
+          renderGoals();
+          renderTree();
+          if (activeGoal === 'vending' && !['m2m', 'iot'].includes(activeNodeId)) selectNode('m2m');
+          else if (activeGoal === 'lucky' && activeNodeId !== 'dealer_blank') selectNode('dealer_blank');
+          else if (activeGoal === 'personal' && !['prepaid', 'postpaid', 'corp_postpaid'].includes(activeNodeId)) selectNode('prepaid');
+        });
+      });
+
+      document.getElementById('goal-summary').innerHTML = GOALS.find(g => g.id === activeGoal).msg;
+    }
+
+    function nodeCard(s) {
+      const dim = activeGoal !== 'all' && !s.goals.includes(activeGoal);
+      const selected = s.id === activeNodeId;
+      return `
+        <button type="button" data-node="${s.id}"
+          class="tree-node ${selected ? 'active' : ''} ${dim ? 'node-dim' : ''} w-full text-left rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3 space-y-2 cursor-pointer hover:border-[var(--border)]">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold leading-snug">${s.name}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${s.en}</div>
+            </div>
+            ${statusCircle(s.caps.resale, 20)}
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-snug">${s.short}</div>
+          <div class="flex flex-wrap gap-1 pt-1 border-t border-[var(--card-border)]">
+            ${miniCap(s.caps.voice, 'โทร')}
+            ${miniCap(s.caps.otp, 'OTP')}
+            ${miniCap(s.caps.vending, 'ตู้')}
+            ${miniCap(s.caps.resale, 'ขาย')}
+          </div>
+        </button>
+      `;
+    }
+
+    function renderTree() {
+      document.getElementById('branch-consumer').innerHTML = SIMS.filter(s => s.branch === 'consumer').map(nodeCard).join('');
+      document.getElementById('branch-corporate').innerHTML = SIMS.filter(s => s.branch === 'corporate').map(nodeCard).join('');
+      document.getElementById('branch-machine').innerHTML = SIMS.filter(s => s.branch === 'machine').map(nodeCard).join('');
+      document.getElementById('branch-special').innerHTML = SIMS.filter(s => s.branch === 'special').map(nodeCard).join('');
+
+      document.querySelectorAll('.tree-node').forEach(btn => {
+        btn.addEventListener('click', () => selectNode(btn.dataset.node));
+      });
+    }
+
+    function selectNode(id) {
+      activeNodeId = id;
+      renderTree();
+      const s = SIMS.find(x => x.id === id);
+
+      document.getElementById('node-detail').innerHTML = `
+        <div class="flex flex-wrap items-center gap-4 pb-3.5 border-b border-[var(--card-border)]">
+          ${simSvg(s.icon)}
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <div class="text-xs text-[var(--muted-foreground)]">กำลังดูรายละเอียด · ${s.en}</div>
+            <h3 class="text-lg font-semibold leading-snug">${s.name}</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${s.what}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 flex items-start gap-2.5">
+            ${statusCircle(s.caps.vending, 22)}
+            <div class="text-xs sm:text-sm">
+              <div class="font-semibold">ถ้าเอาไปใส่ตู้ Vending →</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${s.vendingOutcome}</div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 flex items-start gap-2.5">
+            ${statusCircle(s.caps.resale, 22)}
+            <div class="text-xs sm:text-sm">
+              <div class="font-semibold">ถ้าโอนขายเบอร์มงคล (โอนก่อน 100%) →</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5 leading-relaxed">${s.luckyOutcome}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5">
+            <div class="text-xs font-semibold text-[var(--foreground)]">ค่าใช้จ่ายคร่าว ๆ</div>
+            <div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">${s.billing}</div>
+          </div>
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5">
+            <div class="text-xs font-semibold text-[var(--foreground)]">ด่านจริงที่ต้องรู้</div>
+            <div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">${s.legal}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function iconCell(kind, txt) {
+      return `<div class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">${statusCircle(kind, 18)}<span class="text-xs">${txt}</span></div>`;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('comparison-tbody');
+      tbody.innerHTML = SIMS.map(s => `
+        <tr class="hover:bg-[var(--content)] transition-colors cursor-pointer" data-row="${s.id}">
+          <td class="py-3 px-3.5">
+            <div class="font-semibold text-[var(--foreground)]">${s.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${s.en}</div>
+          </td>
+          <td class="py-3 px-2.5 text-center">${iconCell(s.caps.voice, s.caps.voice === 'yes' ? 'ได้' : s.caps.voice === 'cond' ? 'จำกัด' : 'ไม่ได้')}</td>
+          <td class="py-3 px-2.5 text-center">${iconCell(s.caps.otp, s.caps.otp === 'yes' ? 'ได้' : s.caps.otp === 'cond' ? 'ชั่วคราว' : 'ไม่ได้')}</td>
+          <td class="py-3 px-2.5 text-center">${iconCell(s.caps.vending, s.caps.vending === 'yes' ? 'เหมาะ' : s.caps.vending === 'cond' ? 'ไม่คุ้ม' : 'ไม่ใช้')}</td>
+          <td class="py-3 px-2.5 text-center">${iconCell(s.caps.resale, s.caps.resale === 'yes' ? 'ได้ง่าย' : s.caps.resale === 'cond' ? 'มีเงื่อนไข' : 'ไม่ได้')}</td>
+          <td class="py-3 px-3.5 text-xs text-[var(--muted-foreground)]">${s.bottleneck}</td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('tr').forEach(tr => {
+        tr.addEventListener('click', () => {
+          selectNode(tr.dataset.row);
+          document.getElementById('node-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+
+    document.getElementById('lock-check').innerHTML = statusCircle('yes', 18);
+    document.getElementById('blank-check').innerHTML = statusCircle('yes', 18);
+    document.getElementById('bag-ok').innerHTML = statusCircle('yes', 28);
+    document.getElementById('bag-no').innerHTML = statusCircle('no', 28);
+
+    renderLockedFlow();
+    renderGoals();
+    renderTree();
+    selectNode('corp_postpaid');
+    renderTable();
+  </script>
+</body>
+</html>

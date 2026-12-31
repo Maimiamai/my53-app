@@ -1,0 +1,17 @@
+# Durable Decisions — `MY53` (`work.miary.uk`)
+
+## 2026-12-31 — Assign project code `MY53` (skip `MY52`)
+- **Decision:** Register this project as `MY53` (`Maimiamai/my53-app`, public) targeting `https://work.miary.uk/`.
+- **Reason:** `Maimiamai/miary-home` `main` (`6191fb49`) listed projects up to `MY51`, and open PR #182 (`chatgpt/my52-affluent-routines`) had already claimed `MY52`. `work.miary.uk` did not appear in `data/catalog.json` (only `rf-work.miary.uk` under `MY48`).
+
+## 2026-12-31 — Lock 100% Transfer-First Operating Rule
+- **Decision:** Treat `customer pays -> complete ownership transfer -> hand over SIM` as a mandatory baseline across all guides and diagrams (excluding unregistered-SIM sales, which assign the buyer as the first registered owner directly).
+- **Reason:** Mia confirmed she will never ship or hand over a SIM still registered under her personal or company name. Under this rule, the key remaining differentiators are (1) whether the SIM supports voice and bank/social OTP (`Consumer`/`Corporate Postpaid` yes vs `M2M`/`IoT` no), (2) contract lock-in (12–24 months) and shop transfer paperwork, and (3) anti-resale fleet contagion risk to the vending-machine corporate telecom account.
+
+## 2026-12-31 — Show 3 Top-Level SIM Groups in Hero & Pre-Rendered A4 PDF
+- **Decision:** Present `Consumer SIM`, `M2M / IoT SIM`, and `Unregistered Dealer SIM` together at the top of `index.html`, and ship a pre-rendered 3-page A4 Portrait PDF (`sim_types_guide_th.pdf`) generated cleanly via headless Chrome.
+- **Reason:** Browser print alignment of responsive Tailwind grids can vary across viewers; shipping a verified static A4 PDF guarantees consistent layout for printing.
+
+## 2026-12-31 — Public Static Repo + GitHub Pages Preview During Cloudflare MCP Block
+- **Decision:** Publish `Maimiamai/my53-app` as a public static repository with GitHub Pages enabled as an immediate preview while `work.miary.uk` is attached via Cloudflare Pages.
+- **Reason:** Cloudflare MCP `dns_records` and `execute` calls for `/zones` and `/pages/projects` returned `Forbidden: rejected by transport` in this session.
