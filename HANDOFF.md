@@ -1,5 +1,12 @@
 ## Resume here
-<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2026-12-31T23:18:00+07:00","assistant":"Antigravity","summary":"สร้าง public repo Maimiamai/my53-app พร้อมหน้าคู่มือแยกประเภทซิม แผนภาพ Venn 3 วง และ PDF A4 3 หน้าแล้ว เหลือผูกโดเมน work.miary.uk บน Cloudflare Pages","next":"Connect Maimiamai/my53-app (main, output /) in Cloudflare Pages and attach custom domain work.miary.uk, then merge the MY00 catalog PR.","blockers":["Cloudflare MCP returned Forbidden: rejected by transport for DNS/Zones/Pages API calls; custom domain binding must be done in Cloudflare Dashboard or after reconnecting the plugin."],"handbook":null} -->
+<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-01T01:02:00+07:00","assistant":"Antigravity","summary":"เว็บ MY53 ออนไลน์จริงแล้วที่ https://work.miary.uk/ บน Cloudflare Pages (my53-app.pages.dev) พร้อมแก้ layout หัวข้อหน้าแรกบนจอมือถือ/จอแคบ เหลือรอ merge PR #237 ใน MY00","next":"Re-verify https://work.miary.uk/ layout on narrow viewport and approve merging Maimiamai/miary-home#237.","blockers":[],"handbook":null} -->
+
+### 2027-01-01 01:02 (+07:00) — [Antigravity]
+- **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-fix-header-and-live` -> `main`)
+- **Live deployment:** Connected `Maimiamai/my53-app` (`main`, output `/`) to Cloudflare Pages (`my53-app.pages.dev`) and bound custom domain `https://work.miary.uk/` (Active, SSL enabled). Verified HTTP 200 on `/`, `/venn.html`, and `/sim_types_guide_th.pdf` (`339,929` bytes) via browser.
+- **Bugfix:** Changed hero header container in `index.html` from `flex-wrap` with `shrink-0` buttons to `flex-col` so the Thai title and status pill always span full width on narrow/mobile viewports instead of squeezing vertically.
+- **Approvals:** Mia asked to bind `work.miary.uk` in chat (`2027-01-01 00:49 +07:00`) and signed into Cloudflare Dashboard.
+- **Open items:** Approve merge of `Maimiamai/miary-home#237` (registration marked `"live"`).
 
 ### 2026-12-31 23:18 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-initial-site` -> PR #1 -> `main`)
