@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แผนภาพความเป็นไปได้: โมเดลบริษัทตู้ Vending เบิกซิม 50 เบอร์คัดเบอร์มงคลขายต่อ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+    }
+    body {
+      font-family: "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+    .venn-region {
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+    }
+    .venn-region:hover {
+      opacity: 0.92;
+      filter: brightness(1.06);
+    }
+    .zone-pill.active {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-tab.active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap items-center justify-between gap-2 text-xs">
+    <a href="./" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors">
+      ← กลับไปหน้าคู่มือแยกประเภทซิม
+    </a>
+    <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 transition-opacity">
+      ดาวน์โหลด PDF พร้อมพิมพ์ (A4 3 หน้า)
+    </a>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- Header -->
+    <header class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)]">Corporate Vending Model</span>
+            <span class="text-[var(--muted-foreground)]">อัปเดตข้อมูล: 31 ธ.ค. 2569 · กฎหมายไทย (THB)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight leading-snug">
+            ใช้สิทธิ์บริษัทตู้ Vending เบิกซิม 50 เบอร์ → คัด 10 เบอร์มงคลขายต่อ
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            ภาพรวมแยกให้ชัดระหว่าง <strong class="text-[var(--foreground)]">สิ่งที่ทำได้</strong>, <strong class="text-[var(--foreground)]">ทำได้แบบมีเงื่อนไข</strong> และ <strong class="text-[var(--foreground)]">ห้ามทำเด็ดขาด</strong> โดยตัดต้นทุนตู้ขายซิม e-KYC และซิมเหลือ 40 เบอร์ทิ้งไปแล้ว (เพราะ 40 เบอร์ใช้จริงกับตู้ Vending ของบริษัท)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 text-xs shrink-0">
+          <div class="px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--content)] text-center">
+            <div class="text-[var(--muted-foreground)]">ซิม IoT / M2M</div>
+            <div class="font-semibold text-[var(--error)] mt-0.5">NO-GO</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--content)] text-center">
+            <div class="text-[var(--muted-foreground)]">รายเดือนนิติบุคคล</div>
+            <div class="font-semibold text-[var(--warning)] mt-0.5">CONDITIONAL</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--content)] text-center">
+            <div class="text-[var(--muted-foreground)]">แยกทำซิมเปล่า / นายหน้า</div>
+            <div class="font-semibold text-[var(--success)] mt-0.5">SAFE PIVOT</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick contrast banner -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[var(--card-border)] text-xs">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="font-medium text-[var(--success)]">ปลดล็อกได้จริง</div>
+          <div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">ค่าตู้ขายซิม 0฿ · ภาระ PDPA ชีวมิติ 0 · ซิมธรรมดา 40 เบอร์ใช้กับตู้จริง ไม่เสียทิ้ง</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="font-medium text-[var(--warning)]">คอขวดใหม่ที่ต้องเช็ก</div>
+          <div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">ซิม IoT บล็อกโทร/OTP · สัญญาองค์กร 12–24 เดือน · เอกสาร DBD โอนชื่อที่ศูนย์</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="font-medium text-[var(--error)]">ความเสี่ยงสูงสุด</div>
+          <div class="text-[var(--muted-foreground)] mt-1 leading-relaxed">ห้ามโอนลอย (พ.ร.ก. ซิมม้า) · เสี่ยงกระทบเลขนิติบุคคลและซิมตู้ Vending ทั้งฟลีต</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Interactive 3-Circle Venn Diagram -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold">1. แผนภาพวงกลมซ้อนทับ (Interactive 3-Circle Venn Diagram)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            คลิกที่วงกลมหรือปุ่มด้านล่าง เพื่อดูรายละเอียดของทุกพื้นที่และจุดตัดทั้ง 7 โซน
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span> ทำได้
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)]"></span> มีเงื่อนไข
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--error)]"></span> ห้ามทำ
+          </span>
+        </div>
+      </div>
+
+      <!-- Zone Selector Pills -->
+      <div id="zone-pills" class="flex flex-wrap gap-2 text-xs"></div>
+
+      <!-- Venn + Detail Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- SVG Venn Container -->
+        <div class="lg:col-span-6 rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 sm:p-4">
+          <svg id="venn-svg" viewBox="0 0 560 440" class="w-full h-auto select-none" role="img" aria-label="แผนภาพ Venn 3 วงแสดงจุดตัดกฎหมาย สัญญาค่ายมือถือ และความคุ้มค่าทางธุรกิจ">
+            <defs>
+              <clipPath id="clip-law">
+                <circle cx="220" cy="180" r="132" />
+              </clipPath>
+              <clipPath id="clip-carrier">
+                <circle cx="340" cy="180" r="132" />
+              </clipPath>
+              <clipPath id="clip-comm">
+                <circle cx="280" cy="285" r="132" />
+              </clipPath>
+            </defs>
+
+            <!-- Base 3 Circles -->
+            <circle id="circle-law" cx="220" cy="180" r="132"
+              fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="2"
+              class="venn-region" data-zone="law" />
+            <circle id="circle-carrier" cx="340" cy="180" r="132"
+              fill="#a78bfa" fill-opacity="0.16" stroke="#a78bfa" stroke-width="2"
+              class="venn-region" data-zone="carrier" />
+            <circle id="circle-comm" cx="280" cy="285" r="132"
+              fill="#34d399" fill-opacity="0.16" stroke="#34d399" stroke-width="2"
+              class="venn-region" data-zone="commercial" />
+
+            <!-- Pairwise intersections (clipped) -->
+            <g clip-path="url(#clip-law)">
+              <circle id="inter-law-carrier" cx="340" cy="180" r="132"
+                fill="#818cf8" fill-opacity="0.10" class="venn-region" data-zone="law_carrier" />
+            </g>
+            <g clip-path="url(#clip-law)">
+              <circle id="inter-law-comm" cx="280" cy="285" r="132"
+                fill="#2dd4bf" fill-opacity="0.10" class="venn-region" data-zone="law_commercial" />
+            </g>
+            <g clip-path="url(#clip-carrier)">
+              <circle id="inter-carrier-comm" cx="280" cy="285" r="132"
+                fill="#60a5fa" fill-opacity="0.10" class="venn-region" data-zone="carrier_commercial" />
+            </g>
+
+            <!-- Center Triple Intersection -->
+            <g clip-path="url(#clip-law)">
+              <g clip-path="url(#clip-carrier)">
+                <circle id="inter-all" cx="280" cy="285" r="132"
+                  fill="#10b981" fill-opacity="0.34" stroke="#10b981" stroke-width="2.5"
+                  class="venn-region" data-zone="all_three" />
+              </g>
+            </g>
+
+            <!-- Active highlight ring overlays (updated by JS) -->
+            <circle id="hl-law" cx="220" cy="180" r="132" fill="none" stroke="var(--foreground)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0" pointer-events="none" />
+            <circle id="hl-carrier" cx="340" cy="180" r="132" fill="none" stroke="var(--foreground)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0" pointer-events="none" />
+            <circle id="hl-comm" cx="280" cy="285" r="132" fill="none" stroke="var(--foreground)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0" pointer-events="none" />
+
+            <!-- Outer Circle Titles -->
+            <text x="155" y="34" text-anchor="middle" fill="var(--foreground)" font-size="14" font-weight="600">กฎหมาย กสทช. &amp; ภาษี</text>
+            <text x="155" y="51" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">พ.ร.ก. ซิมม้า · DBD · VAT</text>
+
+            <text x="405" y="34" text-anchor="middle" fill="var(--foreground)" font-size="14" font-weight="600">สัญญา &amp; เทคนิคค่ายมือถือ</text>
+            <text x="405" y="51" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">IoT/M2M · สัญญา · ฟลีตตู้</text>
+
+            <text x="280" y="432" text-anchor="middle" fill="var(--foreground)" font-size="14" font-weight="600">ความคุ้มค่าเชิงพาณิชย์ (40 ซิมใช้จริงในตู้)</text>
+
+            <!-- Region Click Labels -->
+            <g class="venn-region" data-zone="law">
+              <text x="148" y="150" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">วงกฎหมาย</text>
+              <text x="148" y="167" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">ห้ามโอนลอย</text>
+            </g>
+
+            <g class="venn-region" data-zone="carrier">
+              <text x="412" y="150" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">วงค่ายมือถือ</text>
+              <text x="412" y="167" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">IoT ปิดโทร</text>
+            </g>
+
+            <g class="venn-region" data-zone="commercial">
+              <text x="280" y="352" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">วงเศรษฐศาสตร์</text>
+              <text x="280" y="369" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">ซิมเหลือ = 0฿</text>
+            </g>
+
+            <g class="venn-region" data-zone="law_carrier">
+              <text x="280" y="128" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">กม.+ค่าย</text>
+              <text x="280" y="144" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">โอนที่ศูนย์</text>
+            </g>
+
+            <g class="venn-region" data-zone="law_commercial">
+              <text x="188" y="270" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">กม.+กำไร</text>
+              <text x="188" y="286" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">VAT 7%</text>
+            </g>
+
+            <g class="venn-region" data-zone="carrier_commercial">
+              <text x="372" y="270" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="600">ค่าย+กำไร</text>
+              <text x="372" y="286" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">คัดเบอร์ 6%</text>
+            </g>
+
+            <g class="venn-region" data-zone="all_three">
+              <text x="280" y="218" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="700">จุดตัด 3 วง</text>
+              <text x="280" y="236" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="500">โซนทำได้จริง</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Detail Panel -->
+        <div id="zone-detail" class="lg:col-span-6 rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: 3 SIM Types Switcher -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-semibold">2. เทียบซิม 3 ประเภทที่บริษัทตู้ Vending เบิกได้</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">กดสลับแท็บเพื่อดูว่าแต่ละประเภทโทรออก/รับ OTP ได้ไหม ติดสัญญาแค่ไหน และเสี่ยงกระทบตู้จริงหรือเปล่า</p>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto pb-1 whitespace-nowrap" role="tablist">
+        <button type="button" data-sim="iot" class="sim-tab px-3.5 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--content)] text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+          1. ซิม IoT / M2M (NO-GO)
+        </button>
+        <button type="button" data-sim="postpaid" class="sim-tab px-3.5 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--content)] text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+          2. ซิมรายเดือนนิติบุคคล (CONDITIONAL)
+        </button>
+        <button type="button" data-sim="prepaid" class="sim-tab px-3.5 py-2 rounded-xl border border-[var(--card-border)] bg-[var(--content)] text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+          3. ซิมเติมเงิน / แยกโมเดลซิมเปล่า (PIVOT)
+        </button>
+      </div>
+
+      <div id="sim-detail" class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5"></div>
+    </section>
+
+    <!-- Section 3: Profit & Hidden-Cost Simulator -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold">3. ตัวคำนวณกำไรจริง &amp; ต้นทุนแฝง (ต่อลอต 50 ซิม)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            กำหนดให้ซิมธรรมดา 40 เบอร์ถูกใช้งานจริงในตู้ Vending (ต้นทุนจม = <span class="font-medium text-[var(--foreground)]">0 บาท</span>) แล้วคำนวณเฉพาะส่วนต่างจากเบอร์มงคลที่คัดโอนขาย
+          </p>
+        </div>
+        <div id="sim-badge" class="px-3 py-1.5 rounded-full text-xs font-semibold border"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Sliders -->
+        <div class="lg:col-span-6 space-y-4 rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm">
+              <label for="in-lucky" class="text-[var(--muted-foreground)]">จำนวนเบอร์มงคลที่เจอจริง (จาก 50 ซิม)</label>
+              <span id="out-lucky" class="font-semibold tabular-nums">3 เบอร์ (6%)</span>
+            </div>
+            <input id="in-lucky" type="range" min="0" max="15" step="1" value="3" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>0 (คัดหมด)</span>
+              <span>3 (สมจริง ~6%)</span>
+              <span>10 (สมมติฐานเดิม)</span>
+              <span>15</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm">
+              <label for="in-price" class="text-[var(--muted-foreground)]">ราคาขายเฉลี่ยต่อเบอร์ (บาท)</label>
+              <span id="out-price" class="font-semibold tabular-nums">1,800 บาท</span>
+            </div>
+            <input id="in-price" type="range" min="500" max="10000" step="100" value="1800" class="w-full accent-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm">
+              <label for="in-contract" class="text-[var(--muted-foreground)]">ค่าสัญญา/ถือครองเฉลี่ยต่อเบอร์ที่โอนขาย</label>
+              <span id="out-contract" class="font-semibold tabular-nums">600 บาท</span>
+            </div>
+            <input id="in-contract" type="range" min="0" max="2000" step="50" value="600" class="w-full accent-[var(--primary)]" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm">
+              <label for="in-transfer" class="text-[var(--muted-foreground)]">ค่าเอกสาร DBD + เดินทางไปโอนที่ศูนย์/เบอร์</label>
+              <span id="out-transfer" class="font-semibold tabular-nums">350 บาท</span>
+            </div>
+            <input id="in-transfer" type="range" min="100" max="1000" step="50" value="350" class="w-full accent-[var(--primary)]" />
+          </div>
+
+          <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="in-vat" type="checkbox" checked class="w-4 h-4 accent-[var(--primary)] rounded" />
+              <span>บริษัทจด VAT 7% แล้ว (ถอดภาษีขายจากราคาเต็ม)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Output Summary -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">รายรับรวม (Gross)</div>
+              <div id="res-gross" class="text-xl font-semibold tabular-nums mt-1">5,400 ฿</div>
+            </div>
+            <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">VAT 7% นำส่งสรรพากร</div>
+              <div id="res-vat" class="text-xl font-semibold tabular-nums mt-1 text-[var(--warning)]">-353 ฿</div>
+            </div>
+            <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">ต้นทุนแฝงรวม (สัญญา+โอน)</div>
+              <div id="res-costs" class="text-xl font-semibold tabular-nums mt-1 text-[var(--error)]">-2,850 ฿</div>
+            </div>
+            <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">กำไรสุทธิต่อเบอร์</div>
+              <div id="res-unit" class="text-xl font-semibold tabular-nums mt-1">+732 ฿</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-[var(--muted-foreground)]">กำไรสุทธิรวมต่อลอต 50 ซิม (ก่อนหักค่าโฆษณา CAC)</div>
+              <div id="res-net" class="text-2xl sm:text-3xl font-bold tabular-nums mt-0.5">+2,197 ฿</div>
+            </div>
+            <div id="res-breakeven" class="text-xs text-[var(--muted-foreground)] text-right max-w-xs leading-relaxed"></div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            *หมายเหตุ: ยังไม่รวมค่าโฆษณา/นายหน้า (CAC) และไม่คิดมูลค่าความเสี่ยงหากบัญชีนิติบุคคลตู้ Vending ถูกระงับหรือถูกปรับสัญญาองค์กร (Fleet Contagion Risk)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Checkable Corporate Rep Checklist -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold">4. เช็กลิสต์คำถามตรงสำหรับถามเซลล์องค์กรค่ายมือถือ</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+            เช็กข้อเท็จจริงเฉพาะสัญญาของบริษัทคุณ (AIS Business / True Business / dtac Business) ก่อนตัดสินใจ
+          </p>
+        </div>
+        <button id="copy-checklist" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer hover:opacity-90 transition-opacity">
+          คัดลอกคำถามทั้งหมด
+        </button>
+      </div>
+
+      <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm"></div>
+    </section>
+
+  </div>
+
+  <script>
+    const ZONES = {
+      all_three: {
+        id: 'all_three',
+        label: 'จุดตัด 3 วง (ทำได้จริง)',
+        badge: 'CONDITIONAL — แคบมาก',
+        badgeColor: 'var(--warning)',
+        title: 'จุดตัดตรงกลาง 3 วง: โซนที่ทำได้จริงโดยไม่ติดกฎหมาย',
+        summary: 'เป็นพื้นที่เดียวที่ผ่านทั้งกฎหมาย กสทช. สัญญาค่ายมือถือ และยังมีกำไร — เหลือทางรอดแคบมากเมื่อเทียบกับความเสี่ยงต่อฟลีตตู้ Vending',
+        can: [
+          'ใช้ซิม IoT/M2M ราคาถูก (39–99฿/เดือน) ใส่ตู้ Vending ตามปกติเพื่อคุมต้นทุนจริง',
+          'แยกธุรกิจเบอร์มงคลไปทำแบบนายหน้าจับคู่เบอร์ (CapEx 0฿) หรือซื้อซิมคัดเกรดยังไม่ลงทะเบียน (ซิมเปล่า)',
+          'หากจำเป็นต้องโอนเบอร์องค์กรจริง ต้องใช้ซิมรายเดือน/เติมเงินที่โทร+รับ OTP ได้ พ้นสัญญาแล้ว และไปโอนที่ศูนย์ต่อหน้าเจ้าหน้าที่ก่อนส่งมอบ'
+        ],
+        cond: [
+          'ต้องตรวจสัญญาองค์กรว่าไม่มีข้อห้ามโอน/ขายต่อ และเช็กวัตถุประสงค์บริษัท (DBD) ข้อ 3',
+          'หากบริษัทจด VAT แล้ว ต้องออกใบกำกับภาษีและนำส่ง VAT 7% จากราคาขายเต็มจำนวน'
+        ],
+        cant: [
+          'ห้ามนำซิม IoT/M2M มาขายเป็นเบอร์มงคลบุคคลทั่วไป (โทร/รับ OTP ไม่ได้)',
+          'ห้ามส่งมอบซิมที่ยังเป็นชื่อบริษัทให้ลูกค้าไปใช้ก่อนโอนกรรมสิทธิ์เสร็จสมบูรณ์'
+        ]
+      },
+      law: {
+        id: 'law',
+        label: 'วงกฎหมาย',
+        badge: 'RED LINE ชัดเจน',
+        badgeColor: 'var(--error)',
+        title: 'วงที่ 1: กฎหมาย กสทช., พ.ร.ก. ซิมม้า, ภาษี & DBD',
+        summary: 'คุมความรับผิดอาญาของนิติบุคคลและกรรมการผู้มีอำนาจ รวมถึงหน้าที่ทางภาษีและวัตถุประสงค์บริษัท',
+        can: [
+          'นิติบุคคลถือครองซิม 6–100 หรือ 101+ เบอร์ได้ หากใช้จริงในกิจการตู้ Vending และยืนยันตัวตนตามเกณฑ์ กสทช.',
+          'โอนเปลี่ยนชื่อเจ้าของที่ศูนย์บริการก่อนส่งมอบซิมได้อย่างถูกกฎหมาย (ไม่เกิดช่องว่างซิมม้า)'
+        ],
+        cond: [
+          'ตรวจหนังสือบริคณห์สนธิ (DBD) ข้อ 3 ว่าครอบคลุมการค้าซิมการ์ด/บริการจัดหาเลขหมายหรือไม่',
+          'บันทึกสต็อกแยกเป็นรายเลขหมาย (Mobile Number) ออกจากค่าใช้จ่ายตู้ และออกใบกำกับภาษีหากจด VAT'
+        ],
+        cant: [
+          'ห้าม "โอนลอย" หรือให้ลูกค้าใช้ซิมชื่อบริษัทไปก่อน (พ.ร.ก. อาชญากรรมฯ ฉบับที่ 2 พ.ศ. 2568: ม.9 จำคุก ≤3 ปี/ปรับ ≤300,000฿, ม.11 จำคุก 2–5 ปี/ปรับ 200,000–500,000฿)',
+          'ลูกค้าใช้ Mobile Banking ไม่ได้หากชื่อซิมไม่ตรงชื่อบัญชีธนาคาร'
+        ]
+      },
+      carrier: {
+        id: 'carrier',
+        label: 'วงค่ายมือถือ',
+        badge: 'HIGH FRICTION',
+        badgeColor: 'var(--warning)',
+        title: 'วงที่ 2: สัญญาองค์กร & เทคนิคค่ายมือถือ (AIS / True / dtac / NT)',
+        summary: 'เงื่อนไขผลิตภัณฑ์และสัญญาธุรกิจเป็นตัวล็อกหลัก โดยเฉพาะซิม IoT/M2M และความเสี่ยงกระทบฟลีตตู้',
+        can: [
+          'เบิกซิม IoT/M2M ราคาประหยัดสำหรับระบบ Payment และ Telemetry ของตู้ Vending',
+          'ซิมรายเดือน/เติมเงินนิติบุคคลปกติสามารถโอนเป็นชื่อบุคคลธรรมดาได้เมื่อครบสัญญาและไร้ยอดค้าง'
+        ],
+        cond: [
+          'ต้องใช้หนังสือรับรองบริษัท (<3–6 เดือน), บัตรกรรมการ+ตราประทับ, หนังสือมอบอำนาจ, ภ.พ.20 และผู้รับโอนต้องมาแสดงบัตรตัวจริงที่ช็อป',
+          'ต้องตรวจสอบเงื่อนไข Anti-Resale ในสัญญาองค์กรเฉพาะรายกับ Corporate Account Manager'
+        ],
+        cant: [
+          'ซิม IoT/M2M ปิดกั้นการโทรและ SMS OTP เป็นค่าเริ่มต้น และไม่สามารถแปลงเป็นเบอร์บุคคลทั่วไปได้',
+          'ไม่สามารถเลือกเบอร์สวย (777, 789) จากพูล IoT/M2M ได้ และห้ามโอนเบอร์ที่ยังติดสัญญา 12–24 เดือนโดยไม่จ่ายค่าปรับ'
+        ]
+      },
+      commercial: {
+        id: 'commercial',
+        label: 'วงเศรษฐศาสตร์',
+        badge: 'ข้อได้เปรียบหลัก',
+        badgeColor: 'var(--success)',
+        title: 'วงที่ 3: เศรษฐศาสตร์ & โอกาสเจอเบอร์สวยในพูลองค์กร',
+        summary: 'จุดแข็งของโมเดลคุณคือซิม 40 เบอร์ไม่สูญเปล่า แต่กำไรสุทธิยังถูกกดดันจากอัตราเจอเบอร์สวยและต้นทุนแฝงต่อการโอน',
+        can: [
+          'ตัดต้นทุนตู้ขายซิม e-KYC (120,000฿) และค่าเช่าพื้นที่ตู้ขายซิมเป็น 0 บาท',
+          'นำซิมธรรมดา ~40 เบอร์ไปใช้ในตู้ Vending ของบริษัทจริง → Salvage Loss = 0 บาท'
+        ],
+        cond: [
+          'โอกาสเจอเบอร์มงคลระดับต้น–กลางหลังคัดต้นน้ำอยู่ที่ราว ~6% (3/50) ไม่ใช่ 20% (10/50)',
+          'ต้องหักค่าสัญญา/ถือครอง, ค่าเอกสาร DBD (~200฿), ค่าเดินทางไปช็อป (~150฿+), และค่าโฆษณา CAC'
+        ],
+        cant: [
+          'อย่าคาดหวังเบอร์ระดับพรีเมียม (777, 789) จากกล่องสุ่มหรือลอตองค์กรทั่วไป (ถูกคัดเข้าประมูล กสทช. และพูล VIP ไปแล้ว)'
+        ]
+      },
+      law_carrier: {
+        id: 'law_carrier',
+        label: 'จุดตัด กม.+ค่าย',
+        badge: 'ต้องทำที่ศูนย์เท่านั้น',
+        badgeColor: 'var(--warning)',
+        title: 'จุดตัด: กฎหมาย กสทช. × สัญญาค่ายมือถือ',
+        summary: 'กฎที่ซ้อนกันระหว่าง กสทช. และค่ายมือถือทำให้การโอนเบอร์นิติบุคคลมีต้นทุนเวลาและเอกสารสูง',
+        can: [
+          'โอนสิทธิ์ นิติบุคคล → บุคคลธรรมดา ที่ AIS Shop / True Shop / dtac Hall / NT Shop พร้อมสแกนใบหน้า Liveness ของผู้รับโอน'
+        ],
+        cond: [
+          'ต้องอธิบายเหตุผลทางธุรกิจได้หากมีการโอนซิมออกจากบริษัทซ้ำ ๆ ทุกเดือน เพื่อป้องกัน Velocity Alert / AML Check',
+          'การมอบอำนาจอาจต้องติดอากรแสตมป์ 10฿ และบางสาขายืนยันให้ผู้รับโอนมาด้วยตนเองเท่านั้น'
+        ],
+        cant: [
+          'โอนผ่านแอปออนไลน์ไม่ได้เหมือนซิมเติมเงินบุคคลทั่วไป',
+          'เสี่ยง Fleet Contagion: หากค่ายมองว่าเบิกซิมผิดวัตถุประสงค์ อาจกระทบสัญญาหลักและซิมในตู้ Vending จริง'
+        ]
+      },
+      law_commercial: {
+        id: 'law_commercial',
+        label: 'จุดตัด กม.+กำไร',
+        badge: 'ระวังภาษี VAT 7%',
+        badgeColor: 'var(--warning)',
+        title: 'จุดตัด: กฎหมาย/ภาษี × ความคุ้มค่าเชิงพาณิชย์',
+        summary: 'เมื่อนำรายได้เบอร์มงคลเข้าบัญชีบริษัทตู้ Vending ต้องคิดภาระภาษีและเอกสารบัญชีตามจริง',
+        can: [
+          'หักต้นทุนสินค้าและค่าใช้จ่ายที่จำเป็นในการขายได้ตามจริงในนามนิติบุคคล (อัตราภาษี SME 0%/15%/20%)'
+        ],
+        cond: [
+          'ถ้าบริษัทจด VAT 7% แล้ว ต้องนำส่ง VAT จากราคาขายเต็ม (รวมค่าความมงคลของเบอร์) และยื่น ภ.พ.30',
+          'ซื้อเบอร์จากบุคคลธรรมดาไม่มีภาษีซื้อให้เครดิต ต้องทำใบสำคัญจ่าย/ใบรับเงินให้ครบ'
+        ],
+        cant: [
+          'ห้ามขายนอกระบบโดยไม่บันทึกบัญชีหากใช้ซิมที่เบิกและตัดเป็นค่าใช้จ่ายในนามบริษัท'
+        ]
+      },
+      carrier_commercial: {
+        id: 'carrier_commercial',
+        label: 'จุดตัด ค่าย+กำไร',
+        badge: 'คอขวดคัดเบอร์',
+        badgeColor: 'var(--warning)',
+        title: 'จุดตัด: สัญญาค่ายมือถือ × ความคุ้มค่าเชิงพาณิชย์',
+        summary: 'แม้ไม่เสียค่าซิม 40 เบอร์ แต่ต้นทุนซิมองค์กร+โอกาสเจอเบอร์สวยต่ำ+ค่าเสียเวลา ทำให้กำไรบางมาก',
+        can: [
+          'หากเจอเบอร์สวยจริงในซิมเติมเงิน/รายเดือนที่ไร้สัญญา ส่วนต่างราคาเบอร์มงคลยังสร้างกำไรเสริมได้'
+        ],
+        cond: [
+          'ต้องเปรียบเทียบกำไรเสริม (เช่น +697฿ ถึง +2,197฿/ลอต 50 ซิม ก่อนหัก CAC) กับความเสี่ยงต่อรายได้หลักของตู้ Vending ทั้งฟลีต'
+        ],
+        cant: [
+          'ไม่คุ้มเลยหากต้องจ่ายค่าปรับปิดสัญญาองค์กร 12–24 เดือนเพื่อดึงเบอร์ออกมาขาย'
+        ]
+      }
+    };
+
+    const SIM_TYPES = {
+      iot: {
+        name: '1. ซิม IoT / M2M (Data-Only)',
+        verdict: 'NO-GO',
+        verdictColor: 'var(--error)',
+        sample: 'True Business M2M: 39–229฿/เดือน · AIS Business 5G M2M: ตามแพ็กเกจองค์กร',
+        rows: [
+          ['รูปแบบเลขหมาย', 'ส่วนใหญ่อยู่บนพูลเบอร์ 10 หลัก (06/08/09) สำหรับอุปกรณ์ M2M'],
+          ['โทรออก / รับสาย / SMS OTP', 'ปิดกั้น (Block) เป็นค่าเริ่มต้น — รับ OTP ธนาคารไม่ได้'],
+          ['เลือกเบอร์สวยตอนเบิก', 'ไม่ได้ — ระบบสุ่มจ่ายให้ตามกลุ่ม Data/IoT'],
+          ['แปลงเป็นเบอร์บุคคลธรรมดา', 'ไม่ได้โดยตรง (ผูกกับโปรไฟล์อุปกรณ์และสัญญาองค์กร)'],
+          ['สัญญาผูกมัด', 'มักติดสัญญาโครงการ 12–24 เดือน'],
+          ['คำแนะนำ', 'ใช้ใส่ตู้ Vending ตามปกติเพื่อประหยัดต้นทุน — ห้ามนำไปขายเป็นเบอร์มงคล']
+        ]
+      },
+      postpaid: {
+        name: '2. ซิมรายเดือนนิติบุคคลปกติ (Voice + Data)',
+        verdict: 'CONDITIONAL',
+        verdictColor: 'var(--warning)',
+        sample: 'แพ็กเกจองค์กร Voice+Data ของ AIS Business / True Business / dtac Business / NT',
+        rows: [
+          ['รูปแบบเลขหมาย', 'เบอร์ 10 หลัก (06/08/09) ใช้งานเหมือนมือถือปกติ'],
+          ['โทรออก / รับสาย / SMS OTP', 'ได้ครบหลังโอนชื่อเป็นบุคคลธรรมดาเรียบร้อย'],
+          ['เลือกเบอร์สวยตอนเบิก', 'จำกัดมาก (เบอร์ตอง/เลขสวยถูกคัดเข้าพูล VIP และประมูล กสทช.)'],
+          ['โอนเป็นบุคคลธรรมดา', 'ได้ — แต่ต้องครบสัญญา ไร้ยอดค้าง และไปโอนที่ศูนย์ด้วยเอกสารบริษัทครบชุด'],
+          ['ความเสี่ยงฟลีตตู้ Vending', 'สูง — เสี่ยงผิดข้อห้าม Anti-Resale และโดนเพ่งเล็งหากโอนออกซ้ำ ๆ'],
+          ['คำแนะนำ', 'ทำได้เฉพาะเคสเจาะจงที่ครบสัญญาแล้ว ไม่เหมาะทำเป็นธุรกิจหลักผ่านบัญชีตู้']
+        ]
+      },
+      prepaid: {
+        name: '3. ซิมเติมเงินนิติบุคคล / แยกโมเดลซิมเปล่า (PIVOT)',
+        verdict: 'SAFE PIVOT',
+        verdictColor: 'var(--success)',
+        sample: 'เทียบซิมเติมเงินบริษัท (เจอเบอร์สวย ~6%) กับแยกทำนายหน้า / ซิมคัดเกรดยังไม่ลงทะเบียน',
+        rows: [
+          ['ข้อจำกัด AIS Gadget SIM', '1,500฿/ปี (เน็ต 2 Mbps) — เน้นอุปกรณ์ และโปรรายปีอาจหลุดเมื่อเปลี่ยนเจ้าของ'],
+          ['ซิมเติมเงินนิติบุคคล', 'ไม่ติดสัญญา 12 เดือน แต่ยังเจอคัดเบอร์ต้นน้ำ (~3/50) และต้องไปโอนที่ศูนย์'],
+          ['แยกทำนายหน้าจับคู่เบอร์', 'CapEx 0฿ · ไม่มีความเสี่ยงซิมม้า · ไม่กระทบบัญชีบริษัทตู้ Vending'],
+          ['แยกซื้อซิมเปล่าคัดเกรด', 'เปิดใช้งานตรงเข้าชื่อผู้ซื้อจริงผ่านตัวแทน (กรณีฐาน Scenario C กำไรดีกว่ามาก)'],
+          ['ความเสี่ยงฟลีตตู้ Vending', '0% เมื่อแยกบัญชีออกจากบริษัทตู้ Vending'],
+          ['คำแนะนำ', 'แนะนำสูงสุด: เก็บบัญชีบริษัทตู้ไว้ใช้ซิม IoT ราคาถูก แล้วแยกขายเบอร์มงคลต่างหาก']
+        ]
+      }
+    };
+
+    const CHECKLIST = [
+      'ซิมในแพ็กเกจบริษัทตู้ Vending ปัจจุบันเป็น IoT/M2M (Data-Only) หรือ Voice+Data?',
+      'หากเป็นซิม IoT/M2M สามารถปลดล็อก Voice/SMS OTP และแปลงเป็นเบอร์บุคคลทั่วไปได้หรือไม่?',
+      'สัญญาปัจจุบันมีระยะผูกมัด (12 / 24 เดือน) หรือค่าปรับยกเลิกก่อนกำหนดเท่าไรต่อซิม?',
+      'ภายใต้สัญญาองค์กร สามารถโอนเปลี่ยนเจ้าของจาก นิติบุคคล → บุคคลธรรมดา ได้หรือไม่ ต้องรอกี่เดือน?',
+      'มีเงื่อนไข Anti-Resale หรือโควตาการโอนออกต่อเดือนที่อาจกระทบซิมในตู้ Vending จริงหรือไม่?',
+      'ตอนเบิกซิม 50 เบอร์ สามารถเลือกดูรายการเลขหมายล่วงหน้าได้ไหม หรือสุ่มจ่ายอย่างเดียว?',
+      'ศูนย์บริการต้องใช้หนังสือรับรองบริษัทอายุไม่เกินกี่เดือน (3 หรือ 6 เดือน) และใช้ชุดเดียวโอนหลายเบอร์ได้หรือไม่?',
+      'ตรวจหนังสือบริคณห์สนธิ (DBD) ข้อ 3 ของบริษัทว่ามีวัตถุประสงค์ค้าซิมการ์ด/จัดหาเลขหมายแล้วหรือยัง?'
+    ];
+
+    let currentZone = 'all_three';
+
+    function formatTHB(n) {
+      return Math.round(n).toLocaleString('th-TH') + ' ฿';
+    }
+
+    function renderZonePills() {
+      const container = document.getElementById('zone-pills');
+      const order = ['all_three', 'law', 'carrier', 'commercial', 'law_carrier', 'law_commercial', 'carrier_commercial'];
+      container.innerHTML = order.map(id => {
+        const z = ZONES[id];
+        const active = id === currentZone;
+        return `<button type="button" data-zone="${id}"
+          class="zone-pill ${active ? 'active bg-[var(--content)] text-[var(--foreground)] font-medium' : 'bg-transparent text-[var(--muted-foreground)]'} px-3 py-1.5 rounded-full border border-[var(--card-border)] hover:text-[var(--foreground)] transition-colors cursor-pointer">
+          ${z.label}
+        </button>`;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => selectZone(btn.dataset.zone));
+      });
+    }
+
+    function updateSvgHighlight(zoneId) {
+      const hlLaw = document.getElementById('hl-law');
+      const hlCarrier = document.getElementById('hl-carrier');
+      const hlComm = document.getElementById('hl-comm');
+      hlLaw.setAttribute('opacity', ['law', 'law_carrier', 'law_commercial', 'all_three'].includes(zoneId) ? '0.65' : '0');
+      hlCarrier.setAttribute('opacity', ['carrier', 'law_carrier', 'carrier_commercial', 'all_three'].includes(zoneId) ? '0.65' : '0');
+      hlComm.setAttribute('opacity', ['commercial', 'law_commercial', 'carrier_commercial', 'all_three'].includes(zoneId) ? '0.65' : '0');
+
+      const mapIds = {
+        law: 'circle-law',
+        carrier: 'circle-carrier',
+        commercial: 'circle-comm',
+        law_carrier: 'inter-law-carrier',
+        law_commercial: 'inter-law-comm',
+        carrier_commercial: 'inter-carrier-comm',
+        all_three: 'inter-all'
+      };
+      const baseOp = {
+        'circle-law': '0.16',
+        'circle-carrier': '0.16',
+        'circle-comm': '0.16',
+        'inter-law-carrier': '0.10',
+        'inter-law-comm': '0.10',
+        'inter-carrier-comm': '0.10',
+        'inter-all': '0.34'
+      };
+      Object.entries(baseOp).forEach(([elId, op]) => {
+        const el = document.getElementById(elId);
+        if (el) el.setAttribute('fill-opacity', mapIds[zoneId] === elId ? '0.52' : op);
+      });
+    }
+
+    function renderZoneDetail(zoneId) {
+      const z = ZONES[zoneId];
+      const box = document.getElementById('zone-detail');
+      const renderList = (title, items, colorVar) => `
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-3 space-y-1.5">
+          <div class="text-xs font-semibold flex items-center gap-1.5" style="color:${colorVar}">
+            <span class="w-2 h-2 rounded-full" style="background:${colorVar}"></span>${title}
+          </div>
+          <ul class="space-y-1 text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed list-disc pl-4">
+            ${items.map(item => `<li>${item}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h3 class="text-sm sm:text-base font-semibold leading-snug">${z.title}</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1 leading-relaxed">${z.summary}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--card-border)] shrink-0" style="color:${z.badgeColor}">
+            ${z.badge}
+          </span>
+        </div>
+        <div class="space-y-2.5">
+          ${z.can?.length ? renderList('ทำได้', z.can, 'var(--success)') : ''}
+          ${z.cond?.length ? renderList('ทำได้แต่มีเงื่อนไข', z.cond, 'var(--warning)') : ''}
+          ${z.cant?.length ? renderList('ห้ามทำ / ไม่คุ้ม', z.cant, 'var(--error)') : ''}
+        </div>
+      `;
+    }
+
+    function selectZone(zoneId) {
+      currentZone = zoneId;
+      renderZonePills();
+      updateSvgHighlight(zoneId);
+      renderZoneDetail(zoneId);
+    }
+
+    document.querySelectorAll('#venn-svg .venn-region').forEach(el => {
+      el.addEventListener('click', () => selectZone(el.dataset.zone));
+    });
+
+    function selectSimType(key) {
+      const s = SIM_TYPES[key];
+      document.querySelectorAll('.sim-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.sim === key);
+      });
+      const detail = document.getElementById('sim-detail');
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--card-border)]">
+          <div>
+            <h3 class="text-sm sm:text-base font-semibold">${s.name}</h3>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${s.sample}</div>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--card-border)]" style="color:${s.verdictColor}">
+            ${s.verdict}
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          ${s.rows.map(([k, v]) => `
+            <div class="rounded-lg bg-[var(--card)] border border-[var(--card-border)] p-3">
+              <div class="text-xs text-[var(--muted-foreground)]">${k}</div>
+              <div class="mt-0.5 font-medium leading-relaxed">${v}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.sim-tab').forEach(tab => {
+      tab.addEventListener('click', () => selectSimType(tab.dataset.sim));
+    });
+
+    function updateSimulator() {
+      const lucky = parseInt(document.getElementById('in-lucky').value, 10);
+      const price = parseInt(document.getElementById('in-price').value, 10);
+      const contractCost = parseInt(document.getElementById('in-contract').value, 10);
+      const transferCost = parseInt(document.getElementById('in-transfer').value, 10);
+      const vatOn = document.getElementById('in-vat').checked;
+
+      document.getElementById('out-lucky').textContent = `${lucky} เบอร์ (${Math.round((lucky / 50) * 100)}%)`;
+      document.getElementById('out-price').textContent = `${price.toLocaleString('th-TH')} บาท`;
+      document.getElementById('out-contract').textContent = `${contractCost.toLocaleString('th-TH')} บาท`;
+      document.getElementById('out-transfer').textContent = `${transferCost.toLocaleString('th-TH')} บาท`;
+
+      const gross = lucky * price;
+      const vat = vatOn ? gross * (7 / 107) : 0;
+      const costs = lucky * (contractCost + transferCost);
+      const net = gross - vat - costs;
+      const perUnit = lucky > 0 ? net / lucky : 0;
+
+      const breakevenPrice = (contractCost + transferCost) / (vatOn ? 100 / 107 : 1);
+
+      document.getElementById('res-gross').textContent = formatTHB(gross);
+      document.getElementById('res-vat').textContent = vat > 0 ? '-' + formatTHB(vat) : '0 ฿';
+      document.getElementById('res-costs').textContent = costs > 0 ? '-' + formatTHB(costs) : '0 ฿';
+
+      const unitEl = document.getElementById('res-unit');
+      unitEl.textContent = (perUnit >= 0 ? '+' : '') + formatTHB(perUnit);
+      unitEl.style.color = perUnit > 0 ? 'var(--success)' : perUnit < 0 ? 'var(--error)' : 'var(--muted-foreground)';
+
+      const netEl = document.getElementById('res-net');
+      netEl.textContent = (net >= 0 ? '+' : '') + formatTHB(net);
+      netEl.style.color = net > 0 ? 'var(--success)' : net < 0 ? 'var(--error)' : 'var(--muted-foreground)';
+
+      document.getElementById('res-breakeven').textContent =
+        `ราคาขายคุ้มทุนขั้นต่ำ/เบอร์: ${formatTHB(breakevenPrice)} (ก่อนค่าโฆษณา CAC)`;
+
+      const badge = document.getElementById('sim-badge');
+      if (lucky === 0 || net <= 0) {
+        badge.textContent = 'ไม่คุ้มทุน (ขาดทุน/เสมอตัว)';
+        badge.style.color = 'var(--error)';
+        badge.style.borderColor = 'var(--error)';
+      } else if (net < 3000) {
+        badge.textContent = 'กำไรบาง — อาจไม่คุ้มเสี่ยงฟลีตตู้';
+        badge.style.color = 'var(--warning)';
+        badge.style.borderColor = 'var(--warning)';
+      } else {
+        badge.textContent = 'มีกำไร (ยังต้องเช็กสัญญาค่าย/CAC)';
+        badge.style.color = 'var(--success)';
+        badge.style.borderColor = 'var(--success)';
+      }
+    }
+
+    ['in-lucky', 'in-price', 'in-contract', 'in-transfer', 'in-vat'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateSimulator);
+      document.getElementById(id).addEventListener('change', updateSimulator);
+    });
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      container.innerHTML = CHECKLIST.map((q, idx) => `
+        <label class="flex items-start gap-2.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 cursor-pointer hover:border-[var(--border)] transition-colors">
+          <input type="checkbox" class="mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" />
+          <span class="leading-relaxed text-[var(--foreground)]"><span class="text-[var(--muted-foreground)] mr-1">${idx + 1}.</span>${q}</span>
+        </label>
+      `).join('');
+    }
+
+    document.getElementById('copy-checklist').addEventListener('click', async () => {
+      const text = CHECKLIST.map((q, i) => `${i + 1}. ${q}`).join('\n');
+      const btn = document.getElementById('copy-checklist');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'คัดลอกเรียบร้อย ✓';
+      } catch {
+        btn.textContent = 'กรุณาคัดลอกรายการด้านล่าง';
+      }
+      setTimeout(() => { btn.textContent = 'คัดลอกคำถามทั้งหมด'; }, 2000);
+    });
+
+    // Init
+    selectZone('all_three');
+    selectSimType('iot');
+    updateSimulator();
+    renderChecklist();
+  </script>
+</body>
+</html>
