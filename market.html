@@ -65,22 +65,34 @@
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
 
-  <!-- Unified MY53 Top Navigation -->
-  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap items-center gap-2 text-xs">
-    <a href="./" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-      คู่มือประเภทซิม
-    </a>
-    <a href="./market.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">
-      ตลาดจริง &amp; กฎหมาย
-    </a>
-    <a href="./questions.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-      ชุดคำถาม 40 ข้อ
-    </a>
-    <a href="./venn.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-      แผนภาพ Venn 3 วง
-    </a>
-    <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-      PDF A4 (3 หน้า)
+  <!-- Unified MY53 Top Navigation + Admin Key Button -->
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex items-center gap-2 text-xs">
+    <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+      <a href="./" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        คู่มือประเภทซิม
+      </a>
+      <a href="./market.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">
+        ตลาดจริง &amp; กฎหมาย
+      </a>
+      <a href="./questions.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        ชุดคำถาม 40 ข้อ
+      </a>
+      <a href="./survey.html" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
+        แบบสอบถาม 18 ข้อ
+      </a>
+      <a href="./venn.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        แผนภาพ Venn 3 วง
+      </a>
+      <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        PDF A4 (3 หน้า)
+      </a>
+    </div>
+    <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+      class="ml-auto shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="8" cy="15" r="4"/>
+        <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+      </svg>
     </a>
   </nav>
 

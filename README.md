@@ -19,19 +19,30 @@ Visual Thai-first guide explaining Thailand's mobile SIM card taxonomy, transfer
 | `index.html` | Visual SIM Family Tree Guide (v2, transfer-first 100%, STEP 1–4, printable CSS) |
 | `market.html` | Real-world Thai SIM seller channels (Shopee/Lazada, mall shops, lucky-number sites, carriers, vending), 7-law weighted map, and copyable 6-question Lawyer Brief |
 | `questions.html` | Dedicated 40-question interactive due-diligence hub (6 stakeholder categories, progress bar, search, critical-only filter, localStorage answer notes, copy/print) |
+| `survey.html` | Mobile-first 18-question Story Stepper survey (2x2 large buttons, per-step Cloudflare D1 auto-save, resume & offline retry queue) |
+| `admin.html` | Custom Username/Password protected admin report portal (responses, step-by-step save logs, edge/device metadata, Markdown/CSV/JSON export, 90-day purge, MY00 §6 audit logs) |
 | `venn.html` | Interactive 3-Circle Venn Feasibility Map + Profit/Hidden-Cost Simulator + Corporate Rep Checklist |
 | `sim_types_guide_th.pdf` | Pre-rendered 3-page A4 Portrait print-ready PDF (`339 KB`) |
+| `migrations/0001_init.sql` | Cloudflare D1 (SQLite) schema for `survey_sessions`, `survey_answers`, `survey_step_events`, `login_attempts`, and `audit_logs` |
+| `shared/` | Shared Web Crypto auth/validation helpers (`security.js`) and core 18-question schema (`survey_data.js`) outside `/functions` |
+| `functions/api/` | Cloudflare Pages Functions backend (`_middleware.js`, `/survey/{start,step,complete}`, `/admin/{login,logout,session,logs}`) |
+| `_headers` | Static security headers for Cloudflare Pages |
 | `docs/questions_playbook_th.md` | Markdown source of truth for all 40 due-diligence questions |
 | `docs/market_operations_and_legal_map_th.md` | Full Thai research base covering real-world market channels and 7 weighted Thai laws |
 | `docs/lawyer_brief_th.md` | Focused 6-question brief prepared for Mia's personal lawyer |
 | `docs/corporate_vending_sim_report_th.md` | Detailed Thai research report for the corporate vending-machine SIM model |
 | `AGENTS.md`, `CLAUDE.md`, `HANDOFF.md`, `docs/decisions.md` | Miary continuity and governance files |
 
-## Deployment (Static — No Build Step)
+## Deployment (Cloudflare Pages + D1 — Dashboard-Managed Bindings)
 
-This site is pure static HTML + PDF with no build step:
-- **Cloudflare Pages:** Connect `Maimiamai/my53-app`, branch `main`, build command empty, output directory `/`, then bind custom domain `work.miary.uk`.
-- **GitHub Pages:** Branch `main`, folder `/ (root)`.
+This project is deployed on Cloudflare Pages (`my53-app` → `https://work.miary.uk/`) with **no build step** and **output directory `/`**.
+- **Do NOT add `wrangler.jsonc` or `wrangler.toml`**: Cloudflare Dashboard bindings are the single source of truth so deployments do not overwrite dashboard secrets or D1 bindings.
+- **Required D1 Binding:** `DB` → `my53-db` (initialized with `migrations/0001_init.sql`)
+- **Required Encrypted Secrets (Pages → Settings → Variables and Secrets):**
+  - `ADMIN_USERNAME`
+  - `ADMIN_PASSWORD`
+- **Optional Secrets / Env Vars:** `SESSION_SECRET`, `SURVEY_TOKEN_SECRET`, `IP_HASH_SALT`, `INVITE_CODE`
+- **GitHub Pages:** Static preview only (`functions/` APIs do not run on GitHub Pages).
 
 ## Local Preview & Checks
 
