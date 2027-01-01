@@ -1,5 +1,18 @@
 ## Resume here
-<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-01T23:10:00+07:00","assistant":"Antigravity","summary":"เพิ่มหน้า questions.html (ชุดคำถามครบ 40 ข้อ แยก 6 ฝ่าย พร้อมช่องจดคำตอบอัตโนมัติในเบราว์เซอร์และปุ่มคัดลอก/พิมพ์) บน work.miary.uk และเชื่อมเมนูครบทั้ง 5 ลิงก์แล้ว","next":"Send https://work.miary.uk/questions.html to the vending-company team and personal lawyer to collect answers, then bring the filled export back to design the execution pilot.","blockers":[],"handbook":null} -->
+<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T00:10:00+07:00","assistant":"Antigravity","summary":"เพิ่มแบบสอบถามมือถือ 18 ข้อหลัก (Story Stepper ปุ่มใหญ่ 2×2) บันทึกลง Cloudflare D1 อัตโนมัติทุกครั้งที่กดถัดไป พร้อมหน้า Admin ล็อกอินด้วย Username/Password ที่ไอคอนกุญแจมุมขวาบนบน work.miary.uk (PR #5 รอตั้งค่า secrets และ merge)","next":"Finish setting ADMIN_USERNAME and ADMIN_PASSWORD in Cloudflare Pages Secrets, merge PR #5, verify live survey/admin endpoints on https://work.miary.uk/, and log the D1 + deploy in miary-home/docs/action-log.md.","blockers":["Awaiting Mia to enter ADMIN_USERNAME and ADMIN_PASSWORD as Encrypted Secrets in Cloudflare Pages Dashboard"],"handbook":null} -->
+
+### 2027-01-02 00:10 (+07:00) — [Antigravity]
+- **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-survey-d1-admin` -> PR #5 -> `main`)
+- **Goal:** Add a mobile-first 18-question Story Stepper survey (`survey.html`) with immediate per-step Cloudflare D1 persistence (`my53-db`), Cloudflare edge/passive device metadata logging, and a custom Username/Password Admin report portal (`admin.html`) linked from a top-right key icon on all main pages.
+- **Completed work:**
+  - Added `migrations/0001_init.sql` (5 tables: `survey_sessions`, `survey_answers`, `survey_step_events`, `login_attempts`, `audit_logs` + indexes, 90-day `expires_at` retention)
+  - Added `shared/survey_data.js` (18 core questions mapped to original `questions.html` IDs) and `shared/security.js` (Web Crypto `timingSafeEqual`, domain-separated HMAC cookies/tokens, bounded JSON streaming reader, metadata sanitizer, MY00 §6 audit helper)
+  - Added Cloudflare Pages Functions under `functions/api/` (`_middleware.js`, `survey/{start,step,complete}.js`, `admin/{login,logout,session,logs}.js`) and `_headers`
+  - Added `survey.html` (Style 3 Story Stepper with 2x2 choice grid, optimistic D1 auto-save, `localStorage` resume & retry queue) and `admin.html` (Username/Password gate, expandable sessions, Step-by-Step Save Logs, Markdown/CSV/JSON export, expired purge, Audit Logs)
+  - Updated top nav + top-right Key SVG link (`./admin.html`) and `./survey.html` across `index.html`, `market.html`, `questions.html`, and `venn.html`
+  - Intentionally kept NO `wrangler.jsonc` / `wrangler.toml` so Cloudflare Dashboard remains the single source of truth for bindings and secrets
+- **Next concrete action:** Mia enters `ADMIN_USERNAME` and `ADMIN_PASSWORD` as Encrypted Secrets in Cloudflare Pages (`my53-app` -> Settings -> Variables and Secrets), then merge PR #5 and verify live endpoints.
+- **D1 Database Registry:** Created `my53-db-temp` (`4d1fc5f7-fa0b-448c-940f-3c92c5e85e7e`, Asia Pacific, 5 tables applied, bound as `DB` on both Production and Preview) replacing inactive `miary-auth-preview` (`1eeb1010-9241-49d8-a95f-de6a8e396994`). Safe to export and delete after MY53 survey collection finishes.
 
 ### 2027-01-01 23:10 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-questions-page` -> PR #4 -> `main`)
