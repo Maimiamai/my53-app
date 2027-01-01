@@ -11,7 +11,8 @@
   - Added `survey.html` (Style 3 Story Stepper with 2x2 choice grid, optimistic D1 auto-save, `localStorage` resume & retry queue) and `admin.html` (Username/Password gate, expandable sessions, Step-by-Step Save Logs, Markdown/CSV/JSON export, expired purge, Audit Logs)
   - Updated top nav + top-right Key SVG link (`./admin.html`) and `./survey.html` across `index.html`, `market.html`, `questions.html`, and `venn.html`
   - Intentionally kept NO `wrangler.jsonc` / `wrangler.toml` so Cloudflare Dashboard remains the single source of truth for bindings and secrets
-- **Next concrete action:** Provision D1 `my53-db`, apply `migrations/0001_init.sql`, bind `DB -> my53-db`, have Mia add `ADMIN_USERNAME` and `ADMIN_PASSWORD` secrets in Cloudflare Pages Dashboard, then merge PR #5 and verify live endpoints.
+- **Next concrete action:** Mia enters `ADMIN_USERNAME` and `ADMIN_PASSWORD` as Encrypted Secrets in Cloudflare Pages (`my53-app` -> Settings -> Variables and Secrets), then merge PR #5 and verify live endpoints.
+- **D1 Database Registry:** Created `my53-db-temp` (`4d1fc5f7-fa0b-448c-940f-3c92c5e85e7e`, Asia Pacific, 5 tables applied, bound as `DB` on both Production and Preview) replacing inactive `miary-auth-preview` (`1eeb1010-9241-49d8-a95f-de6a8e396994`). Safe to export and delete after MY53 survey collection finishes.
 
 ### 2027-01-01 23:10 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-questions-page` -> PR #4 -> `main`)

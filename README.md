@@ -37,7 +37,7 @@ Visual Thai-first guide explaining Thailand's mobile SIM card taxonomy, transfer
 
 This project is deployed on Cloudflare Pages (`my53-app` → `https://work.miary.uk/`) with **no build step** and **output directory `/`**.
 - **Do NOT add `wrangler.jsonc` or `wrangler.toml`**: Cloudflare Dashboard bindings are the single source of truth so deployments do not overwrite dashboard secrets or D1 bindings.
-- **Required D1 Binding:** `DB` → `my53-db` (initialized with `migrations/0001_init.sql`)
+- **Required D1 Binding:** `DB` → `my53-db-temp` (`4d1fc5f7-fa0b-448c-940f-3c92c5e85e7e`, initialized with `migrations/0001_init.sql`, temporary DB safe to export and delete once MY53 survey collection ends)
 - **Required Encrypted Secrets (Pages → Settings → Variables and Secrets):**
   - `ADMIN_USERNAME`
   - `ADMIN_PASSWORD`

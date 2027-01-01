@@ -24,10 +24,17 @@
 - **Decision:** Create a dedicated page (`https://work.miary.uk/questions.html`) backed by `docs/questions_playbook_th.md` organizing 40 actionable questions across 6 stakeholders (carrier corporate sales, blank-SIM wholesalers, sub-dealer onboarding, vending engineers, lawyer/accountant, and market checks) with client-side `localStorage` tracking and note-taking.
 - **Reason:** Separates field verification from background reading so Mia's vending-machine company team can track answers directly without adding backend storage or leaking private answers to a public repo.
 
-## 2027-01-02 — Add 18-Question Mobile Survey (`survey.html`), D1 Backend (`my53-db`), and Custom Admin Login (`admin.html`)
+## 2027-01-02 — Add 18-Question Mobile Survey (`survey.html`), D1 Backend (`my53-db-temp`), and Custom Admin Login (`admin.html`)
 - **Decision:**
-  - Launch a mobile-first **18-question Story Stepper** survey (`survey.html`, Style 3 with 18-segment progress bar and 2x2 large buttons) that immediately saves each step to **Cloudflare D1 (`my53-db`)** via Cloudflare Pages Functions (`/api/survey/{start,step,complete}`). Full 40-question reference remains on `questions.html`.
+  - Launch a mobile-first **18-question Story Stepper** survey (`survey.html`, Style 3 with 18-segment progress bar and 2x2 large buttons) that immediately saves each step to **Cloudflare D1 (`my53-db-temp`, UUID `4d1fc5f7-fa0b-448c-940f-3c92c5e85e7e`)** via Cloudflare Pages Functions (`/api/survey/{start,step,complete}`). Full 40-question reference remains on `questions.html`.
+  - Follow `WORKING_RULES.md` Section 9 (`<project>-<purpose>-<prod|temp|preview>`): name the database `my53-db-temp` (replacing inactive `miary-auth-preview`, UUID `1eeb1010-9241-49d8-a95f-de6a8e396994`, verified 0 queries over 30 days and last activity Nov 27 2026) with Mia's explicit approval so future quota cleanups can immediately identify it as a temporary `MY53` database.
   - Keep **Cloudflare Dashboard as the single source of truth** for D1 binding (`DB`) and encrypted secrets (`ADMIN_USERNAME`, `ADMIN_PASSWORD`); **do NOT add `wrangler.jsonc` or `wrangler.toml`** because committing a Wrangler config overrides and locks out Dashboard-managed bindings on Git-connected Cloudflare Pages projects.
   - Protect `admin.html` and `/api/admin/*` with a **custom Username + Password** form (NOT Cloudflare Access login) using constant-time SHA-256 + `crypto.subtle.timingSafeEqual`, domain-separated HMAC-SHA256 session cookies (`HttpOnly; Secure; SameSite=Strict; Max-Age=43200`), D1-backed brute-force lockout (5 failures / 15 min per hashed IP), and same-origin checks.
   - Follow `MY00` section 6 audit rules: label respondent names explicitly as unverified self-reported input, generate opaque `request_id` per API request, write append-only `survey_step_events` and `audit_logs`, keep admin views restricted, and enforce a 90-day retention field (`expires_at`) with an admin purge action.
 - **Reason:** Maximizes completion rate for busy industry insiders on LINE/mobile, avoids lost answers on dropped sessions, eliminates any Cloudflare login requirement for Mia or respondents, and keeps all credentials out of the public repository.
+
+### Cloudflare D1 Registry (`MY53`)
+
+| DB Name | UUID | Project | Purpose | Disposal Rule |
+| :--- | :--- | :--- | :--- | :--- |
+| `my53-db-temp` | `4d1fc5f7-fa0b-448c-940f-3c92c5e85e7e` | `MY53` (`work.miary.uk`) | Temporary 18-question insider survey + MY00 section 6 audit logs (90-day retention; Asia Pacific; replaced inactive `miary-auth-preview` `1eeb1010-9241-49d8-a95f-de6a8e396994`) | Export `JSON`/`CSV`/`Markdown` from `admin.html`, then safe to delete/recycle once MY53 survey collection ends |
