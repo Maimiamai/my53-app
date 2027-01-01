@@ -1,5 +1,15 @@
 ## Resume here
-<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-01T01:02:00+07:00","assistant":"Antigravity","summary":"เว็บ MY53 ออนไลน์จริงแล้วที่ https://work.miary.uk/ บน Cloudflare Pages (my53-app.pages.dev) พร้อมแก้ layout หัวข้อหน้าแรกบนจอมือถือ/จอแคบ เหลือรอ merge PR #237 ใน MY00","next":"Re-verify https://work.miary.uk/ layout on narrow viewport and approve merging Maimiamai/miary-home#237.","blockers":[],"handbook":null} -->
+<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-01T16:30:00+07:00","assistant":"Antigravity","summary":"เพิ่มหน้า market.html (ตลาดซิมจริง Shopee/Lazada/ร้านตู้/เว็บเบอร์มงคล + แผนที่กฎหมาย 7 ฉบับ + 6 คำถามถามทนายส่วนตัว) เชื่อมเมนูครบทั้ง 3 หน้าบน work.miary.uk และ PR #237 ใน MY00 ผ่าน CI 2/2 แล้ว","next":"Take the 6-question lawyer brief (docs/lawyer_brief_th.md) plus actual vending-company corporate MSA to Mia's personal lawyer; merge Maimiamai/miary-home#237 when approved.","blockers":[],"handbook":null} -->
+
+### 2027-01-01 16:30 (+07:00) — [Antigravity]
+- **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-market-legal-db` -> PR #3 -> `main`)
+- **Goal:** Expand `MY53` from a taxonomy guide into a real-world market-operations & legal-weighting database with a focused 6-question personal lawyer brief so Mia and other AIs can build forward legally.
+- **Completed work:**
+  - Added `market.html` (5 real-world Thai sales channels: Shopee/Lazada, mall shops/`ลูกตู้`, 10,000+ lucky-number sites, carriers/NBTC auction, corporate vending; 7-law 4-level weighted filter; copyable 6-question lawyer brief)
+  - Added `docs/market_operations_and_legal_map_th.md` and `docs/lawyer_brief_th.md`
+  - Added cross-links to `./market.html` in `index.html` and `venn.html`, and updated `README.md` / `docs/decisions.md`
+- **Cross-AI note:** `Maimiamai/miary-home#237` (registration as `MY53`, `"s": "live"`) now has 2/2 CI checks passing (`Check homepage` and `PR Hygiene Check`) and awaits Mia's merge approval.
+- **Next concrete action:** Review actual corporate vending MSA + DBD clause 3 with Mia's personal lawyer using `docs/lawyer_brief_th.md`, then decide between Path A (unregistered SIM online sales), Path B (mall `ลูกตู้`/sub-dealer with Smart Card Reader), or Path C (contract-permitted corporate non-M2M transfers).
 
 ### 2027-01-01 01:02 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-fix-header-and-live` -> `main`)
