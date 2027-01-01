@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY53 · ชุดคำถามตรวจสอบครบ 40 ข้อ (แยก 6 ฝ่าย + จดคำตอบได้ในหน้าเดียว)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+      --purple: #7c3aed;
+    }
+    body {
+      font-family: "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .cat-pill.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .q-checked {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      article, section, header { break-inside: avoid; page-break-inside: avoid; }
+      textarea { border: 1px solid #cbd5e1 !important; min-height: 44px !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+
+  <!-- Unified 5-link MY53 Top Navigation -->
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap items-center gap-2 text-xs">
+    <a href="./" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+      คู่มือประเภทซิม
+    </a>
+    <a href="./market.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+      ตลาดจริง &amp; กฎหมาย
+    </a>
+    <a href="./questions.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">
+      ชุดคำถาม 40 ข้อ
+    </a>
+    <a href="./venn.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+      แผนภาพ Venn 3 วง
+    </a>
+    <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+      PDF A4 (3 หน้า)
+    </a>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">
+
+    <!-- Header -->
+    <header class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col gap-3">
+        <div class="space-y-1.5 w-full">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-semibold">
+            MY53 · ชุดคำถามตรวจสอบครบทุกด้าน (6 หมวด · 40 ข้อ)
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
+            เช็กลิสต์คำถาม 40 ข้อ สำหรับบริษัทตู้ Vending, ค่ายมือถือ, ดีลเลอร์ และทนายส่วนตัว
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            ส่งต่อให้ทีมบริษัทตู้ไปไล่ถามได้เลย — <strong class="text-[var(--foreground)]">ติ๊กถูกและจดคำตอบลงในช่องใต้แต่ละข้อได้ทันที</strong> (บันทึกอัตโนมัติในเบราว์เซอร์เครื่องนี้) และกดคัดลอกส่งเข้า LINE / อีเมลได้ในคลิกเดียว
+          </p>
+        </div>
+
+        <!-- Live Progress + Action Buttons -->
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold">ความคืบหน้า: <span id="prog-text" class="tabular-nums text-[var(--primary)]">0 / 40 ข้อ</span></span>
+            <span id="prog-pct" class="tabular-nums text-[var(--muted-foreground)]">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--card)] border border-[var(--card-border)] overflow-hidden">
+            <div id="prog-bar" class="h-full transition-all duration-200" style="width:0%;background:var(--success)"></div>
+          </div>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <button id="copy-cat" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
+            คัดลอกคำถามในหมวดนี้
+          </button>
+          <button id="copy-all" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+            คัดลอกคำถาม + คำตอบที่จดทั้งหมด
+          </button>
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+            พิมพ์ / บันทึก PDF
+          </button>
+          <button id="reset-btn" type="button" class="px-3 py-2 rounded-xl bg-transparent border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] hover:border-[var(--error)] transition-colors cursor-pointer whitespace-nowrap">
+            ล้างบันทึกที่ติ๊กไว้
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Search & Category Filter -->
+    <section class="no-print rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="search-input" type="search" placeholder="ค้นหาคำถาม เช่น Anti-Resale, Smart Card, VAT, OTP, M2M, สคบ..."
+          class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs font-medium cursor-pointer whitespace-nowrap">
+          <input id="only-critical" type="checkbox" class="w-4 h-4 accent-[var(--error)]" />
+          <span>แสดงเฉพาะข้อ "สำคัญมาก"</span>
+        </label>
+      </div>
+      <div id="cat-pills" class="flex flex-wrap gap-2 text-xs"></div>
+    </section>
+
+    <!-- Questions Container -->
+    <main id="questions-container" class="space-y-4"></main>
+
+    <footer class="text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-4">
+      MY53 · ต้นฉบับ Markdown อยู่ใน repo <code>Maimiamai/my53-app/docs/questions_playbook_th.md</code> · ข้อมูลที่ติ๊กและจดคำตอบจะเก็บเฉพาะใน <code>localStorage</code> ของเบราว์เซอร์เครื่องนี้ (ไม่ส่งขึ้นเซิร์ฟเวอร์) · กด "คัดลอกคำถาม + คำตอบที่จดทั้งหมด" เพื่อเก็บเป็นบันทึกหรือส่งต่อให้ทนาย/AI ช่วยวิเคราะห์ต่อได้ทันที
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'my53_questions_state_v1';
+
+    const CATEGORIES = [
+      { id: 'carrier',  label: '1. ค่ายมือถือ (องค์กร)',   full: 'หมวดที่ 1: ถามฝ่ายขายองค์กรค่ายมือถือ (AIS / True / dtac / NT Business)', color: 'var(--primary)' },
+      { id: 'dealer',   label: '2. ยี่ปั๊วซิมเปล่า',        full: 'หมวดที่ 2: ถามดีลเลอร์ส่ง / ยี่ปั๊วซิมเปล่า (Master Dealer / ADP / Telewiz)', color: 'var(--success)' },
+      { id: 'retailer', label: '3. สมัครลูกตู้',           full: 'หมวดที่ 3: ถามฝ่ายรับสมัคร "ลูกตู้ / ตัวแทนย่อย (Retailer / Sub-Dealer)"', color: 'var(--link)' },
+      { id: 'vending',  label: '4. เทคนิคตู้ Vending',     full: 'หมวดที่ 4: ถามซัพพลายเออร์ตู้ Vending & ทีมเทคนิคของบริษัท', color: 'var(--warning)' },
+      { id: 'lawyer',   label: '5. ทนาย & บัญชี',          full: 'หมวดที่ 5: ถามทนายความส่วนตัว & ผู้สอบบัญชี (Legal & Tax Brief)', color: 'var(--purple)' },
+      { id: 'market',   label: '6. เช็กตลาดจริง',          full: 'หมวดที่ 6: ถามเช็กตลาด & คู่แข่งจริง (Two-Way Door Validation)', color: 'var(--muted-foreground)' }
+    ];
+
+    const QUESTIONS = [
+      // 1. Carrier (10)
+      { id: 1,  cat: 'carrier',  crit: true,  q: 'ซิมในแพ็กเกจบริษัทตู้ Vending ปัจจุบันเป็น IoT/M2M Data-Only, Corporate Postpaid (Voice+Data) หรือ Corporate Prepaid?', why: 'รู้ตั้งแต่ต้นว่าเบอร์โทรออกและรับ SMS OTP ได้หรือไม่' },
+      { id: 2,  cat: 'carrier',  crit: true,  q: 'หากเป็นซิม IoT/M2M สามารถปลดล็อก Voice + SMS OTP ธนาคาร หรือแปลงแพ็กเกจเป็นเบอร์มือถือบุคคลธรรมดาหลังโอนสิทธิ์ได้หรือไม่?', why: 'ถ้าแปลงไม่ได้ = ตัด M2M/IoT ออกจากการขายเบอร์มงคลทันที' },
+      { id: 3,  cat: 'carrier',  crit: true,  q: 'สัญญาองค์กรปัจจุบันมีระยะผูกมัด (12 / 24 เดือน) เท่าไร และถ้าโอนออกหรือยกเลิกก่อนครบสัญญามีค่าปรับต่อเบอร์เท่าไร?', why: 'นำมาคำนวณต้นทุนแฝงต่อเบอร์จริงก่อนขาย' },
+      { id: 4,  cat: 'carrier',  crit: true,  q: 'ในสัญญาองค์กร (Corporate MSA) ที่บริษัทเซ็นไว้ มีข้อห้าม Anti-Resale / ห้ามโอนเปลี่ยนชื่อออกให้บุคคลภายนอกหรือไม่?', why: 'ขอให้ตอบยืนยันเป็นลายลักษณ์อักษรและแนบข้อสัญญา' },
+      { id: 5,  cat: 'carrier',  crit: true,  q: 'หากบริษัทโอนเปลี่ยนชื่อเบอร์ (นิติบุคคล → บุคคลธรรมดา) ออกทุกเดือน มีเพดาน/Velocity Alert หรือเสี่ยงกระทบส่วนลดและซิมตู้ Vending จริงทั้งฟลีตไหม?', why: 'กันความเสี่ยง Fleet Contagion ที่อาจทำให้ตู้ทั้งบริษัทสะดุด' },
+      { id: 6,  cat: 'carrier',  crit: false, q: 'ตอนขอเบิกซิมลอตละ 50 เบอร์ สามารถขอดูรายการเลขหมายล่วงหน้าเพื่อเลือกได้ไหม หรือระบบสุ่มจ่ายอย่างเดียว?', why: 'ประเมินโอกาสได้เบอร์มงคลจริงก่อนเบิก' },
+      { id: 7,  cat: 'carrier',  crit: false, q: 'พูลเบอร์ที่ค่ายจัดสรรให้ลูกค้าองค์กร/M2M มีการคัดเลขสวย (777, 789, คู่เลขมงคล) ออกไปก่อนแล้วมากแค่ไหน หรือจ่ายแบบเรียงเลข?', why: 'ตรวจสมมติฐาน 10/50 เทียบสัดส่วนจริง (~6% หรือน้อยกว่า)' },
+      { id: 8,  cat: 'carrier',  crit: true,  q: 'การโอนเปลี่ยนชื่อ นิติบุคคล → บุคคลธรรมดา ต้องใช้เอกสารอะไรบ้าง (หนังสือรับรองอายุไม่เกิน 3/6 เดือน, ภ.พ.20, ตราประทับ, มอบอำนาจติดอากร) และทำได้สาขาไหนบ้าง?', why: 'ประเมินต้นทุนและเวลาทำงานจริงต่อ 1 เบอร์ที่ขาย' },
+      { id: 9,  cat: 'carrier',  crit: false, q: 'ใช้หนังสือรับรองบริษัทชุดเดียวโอนหลายเบอร์พร้อมกันในวันเดียวได้ไหม และผู้รับโอนต้องมาแสดงบัตรตัวจริง + สแกนหน้า Liveness ด้วยตนเองทุกครั้งใช่หรือไม่?', why: 'รู้ว่าจะนัดลูกค้าและรวมรอบไปศูนย์อย่างไรให้คุ้มที่สุด' },
+      { id: 10, cat: 'carrier',  crit: false, q: 'ซิมทั้งลอตของบริษัทอยู่ในเกณฑ์ กสทช. 6–100 หรือ 101+ ซิม และต้องยืนยันตัวตน/ชี้แจงเหตุผลใช้งานผ่าน Portal องค์กรรอบไหนบ้าง?', why: 'ป้องกันซิมตู้โดนระงับสัญญาณจากรอบตรวจ กสทช.' },
+
+      // 2. Dealer (8)
+      { id: 11, cat: 'dealer',   crit: true,  q: 'ขั้นต่ำในการสั่งซื้อ (MOQ) และราคาส่งต่อซิมสำหรับซิมเปล่าที่ยังไม่ลงทะเบียน ต่างกันอย่างไรระหว่างกล่องสุ่มกับแบบคัดเบอร์มงคล?', why: 'เทียบต้นทุนจริงระหว่างสุ่ม 50 ซิม vs คัดซื้อ 10 เบอร์สวย' },
+      { id: 12, cat: 'dealer',   crit: true,  q: 'ยืนยันเป็นลายลักษณ์อักษรได้ไหมว่าซิมลอตนี้ยังไม่เคยลงทะเบียนชื่อใครเลย 100% และมีวันหมดอายุหน้าซอง (Activation Expiry) เหลือกี่เดือน?', why: 'ป้องกันซิมมือสอง/ซิมม้าและรู้เวลาขายก่อนซิมหมดอายุ' },
+      { id: 13, cat: 'dealer',   crit: false, q: 'ซิมกล่องสุ่ม 50 ซิมที่ขายส่งให้รายย่อย ผ่านการคัดเลขสวยต้นน้ำ (Cherry-Picking) ไปแล้วหรือไม่ เหลือระดับต้น–กลางจริงเฉลี่ยกี่เบอร์ต่อ 50?', why: 'ปรับตัวเลข ROI ให้ตรงกับความจริงของตลาด' },
+      { id: 14, cat: 'dealer',   crit: true,  q: 'ซิมเปล่าทุกรุ่นที่รับมา ลูกค้าสามารถเปิดเบอร์เองผ่าน myAIS / True App / dtac App + ThaiD / Liveness Detection ได้จริงทุกใบหรือไม่?', why: 'ต้องแน่ใจว่าไม่มีรุ่นไหนบังคับต้องเปิดผ่านร้านเท่านั้น' },
+      { id: 15, cat: 'dealer',   crit: true,  q: 'สามารถออกใบเสร็จรับเงิน / ใบกำกับภาษีเต็มรูปแบบในนามบริษัทหรือบุคคลธรรมดา พร้อมระบุเลขซิม/ลอตได้หรือไม่?', why: 'หลักฐานยืนยันที่มาสินค้าสุจริตและหักต้นทุนภาษีตามจริง' },
+      { id: 16, cat: 'dealer',   crit: false, q: 'หากมีซิมชำรุด เปิดใช้งานไม่ได้ หรือใกล้หมดอายุหน้าซอง มีเงื่อนไขเคลม/เปลี่ยนซิมใหม่หรือไม่?', why: 'ลดความเสี่ยงขาดทุนจากซิมค้างสต็อก' },
+      { id: 17, cat: 'dealer',   crit: false, q: 'มีระบบแชร์รายการเบอร์ / ฝากขาย (Consignment / Affiliate) ที่เราช่วยหาลูกค้าแล้วดีลเลอร์ส่งตรงโดยไม่ต้องจมทุนเองไหม?', why: 'ทดสอบตลาดแบบ Zero-CapEx ก่อนลงเงินซื้อสต็อก' },
+      { id: 18, cat: 'dealer',   crit: false, q: 'เทียบ AIS vs True/dtac vs NT ในปี 2569–2570: ค่ายไหนซิมเปล่าขายไวกว่า อายุหน้าซองยาวกว่า และลูกค้าเปิดเองผ่านแอปง่ายที่สุด?', why: 'เลือกค่ายเริ่มต้นที่ลดอัตราเทออเดอร์ได้ดีที่สุด' },
+
+      // 3. Retailer / Sub-dealer (7)
+      { id: 19, cat: 'retailer', crit: true,  q: 'เอกสารสมัครเป็นลูกตู้ (Retailer / ARS) ของ AIS Partner / True Smart Merchant / dtac ใช้อะไรบ้าง — สมัครบุคคลธรรมดา, บริษัทตู้เดิม, หรือบริษัทแยกแบบไหนดีกว่า?', why: 'เลือกโครงสร้างสมัครที่ผ่านง่ายและแยกความเสี่ยงได้' },
+      { id: 20, cat: 'retailer', crit: true,  q: 'บังคับต้องมีหน้าร้านกายภาพ (รูปป้ายร้าน/ตู้) หรือไม่ ใช้ออฟฟิศบริษัทตู้ Vending หรือขายออนไลน์ควบคู่ได้ไหม?', why: 'ยืนยันว่าจะผ่านการตรวจพื้นที่ของเซลล์ดีลเลอร์หรือไม่' },
+      { id: 21, cat: 'retailer', crit: false, q: 'มีเงินมัดจำ, ค่าเปิดระบบ, ยอดขายขั้นต่ำ/KPI รายเดือน หรือบังคับเปิดสต็อกรอบแรกกี่ใบ?', why: 'คุมต้นทุนเริ่มต้นไม่ให้จมเกินแผน Two-Way Door' },
+      { id: 22, cat: 'retailer', crit: true,  q: 'หลังมติ กสทช. พ.ย. 2568 ร้านต้องใช้ Smart Card Reader รุ่นไหนที่ค่ายรับรอง, ราคาเท่าไร (มีแจก/ผ่อนไหม), ต่อมือถือ/แท็บเล็ตหรือ PC?', why: 'ปฏิบัติตามกฎห้ามลงทะเบียนซิมนอกศูนย์ไร้เครื่องอ่านบัตร' },
+      { id: 23, cat: 'retailer', crit: true,  q: 'ลูกตู้ลงทะเบียนให้ได้เฉพาะลูกค้าที่มาเสียบบัตรต่อหน้าใช่ไหม? กรณีขายออนไลน์ลูกค้าต่างจังหวัด ต้องส่งเป็นซิมเปล่าให้เปิดเองผ่านแอปค่ายใช่หรือไม่?', why: 'วางขั้นตอนทำงานออนไลน์ไม่ให้ผิดกฎ กสทช./PDPA' },
+      { id: 24, cat: 'retailer', crit: false, q: 'โครงสร้างค่าคอมมิชชัน (เปิดซิม, เติมเงิน ~3%, แพ็กเสริม) จ่ายเข้าบัญชีเมื่อไร และหักภาษี ณ ที่จ่าย (3%) อย่างไร?', why: 'ประเมินรายได้เสริมเพิ่มเติมจากกำไรขายเบอร์' },
+      { id: 25, cat: 'retailer', crit: false, q: 'การเป็นลูกตู้ทำให้เข้าถึงพูลเลือกเบอร์สวย หรือโปรซิมเทพราคาส่ง มากกว่าร้านค้าปลีกทั่วไปหรือไม่?', why: 'ดูว่าความคุ้มค่าของการสมัครลูกตู้มาจากส่วนต่างตรงไหน' },
+
+      // 4. Vending Technical (5)
+      { id: 26, cat: 'vending',  crit: true,  q: 'แต่ละตู้ Vending ของบริษัทใช้ปริมาณ Data จริงเฉลี่ยกี่ MB / GB ต่อเดือน (แค่รับ QR PromptPay หรือมีจอโฆษณา/กล้องวงจรปิด)?', why: 'ถ้าใช้น้อยมาก M2M 39–59฿/ด. จะคุ้มสุด ไม่ต้องใช้ซิมปกติ' },
+      { id: 27, cat: 'vending',  crit: true,  q: 'ฮาร์ดแวร์/บอร์ดในตู้ต้องใช้ Private APN, Fixed IP หรือซิม M2M เฉพาะเท่านั้น หรือใส่ซิมเติมเงิน/รายเดือนปกติได้?', why: 'รู้ข้อจำกัดเทคนิคก่อนเลือกสลับหรือเบิกประเภทซิม' },
+      { id: 28, cat: 'vending',  crit: true,  q: 'หากซิมในตู้ Vending ขาดสัญญาณชั่วคราว 1–24 ชม. (เช่น ระหว่างสลับซิม/เปลี่ยนชื่อ) ตู้จะเสียยอดขายเฉลี่ยกี่บาทต่อวัน?', why: 'ชั่งน้ำหนักต้นทุนหยุดทำงานกับกำไรจากการขายเบอร์' },
+      { id: 29, cat: 'vending',  crit: false, q: 'ตู้ Vending ใช้ซิมรูปทรงไหน (Physical SIM ถอดได้ หรือ eSIM/eUICC ฝังบอร์ด) และมีค่าเดินทางช่างสลับซิมต่อตู้เท่าไร?', why: 'ถ้าถอดยาก/ค่าช่างแพง ไม่คุ้มถอดสลับเอาเบอร์สวยออกมาขาย' },
+      { id: 30, cat: 'vending',  crit: true,  q: 'ซิมทั้ง 40–50 ตู้ของบริษัทผูกอยู่ใน Billing Account (บัญชีองค์กร) เดียวกันทั้งหมดหรือไม่?', why: 'ประเมินความเสี่ยงหากบัญชีเดียวโดนระงับจากเหตุ Anti-Resale' },
+
+      // 5. Lawyer & Accountant (6)
+      { id: 31, cat: 'lawyer',   crit: true,  q: 'ในสัญญาองค์กรที่บริษัทตู้ Vending เซ็นกับค่ายมือถือ มีข้อห้ามนำซิมที่ไม่ใช่ M2M/IoT มาโอนเปลี่ยนชื่อขายให้บุคคลธรรมดาไหม และกระทบซิมตู้จริงทั้งฟลีตได้ไหม?', why: 'หอบสำเนาสัญญาจริงให้ทนายฟันธงเป็นลายลักษณ์อักษร' },
+      { id: 32, cat: 'lawyer',   crit: true,  q: 'หากซื้อซิมเปล่าที่ยังไม่ลงทะเบียนจากดีลเลอร์มาขายออนไลน์ (ให้ลูกค้าเปิดเองผ่านแอปค่าย + ThaiD) ต้องขอใบอนุญาตเพิ่มจาก กสทช. หรือไม่ และต้องเก็บใบเสร็จแบบไหน?', why: 'ยืนยันความถูกกฎหมายตามประกาศขายซิมออนไลน์ 2568–2569' },
+      { id: 33, cat: 'lawyer',   crit: true,  q: 'เมื่อรับเงิน → โอนเปลี่ยนชื่อเสร็จ 100% → ค่อยส่งซิม ต้องเก็บหลักฐานชุดไหนไว้บ้าง (ใบคำขอโอน, สลิป, SMS, ใบรับมอบ) และนานกี่ปี เพื่อยืนยันพ้นความรับผิด พ.ร.ก. ซิมม้า?', why: 'ป้องกันหมายเรียกย้อนหลังหากผู้ซื้อนำเบอร์ไปใช้ผิด' },
+      { id: 34, cat: 'lawyer',   crit: true,  q: 'ควรแยกเปิดนิติบุคคลใหม่ (SPV) สำหรับธุรกิจเบอร์มงคล/ลูกตู้ เพื่อกันความเสี่ยงไม่ให้กระทบบริษัทตู้ Vending เดิม หรือใช้บริษัทเดิมแล้วเพิ่มวัตถุประสงค์ DBD ข้อ 3 ดี?', why: 'เทียบค่าทำบัญชีต่อปีกับการสร้าง Liability Firewall' },
+      { id: 35, cat: 'lawyer',   crit: true,  q: 'ควรร่างสัญญาซื้อขาย/ใบเสร็จเบอร์มงคลอย่างไรให้จัดเป็นการขายสินค้า (ม.40(8)) ไม่ใช่ค่านายหน้า (ม.40(2)) และยืนยันฐาน VAT 7% เต็มราคา + คุมสต็อกรายเบอร์?', why: 'ป้องกันภาษีย้อนหลังและแยกจากค่าใช้จ่ายซิมตู้ Vending' },
+      { id: 36, cat: 'lawyer',   crit: false, q: 'ร้านขายซิมเปล่าออนไลน์ที่เก็บแค่ชื่อ-ที่อยู่ส่งพัสดุ (ไม่เก็บบัตรประชาชน) ต้องทำ Privacy Notice (PDPA) สั้น ๆ แบบไหน และใช้สิทธิยกเว้นตลาดแบบตรง สคบ. (กฎกระทรวง 2561) ได้ไหม?', why: 'ทำเอกสารครบเท่าที่จำเป็นตั้งแต่วันแรก' },
+
+      // 6. Market Validation (4)
+      { id: 37, cat: 'market',   crit: false, q: 'บน Shopee / Lazada / Facebook / เว็บเบอร์มงคล เบอร์ระดับ Soft-Lucky / ผลรวมดี ขายจริงราคากี่บาท และใช้เวลากี่วันกว่าจะขายออก?', why: 'เทียบราคาขายและระยะถือครองจริง 3–12 เดือน' },
+      { id: 38, cat: 'market',   crit: false, q: 'กลุ่มลูกค้าสายมู/เบอร์มงคลตัดสินใจซื้อจริงผ่านช่องทางไหนมากที่สุด (LINE OA, TikTok Live, Shopee, เว็บค้นหาตามวันเกิด)?', why: 'เลือกช่องทางทดสอบ Two-Way Door ที่แม่นที่สุด' },
+      { id: 39, cat: 'market',   crit: false, q: 'เมื่อหักค่าโฆษณา (CAC), ค่าธรรมเนียมแพลตฟอร์ม, VAT 7%, และค่าเอกสาร/เดินทางโอนแล้ว กำไรสุทธิจริงเหลือเท่าไรต่อเบอร์?', why: 'เช็กว่าคุ้มเวลาและการบริหารงานจริงหรือไม่' },
+      { id: 40, cat: 'market',   crit: false, q: 'ค่ายมือถือไหนที่ลูกค้าเบอร์มงคลต้องการมากที่สุด และอัตราเทออเดอร์ระหว่าง "รอไปโอนที่ศูนย์" vs "เปิดเองผ่านแอป" ต่างกันแค่ไหน?', why: 'เลือกค่ายและวิธีส่งมอบที่ปิดการขายได้สูงที่สุด' }
+    ];
+
+    let state = { checked: {}, notes: {} };
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = Object.assign(state, JSON.parse(saved));
+    } catch {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    let activeCat = 'all';
+    let searchTerm = '';
+    let onlyCritical = false;
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function updateProgress() {
+      const done = QUESTIONS.filter(q => state.checked[q.id]).length;
+      const pct = Math.round((done / QUESTIONS.length) * 100);
+      document.getElementById('prog-text').textContent = `${done} / ${QUESTIONS.length} ข้อ`;
+      document.getElementById('prog-pct').textContent = `${pct}%`;
+      document.getElementById('prog-bar').style.width = `${pct}%`;
+    }
+
+    function renderCatPills() {
+      const wrap = document.getElementById('cat-pills');
+      const items = [{ id: 'all', label: `ทั้งหมด (${QUESTIONS.length})` }]
+        .concat(CATEGORIES.map(c => ({ id: c.id, label: `${c.label} (${QUESTIONS.filter(q => q.cat === c.id).length})` })));
+      wrap.innerHTML = items.map(it => `
+        <button type="button" data-cat="${it.id}"
+          class="cat-pill ${it.id === activeCat ? 'active' : 'bg-[var(--content)] text-[var(--foreground)]'} px-3 py-1.5 rounded-full border border-[var(--card-border)] font-semibold cursor-pointer transition-colors whitespace-nowrap">
+          ${it.label}
+        </button>
+      `).join('');
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderCatPills();
+          renderQuestions();
+        });
+      });
+    }
+
+    function filteredQuestions() {
+      const term = searchTerm.trim().toLowerCase();
+      return QUESTIONS.filter(q => {
+        if (activeCat !== 'all' && q.cat !== activeCat) return false;
+        if (onlyCritical && !q.crit) return false;
+        if (term) {
+          const note = (state.notes[q.id] || '').toLowerCase();
+          return q.q.toLowerCase().includes(term) || q.why.toLowerCase().includes(term) || note.includes(term);
+        }
+        return true;
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      const list = filteredQuestions();
+      if (!list.length) {
+        container.innerHTML = `<div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-8 text-center text-sm text-[var(--muted-foreground)]">ไม่พบคำถามที่ตรงกับเงื่อนไขค้นหา</div>`;
+        return;
+      }
+
+      const catsToShow = activeCat === 'all' ? CATEGORIES : CATEGORIES.filter(c => c.id === activeCat);
+      container.innerHTML = catsToShow.map(c => {
+        const qs = list.filter(q => q.cat === c.id);
+        if (!qs.length) return '';
+        return `
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+              <h2 class="text-sm sm:text-base font-semibold" style="color:${c.color}">${c.full}</h2>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${qs.filter(q => state.checked[q.id]).length} / ${qs.length} ข้อ</span>
+            </div>
+            <div class="space-y-3">
+              ${qs.map(q => {
+                const isDone = !!state.checked[q.id];
+                const noteVal = esc(state.notes[q.id] || '');
+                return `
+                  <article class="rounded-xl border p-3.5 sm:p-4 space-y-2.5 transition-colors ${isDone ? 'q-checked' : 'bg-[var(--content)] border-[var(--card-border)]'}">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                      <input type="checkbox" data-check="${q.id}" ${isDone ? 'checked' : ''} class="mt-1 w-4 h-4 accent-[var(--success)] shrink-0" />
+                      <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-xs font-bold tabular-nums text-[var(--muted-foreground)]">ข้อ ${q.id}</span>
+                          ${q.crit
+                            ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--error)] text-[var(--error)]">สำคัญมาก</span>'
+                            : '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--card-border)] text-[var(--muted-foreground)]">ควรเช็ก</span>'}
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold leading-relaxed">${q.q}</div>
+                        <div class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong>เหตุผลที่ต้องถาม:</strong> ${q.why}</div>
+                      </div>
+                    </label>
+                    <textarea data-note="${q.id}" rows="2" placeholder="จดคำตอบที่ได้จากค่ายมือถือ / ดีลเลอร์ / ทนาย ตรงนี้ (บันทึกอัตโนมัติ)..."
+                      class="w-full px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--card-border)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">${noteVal}</textarea>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[data-check]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          state.checked[cb.dataset.check] = cb.checked;
+          saveState();
+          updateProgress();
+          renderQuestions();
+        });
+      });
+
+      container.querySelectorAll('textarea[data-note]').forEach(ta => {
+        ta.addEventListener('input', () => {
+          state.notes[ta.dataset.note] = ta.value;
+          saveState();
+        });
+      });
+    }
+
+    async function copyText(text, btnId, origLabel) {
+      const btn = document.getElementById(btnId);
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'คัดลอกเรียบร้อย ✓';
+      } catch {
+        btn.textContent = 'เบราว์เซอร์บล็อกการคัดลอก';
+      }
+      setTimeout(() => { btn.textContent = origLabel; }, 2200);
+    }
+
+    document.getElementById('copy-cat').addEventListener('click', () => {
+      const qs = filteredQuestions();
+      const title = activeCat === 'all' ? 'ชุดคำถามตรวจสอบครบ 40 ข้อ (MY53)' : CATEGORIES.find(c => c.id === activeCat).full;
+      const text = title + '\n\n' + qs.map(q => `${q.id}. ${q.q}`).join('\n');
+      copyText(text, 'copy-cat', 'คัดลอกคำถามในหมวดนี้');
+    });
+
+    document.getElementById('copy-all').addEventListener('click', () => {
+      const lines = ['สรุปชุดคำถาม + คำตอบที่บันทึกไว้ — โปรเจกต์ MY53 (work.miary.uk)\n'];
+      CATEGORIES.forEach(c => {
+        lines.push(`\n## ${c.full}`);
+        QUESTIONS.filter(q => q.cat === c.id).forEach(q => {
+          const mark = state.checked[q.id] ? '[✓]' : '[ ]';
+          const note = (state.notes[q.id] || '').trim();
+          lines.push(`${mark} ${q.id}. ${q.q}`);
+          if (note) lines.push(`    คำตอบ: ${note}`);
+        });
+      });
+      copyText(lines.join('\n'), 'copy-all', 'คัดลอกคำถาม + คำตอบที่จดทั้งหมด');
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      if (!confirm('ต้องการล้างเครื่องหมายติ๊กและคำตอบที่จดไว้ทั้งหมดในเครื่องนี้หรือไม่?')) return;
+      state = { checked: {}, notes: {} };
+      saveState();
+      updateProgress();
+      renderQuestions();
+    });
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchTerm = e.target.value;
+      renderQuestions();
+    });
+
+    document.getElementById('only-critical').addEventListener('change', e => {
+      onlyCritical = e.target.checked;
+      renderQuestions();
+    });
+
+    renderCatPills();
+    updateProgress();
+    renderQuestions();
+  </script>
+</body>
+</html>
