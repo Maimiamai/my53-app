@@ -103,8 +103,6 @@
 
     let state = loadState();
     let stepStartedAt = Date.now();
-    let syncStatus = 'idle'; // 'idle' | 'saving' | 'saved' | 'queued' | 'error'
-    let syncMessage = 'บันทึกอัตโนมัติทุกข้อ';
     let isFlushing = false;
 
     function defaultState() {
@@ -186,26 +184,6 @@
       };
     }
 
-    function updateSyncPill() {
-      const pill = document.getElementById('sync-pill');
-      if (!pill) return;
-      let color = 'var(--muted-foreground)';
-      let bg = 'var(--content)';
-      let dot = '#94a3b8';
-      if (syncStatus === 'saving') {
-        color = 'var(--primary)'; bg = 'var(--secondary)'; dot = '#2563eb';
-      } else if (syncStatus === 'saved') {
-        color = 'var(--success)'; bg = 'var(--success-bg)'; dot = '#16a34a';
-      } else if (syncStatus === 'queued') {
-        color = 'var(--warning)'; bg = 'var(--warning-bg)'; dot = '#d97706';
-      } else if (syncStatus === 'error') {
-        color = 'var(--error)'; bg = 'var(--error-bg)'; dot = '#dc2626';
-      }
-      pill.style.color = color;
-      pill.style.background = bg;
-      pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${dot}"></span><span>${esc(syncMessage)}</span>`;
-    }
-
     async function ensureSession() {
       if (state.sessionId && state.sessionToken) return true;
       const res = await fetch('/api/survey/start', {
@@ -255,13 +233,8 @@
           state.queue.shift();
           persistState();
         }
-        syncStatus = 'saved';
-        syncMessage = 'บันทึกแล้ว';
-        updateSyncPill();
       } catch {
-        syncStatus = 'queued';
-        syncMessage = `รอซิงก์ ${state.queue.length} ข้อ`;
-        updateSyncPill();
+        // Keep queued items in localStorage to retry on next step or reconnect
       } finally {
         isFlushing = false;
       }
@@ -270,8 +243,6 @@
     function resetForFreshStart() {
       state = defaultState();
       stepStartedAt = Date.now();
-      syncStatus = 'idle';
-      syncMessage = 'บันทึกอัตโนมัติทุกข้อ';
       persistState();
       render();
     }
@@ -320,10 +291,6 @@
         duration_ms: durationMs,
       });
       persistState();
-
-      syncStatus = 'saving';
-      syncMessage = 'กำลังบันทึก...';
-      updateSyncPill();
       flushQueue();
     }
 
@@ -398,7 +365,6 @@
           </div>
           <div class="flex items-center justify-between gap-2 text-xs">
             <span class="font-semibold text-[var(--foreground)] truncate">ส่วน ${sec.index}/4 · ${esc(sec.shortTitle)}</span>
-            <div id="sync-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap shrink-0"></div>
           </div>
         </header>
 
@@ -452,22 +418,17 @@
           </div>
         </main>
 
-        <footer class="sticky bottom-0 px-4 pt-3 safe-bottom border-t border-[var(--card-border)] bg-[var(--card)] space-y-2">
-          <div class="flex items-center gap-2">
-            <button type="button" id="btn-prev" ${q.step === 1 ? 'disabled' : ''}
-              class="min-h-[48px] px-3.5 py-2.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-40 whitespace-nowrap">
-              ← ย้อน
-            </button>
-            <button type="button" id="btn-next"
-              class="flex-1 min-h-[48px] px-4 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer hover:opacity-95 transition-opacity inline-flex items-center justify-center gap-1.5">
-              ${isLast
-                ? '<span>บันทึก &amp; ส่งคำตอบครบ 18 ข้อ</span><svg viewBox="0 0 16 16" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>'
-                : 'บันทึก &amp; ข้อถัดไป →'}
-            </button>
-          </div>
-          <p class="text-[11px] text-center text-[var(--muted-foreground)] leading-snug">
-            บันทึกคำตอบอัตโนมัติทุกครั้งที่กดถัดไป
-          </p>
+        <footer class="sticky bottom-0 px-4 pt-3 safe-bottom border-t border-[var(--card-border)] bg-[var(--card)] flex items-center gap-2">
+          <button type="button" id="btn-prev" ${q.step === 1 ? 'disabled' : ''}
+            class="min-h-[48px] px-3.5 py-2.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-40 whitespace-nowrap">
+            ← ย้อน
+          </button>
+          <button type="button" id="btn-next"
+            class="flex-1 min-h-[48px] px-4 py-2.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold cursor-pointer hover:opacity-95 transition-opacity inline-flex items-center justify-center gap-1.5">
+            ${isLast
+              ? '<span>ส่งคำตอบครบ 18 ข้อ</span><svg viewBox="0 0 16 16" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>'
+              : 'ข้อถัดไป →'}
+          </button>
         </footer>
       `;
     }
@@ -487,7 +448,6 @@
                   บันทึกคำตอบทั้ง <strong class="text-[var(--foreground)] tabular-nums">${answered} / 18 ข้อ</strong> เรียบร้อยแล้ว
                 </p>
               </div>
-              <div id="sync-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"></div>
             </div>
 
             <div class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-2.5 max-h-[360px] overflow-y-auto">
@@ -522,7 +482,6 @@
       const app = document.getElementById('app');
       if (state.view === 'done') {
         app.innerHTML = renderDone();
-        updateSyncPill();
         document.getElementById('btn-edit').addEventListener('click', () => {
           state.view = 'question';
           state.step = 1;
@@ -533,7 +492,6 @@
         document.getElementById('btn-new-round').addEventListener('click', resetForFreshStart);
       } else {
         app.innerHTML = renderQuestion();
-        updateSyncPill();
         document.querySelectorAll('[data-choice-idx]').forEach((btn) => {
           btn.addEventListener('click', () => selectChoice(btn.dataset.choiceVal));
         });
