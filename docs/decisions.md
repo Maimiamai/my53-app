@@ -19,3 +19,7 @@
 ## 2027-01-01 — Expand `MY53` into Real-World Market & Legal-Weighting Knowledge Base + Lawyer Brief
 - **Decision:** Document how established Thai sellers actually operate (Shopee/Lazada unregistered SIMs, mall `ลูกตู้`/sub-dealers with Smart Card Readers, 10,000+ lucky-number stock sites, carrier VIP/NBTC auctions, and corporate vending SIMs), weight 7 Thai laws into 4 tiers (`✓` / `!` / `?` / `✕`), and isolate exactly 6 high-ROI questions for Mia's personal lawyer in `market.html`, `docs/market_operations_and_legal_map_th.md`, and `docs/lawyer_brief_th.md`.
 - **Reason:** Public research alone cannot settle private corporate MSA clauses (Anti-Resale / fleet contagion) or tailored tax/contract wording; focusing the database on lawful market paths maximizes practical options while keeping lawyer consultation fast and targeted.
+
+## 2027-01-01 — Add Standalone 40-Question Due-Diligence Hub (`questions.html`)
+- **Decision:** Create a dedicated page (`https://work.miary.uk/questions.html`) backed by `docs/questions_playbook_th.md` organizing 40 actionable questions across 6 stakeholders (carrier corporate sales, blank-SIM wholesalers, sub-dealer onboarding, vending engineers, lawyer/accountant, and market checks) with client-side `localStorage` tracking and note-taking.
+- **Reason:** Separates field verification from background reading so Mia's vending-machine company team can track answers directly without adding backend storage or leaking private answers to a public repo.

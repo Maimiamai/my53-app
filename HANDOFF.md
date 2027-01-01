@@ -1,5 +1,15 @@
 ## Resume here
-<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-01T16:30:00+07:00","assistant":"Antigravity","summary":"เพิ่มหน้า market.html (ตลาดซิมจริง Shopee/Lazada/ร้านตู้/เว็บเบอร์มงคล + แผนที่กฎหมาย 7 ฉบับ + 6 คำถามถามทนายส่วนตัว) เชื่อมเมนูครบทั้ง 3 หน้าบน work.miary.uk และ PR #237 ใน MY00 ผ่าน CI 2/2 แล้ว","next":"Take the 6-question lawyer brief (docs/lawyer_brief_th.md) plus actual vending-company corporate MSA to Mia's personal lawyer; merge Maimiamai/miary-home#237 when approved.","blockers":[],"handbook":null} -->
+<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-01T23:10:00+07:00","assistant":"Antigravity","summary":"เพิ่มหน้า questions.html (ชุดคำถามครบ 40 ข้อ แยก 6 ฝ่าย พร้อมช่องจดคำตอบอัตโนมัติในเบราว์เซอร์และปุ่มคัดลอก/พิมพ์) บน work.miary.uk และเชื่อมเมนูครบทั้ง 5 ลิงก์แล้ว","next":"Send https://work.miary.uk/questions.html to the vending-company team and personal lawyer to collect answers, then bring the filled export back to design the execution pilot.","blockers":[],"handbook":null} -->
+
+### 2027-01-01 23:10 (+07:00) — [Antigravity]
+- **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-questions-page` -> PR #4 -> `main`)
+- **Goal:** Provide a standalone, comprehensive 40-question due-diligence hub (`questions.html`) on `https://work.miary.uk/` so Mia's vending-machine company team can gather answers from carriers, wholesalers, sub-dealer onboarding, vending engineers, lawyer/accountant, and market checks.
+- **Completed work:**
+  - Added `questions.html` (40 questions across 6 categories, search, critical-only filter, live progress bar, `localStorage` checkbox + answer notes, per-category/full copy buttons, A4 print CSS)
+  - Added `docs/questions_playbook_th.md` as Markdown source of truth
+  - Unified 5-link navigation across `index.html`, `market.html`, `questions.html`, `venn.html`, and `sim_types_guide_th.pdf`
+  - Confirmed `Maimiamai/miary-home#237` is already merged and `MY53` is listed as `"live"` on `miary-home` `main`
+- **Next concrete action:** Collect written answers on the critical items (Corporate MSA Anti-Resale, M2M vs Voice+OTP, wholesale unregistered SIM MOQ/expiry, lawyer sign-off) via `https://work.miary.uk/questions.html`.
 
 ### 2027-01-01 16:30 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-market-legal-db` -> PR #3 -> `main`)
