@@ -1,5 +1,15 @@
 ## Resume here
-<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T00:10:00+07:00","assistant":"Antigravity","summary":"เพิ่มแบบสอบถามมือถือ 18 ข้อหลัก (Story Stepper ปุ่มใหญ่ 2×2) บันทึกลง Cloudflare D1 อัตโนมัติทุกครั้งที่กดถัดไป พร้อมหน้า Admin ล็อกอินด้วย Username/Password ที่ไอคอนกุญแจมุมขวาบนบน work.miary.uk (PR #5 รอตั้งค่า secrets และ merge)","next":"Finish setting ADMIN_USERNAME and ADMIN_PASSWORD in Cloudflare Pages Secrets, merge PR #5, verify live survey/admin endpoints on https://work.miary.uk/, and log the D1 + deploy in miary-home/docs/action-log.md.","blockers":["Awaiting Mia to enter ADMIN_USERNAME and ADMIN_PASSWORD as Encrypted Secrets in Cloudflare Pages Dashboard"],"handbook":null} -->
+<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T00:54:00+07:00","assistant":"Antigravity","summary":"ปรับหน้าแบบสอบถาม /survey ให้เปิดตรงเข้าข้อ 1 ทันที (ตัดหน้าแรก ช่องชื่อ และลิงก์ MY53 ออกทั้งหมด) พร้อมเปิดใช้งานจริงกับ my53-db-temp และหน้าแอดมิน /admin บน work.miary.uk","next":"Send https://work.miary.uk/survey (or ?ref=<tag>) to the industry insider, then review responses via the top-right key icon or https://work.miary.uk/admin.","blockers":[],"handbook":null} -->
+
+### 2027-01-02 00:54 (+07:00) — [Antigravity]
+- **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-survey-direct-q1` -> PR #6 -> `main`)
+- **Goal:** Remove the start/intro/name screen and all `MY53` references/links from `survey.html` so respondents land directly on Question 1 on `https://work.miary.uk/survey`.
+- **Completed work:**
+  - Removed `renderStart()`, `startNewSession()`, `resumeSession()`, and the `respondent-name` field from `survey.html`
+  - Added automatic `ensureSession()` inside `flushQueue()` so `POST /api/survey/start` runs silently (with `respondent_name: null`, preserving optional `?ref=`/`?k=` and passive device metadata) on the first `Next`/`Skip` tap
+  - Normalized legacy `localStorage` entries with `view: 'start'` to `question` (or `done` if completed)
+  - Removed `← MY53` / `กลับหน้าหลัก MY53` links and `MY53` text from `<title>`, question screen, and completion screen
+- **Next concrete action:** Share `https://work.miary.uk/survey` and inspect collected answers in `https://work.miary.uk/admin`.
 
 ### 2027-01-02 00:10 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-survey-d1-admin` -> PR #5 -> `main`)
