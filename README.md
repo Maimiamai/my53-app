@@ -23,9 +23,10 @@ Visual Thai-first guide explaining Thailand's mobile SIM card taxonomy, transfer
 | `admin.html` | Custom Username/Password protected admin report portal (responses, step-by-step save logs, edge/device metadata, Markdown/CSV/JSON export, 90-day purge, MY00 §6 audit logs) |
 | `venn.html` | Interactive 3-Circle Venn Feasibility Map + Profit/Hidden-Cost Simulator + Corporate Rep Checklist |
 | `sim_types_guide_th.pdf` | Pre-rendered 3-page A4 Portrait print-ready PDF (`339 KB`) |
-| `migrations/0001_init.sql` | Cloudflare D1 (SQLite) schema for `survey_sessions`, `survey_answers`, `survey_step_events`, `login_attempts`, and `audit_logs` |
+| `migrations/0001_init.sql`, `migrations/0002_page_visits.sql` | Cloudflare D1 (SQLite) schema for `survey_sessions`, `survey_answers`, `survey_step_events`, `login_attempts`, `audit_logs`, and `page_visits` |
+| `visit.js` | Shared lightweight passive visit beacon loaded by public pages (`/`, `/survey`, `/market`, `/questions`, `/venn`; excluded from `/admin`) |
 | `shared/` | Shared Web Crypto auth/validation helpers (`security.js`) and core 18-question schema (`survey_data.js`) outside `/functions` |
-| `functions/api/` | Cloudflare Pages Functions backend (`_middleware.js`, `/survey/{start,step,complete}`, `/admin/{login,logout,session,logs}`) |
+| `functions/api/` | Cloudflare Pages Functions backend (`_middleware.js`, `visit.js`, `/survey/{start,step,complete}`, `/admin/{login,logout,session,logs}`) |
 | `_headers` | Static security headers for Cloudflare Pages |
 | `docs/questions_playbook_th.md` | Markdown source of truth for all 40 due-diligence questions |
 | `docs/market_operations_and_legal_map_th.md` | Full Thai research base covering real-world market channels and 7 weighted Thai laws |
