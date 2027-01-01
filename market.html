@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY53 · ตลาดจริงเขาทำกันยังไง? แผนที่กฎหมายครบชุด & ชุดคำถามถามทนาย</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+      --purple: #7c3aed;
+    }
+    body {
+      font-family: "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .filter-pill.active,
+    .channel-card.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .channel-card {
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .channel-card:active {
+      transform: translateY(1px);
+    }
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      section, header, article { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+
+  <!-- Unified MY53 Top Navigation -->
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex flex-wrap items-center gap-2 text-xs">
+    <a href="./" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+      คู่มือประเภทซิม
+    </a>
+    <a href="./market.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">
+      ตลาดจริง &amp; กฎหมาย + ถามทนาย
+    </a>
+    <a href="./venn.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+      แผนภาพ Venn 3 วง
+    </a>
+    <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+      PDF A4 (3 หน้า)
+    </a>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- Hero -->
+    <header class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col gap-3">
+        <div class="space-y-1.5 w-full">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-semibold">
+            MY53 · ฐานข้อมูลตลาดจริง &amp; กฎหมายครบชุด (อัปเดต 1 ม.ค. 2570)
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
+            ร้านค้าในไทยเขาขายซิมกันยังไง? อะไรทำได้-อะไรสีเทา และควรถามอะไรทนายส่วนตัว
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            กวาดข้อมูลจริงจากตลาด <strong class="text-[var(--foreground)]">Shopee / Lazada</strong>, <strong class="text-[var(--foreground)]">ร้านตู้/ร้านซ่อมมือถือในห้าง</strong>, <strong class="text-[var(--foreground)]">เว็บเบอร์มงคลหมื่นเบอร์</strong>, และ <strong class="text-[var(--foreground)]">ค่ายมือถือ</strong> พร้อมแผนที่กฎหมาย 7 ฉบับ และคัดเฉพาะ <strong class="text-[var(--foreground)]">6 คำถามคม ๆ</strong> เพื่อนำไปปรึกษาทนายส่วนตัวโดยไม่เสียเวลา
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+            พิมพ์หน้านี้ / PDF
+          </button>
+          <a href="#lawyer-brief" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
+            ข้ามไปชุดคำถามส่งทนาย (6 ข้อ)
+          </a>
+        </div>
+      </div>
+
+      <!-- 4-level Weight Legend -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-[var(--card-border)] text-xs">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full shrink-0" style="background:var(--success)"></span>
+          <div><strong class="text-[var(--success)]">✓ ทำได้ชัด</strong><div class="text-[var(--muted-foreground)]">กฎหมายเปิดช่องตรง</div></div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full shrink-0" style="background:var(--warning)"></span>
+          <div><strong class="text-[var(--warning)]">! มีเงื่อนไข</strong><div class="text-[var(--muted-foreground)]">ทำได้ถ้าทำครบกฎ</div></div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full shrink-0" style="background:var(--purple)"></span>
+          <div><strong style="color:var(--purple)">? สีเทา / ถามทนาย</strong><div class="text-[var(--muted-foreground)]">ขึ้นกับสัญญาเฉพาะราย</div></div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full shrink-0" style="background:var(--error)"></span>
+          <div><strong class="text-[var(--error)]">✕ ห้ามเด็ดขาด</strong><div class="text-[var(--muted-foreground)]">ผิดกฎหมาย / โดนแบน</div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: How Real Thai Sellers Actually Operate -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="space-y-1.5">
+        <div class="step-badge">ส่วนที่ 1 · ตลาดจริงเขาทำกันยังไง</div>
+        <h2 class="text-lg sm:text-xl font-semibold">5 ช่องทางที่ร้านค้าในไทยทำมานานหลายสิบปี (กดเลือกดูขั้นตอนจริง)</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          ความลับของวงการคือ: <strong>ร้านส่วนใหญ่ไม่ได้ลงทะเบียนซิมชื่อตัวเองไว้ขาย</strong> แต่ใช้ <em>ซิมเปล่าที่ยังไม่ลงทะเบียน</em> หรือให้ลูกค้า/ตัวแทนเปิดชื่อผู้ซื้อจริงเป็นคนแรก
+        </p>
+      </div>
+
+      <div id="channel-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      <div id="channel-detail" class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 sm:p-5 space-y-4"></div>
+    </section>
+
+    <!-- SECTION 2: 3 Realistic Legal Paths for Mia -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="space-y-1.5">
+        <div class="step-badge">ส่วนที่ 2 · ทางเลือกที่ไปต่อได้</div>
+        <h2 class="text-lg sm:text-xl font-semibold">สรุป 3 เส้นทางที่เปิดกว้างให้คุณทำธุรกิจอย่างถูกกฎหมาย</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--success)] p-4 space-y-2">
+          <div class="font-bold text-[var(--success)]">เส้นทาง A · เริ่มเร็วสุด / ต้นทุนต่ำ</div>
+          <h3 class="text-base font-semibold">ขายซิมเปล่าออนไลน์ (แบบ Shopee/Lazada)</h3>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            รับซื้อ <strong>ซิมเปล่าที่ยังไม่ลงทะเบียน</strong> จากดีลเลอร์/ยี่ปั๊ว → ขายออนไลน์พร้อมระบุชัดว่าให้ลูกค้าเปิดเบอร์เองผ่าน <code>myAIS / True App / dtac App + ThaiD</code> ไม่แตะบัตรประชาชนลูกค้าเลย
+          </p>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--link)] p-4 space-y-2">
+          <div class="font-bold text-[var(--link)]">เส้นทาง B · ขยายจริงจัง (แบบร้านตู้ในห้าง)</div>
+          <h3 class="text-base font-semibold">สมัครลูกตู้ / Sub-Dealer + Smart Card Reader</h3>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            สมัครตัวแทนย่อยผ่านดีลเลอร์พื้นที่ (<code>Telewiz / ADP / True-dtac</code>) หรือ <code>AIS Partner / True Smart Merchant</code> บุคคลธรรมดาก็สมัครได้ ลงทะเบียนชื่อลูกค้าสดหน้าร้านพร้อมรับค่าคอมเติมเงิน/แพ็กเสริม
+          </p>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border p-4 space-y-2" style="border-color:var(--purple)">
+          <div class="font-bold" style="color:var(--purple)">เส้นทาง C · ใช้สิทธิ์บริษัทตู้ Vending เดิม</div>
+          <h3 class="text-base font-semibold">ตรวจสัญญาก่อนโอนเบอร์ที่ไม่ใช่ M2M/IoT</h3>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">
+            ให้ทนายตรวจสัญญาองค์กรจริงว่ามีข้อห้าม <em>Anti-Resale</em> หรือไม่ หากไม่มีและครบสัญญาแล้วจึงโอนเปลี่ยนชื่อเสร็จ 100% ก่อนส่งมอบ *(งดยุ่งกับ M2M/IoT เพราะปิดโทร &amp; OTP)*
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 7-Law Weighted Map -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="space-y-1.5">
+        <div class="step-badge">ส่วนที่ 3 · แผนที่กฎหมายครบชุด</div>
+        <h2 class="text-lg sm:text-xl font-semibold">กวาดข้อกฎหมายไทย 7 ฉบับ พร้อมชั่งน้ำหนักความเสี่ยง</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">กดกรองตามระดับ เพื่อแยกชัดเจนว่าอันไหนทำได้ชัด อันไหนมีเงื่อนไข และอันไหนต้องเอาไปให้ทนายฟันธง</p>
+      </div>
+
+      <div id="law-filters" class="no-print flex flex-wrap gap-2 text-xs"></div>
+      <div id="law-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- SECTION 4: Global Perspective Note -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-2">
+      <div class="text-xs font-semibold text-[var(--muted-foreground)]">มุมมองเทียบประเทศ (ทำไมแต่ละประเทศกฎไม่เหมือนกัน?)</div>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+        ของชิ้นเดียวกัน (ซิมการ์ด) แต่ละประเทศวางกติกาต่างกันจริง — หลายประเทศในยุโรป/สหรัฐฯ ยังเปิดซิมเติมเงินบางรุ่นได้โดยไม่ต้องสแกน Liveness เทียบชิปบัตรเหมือนไทย แต่ <strong class="text-[var(--foreground)]">ประเทศไทยยกระดับกฎช่วงปี 2566–2569 เพื่อตัดวงจรซิมม้าและแก๊งคอลเซ็นเตอร์</strong> ดังนั้นวิธีเล่นเกมในไทยให้ถูกกฎและโตได้ยาวที่สุด คือ <strong class="text-[var(--foreground)]">ให้ค่ายมือถือเป็นผู้ยืนยันตัวตน (e-KYC) กับผู้ซื้อจริงโดยตรง</strong> แทนการพักซิมไว้ในชื่อของเราครับ
+      </p>
+    </section>
+
+    <!-- SECTION 5: Surgical Lawyer Brief (6 Questions) -->
+    <section id="lawyer-brief" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="step-badge">ส่วนที่ 4 · พร้อมส่งให้ทนายส่วนตัว</div>
+          <h2 class="text-lg sm:text-xl font-semibold">6 คำถามคม ๆ (คัดเฉพาะจุดที่ต้องให้ทนายฟันธง)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">เตรียมสำเนาสัญญาองค์กรซิมตู้ Vending และหนังสือบริคณห์สนธิ (วัตถุประสงค์ข้อ 3) ติดไปด้วยจะคุ้มค่าทนายที่สุด</p>
+        </div>
+        <button id="copy-lawyer" type="button" class="no-print px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shrink-0">
+          คัดลอกชุดคำถามส่งทนาย (6 ข้อ)
+        </button>
+      </div>
+
+      <div id="lawyer-list" class="space-y-3"></div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-4">
+      MY53 · ฐานข้อมูลนี้เป็นสรุปการวิจัยจากแหล่งสาธารณะเพื่อเตรียมปรึกษาทนายความ (ไม่ใช่คำปรึกษากฎหมายอย่างเป็นทางการ) · เอกสารอ้างอิงเต็มอยู่ใน repo <code>Maimiamai/my53-app</code> (<code>docs/market_operations_and_legal_map_th.md</code> และ <code>docs/lawyer_brief_th.md</code>) · อัปเดต 1 ม.ค. 2570
+    </footer>
+  </div>
+
+  <script>
+    const WEIGHT_META = {
+      ok:   { label: 'ทำได้ชัด',       sym: '✓', color: 'var(--success)' },
+      cond: { label: 'มีเงื่อนไข',     sym: '!', color: 'var(--warning)' },
+      gray: { label: 'สีเทาถามทนาย',   sym: '?', color: 'var(--purple)' },
+      no:   { label: 'ห้ามเด็ดขาด',    sym: '✕', color: 'var(--error)' }
+    };
+
+    const CHANNELS = [
+      {
+        id: 'shopee',
+        title: 'Shopee / Lazada',
+        sub: 'ซิมเทพ · ซิมเบอร์สวยออนไลน์',
+        weight: 'ok',
+        simGroup: 'กลุ่ม 3: ซิมเปล่าที่ยังไม่ลงทะเบียน (Unregistered Consumer Prepaid)',
+        summary: 'ร้านออนไลน์ส่วนใหญ่ไม่ได้ลงทะเบียนซิมไว้ก่อน แต่ขายเป็น "ซิมเปล่าในซอง" ให้ลูกค้าไปยืนยันตัวตนเปิดเบอร์เองที่บ้าน',
+        steps: [
+          'รับซิมเปล่าจากดีลเลอร์/ยี่ปั๊ว',
+          'ลงรูปปกซิม + เลขเบอร์ใน Shopee/Lazada',
+          'ส่งพัสดุซิมเปล่าให้ลูกค้า',
+          'ลูกค้าเปิดเบอร์เองผ่าน myAIS / True / dtac App + ThaiD'
+        ],
+        canDo: [
+          'ไม่ติดโควตาถือครอง 5 ซิม/บัตร เพราะยังไม่มีชื่อใครผูก',
+          'ไม่เก็บสำเนาบัตรประชาชนลูกค้า → ตัดภาระ PDPA ม.26',
+          'ทำเป็นรายได้เสริมเริ่มจากลอตเล็กได้ทันที'
+        ],
+        watchOut: [
+          'ห้ามขอรูปบัตร/รูปหน้าลูกค้าทางแชตไปลงทะเบียนให้ (ผิดกฎหมาย & โดนแบนร้าน)',
+          'ห้ามขายซิมที่เปิดใช้งานแล้วพร้อมใช้โดยไม่โอนชื่อ',
+          'ระวังวันหมดอายุหน้าซอง (Activation Expiry)'
+        ]
+      },
+      {
+        id: 'mall',
+        title: 'ร้านตู้ / ร้านซ่อมในห้าง',
+        sub: 'ลูกตู้ · Retailer · ARS',
+        weight: 'ok',
+        simGroup: 'กลุ่ม 3: ซิมเปล่าดีลเลอร์ (เปิดเบอร์ผ่านแอปตัวแทนของค่าย)',
+        summary: 'ร้านมือถือเล็ก ๆ ในห้างไม่ได้ดีลตรงกับสำนักงานใหญ่ แต่สมัครเป็น "ลูกตู้" ผ่านดีลเลอร์ประจำจังหวัด (ADP / Telewiz / เซลล์ส่งซิม)',
+        steps: [
+          'ใช้บัตรประชาชน + รูปหน้าร้าน + บัญชีธนาคาร สมัครลูกตู้',
+          'รับซิมเปล่า + แอปตัวแทน (AIS Partner / True Smart Merchant)',
+          'เสียบบัตรประชาชนจริงลูกค้าด้วย Smart Card Reader',
+          'สแกนหน้า Liveness เปิดเบอร์ตรงเข้าชื่อลูกค้า + ได้ค่าคอม'
+        ],
+        canDo: [
+          'บุคคลธรรมดาก็สมัครเป็นลูกตู้ได้ ไม่จำเป็นต้องเปิดบริษัทใหญ่',
+          'เปิดเบอร์ให้ลูกค้าได้ทันทีที่หน้าร้านและได้รายได้เสริมจากเติมเงิน/แพ็กเน็ต (~3% ตามเงื่อนไขค่าย)',
+          'ถูกกฎ กสทช. และสัญญาค่าย 100%'
+        ],
+        watchOut: [
+          'หลัง พ.ย. 2568 ร้านนอกศูนย์ต้องมี Smart Card Reader ที่ค่ายรับรองเท่านั้น',
+          'เด็กอายุต่ำกว่า 18 ปีต้องได้รับความยินยอมผู้ปกครอง (ก.พ. 2569)'
+        ]
+      },
+      {
+        id: 'luckyweb',
+        title: 'เว็บเบอร์มงคลหมื่นเบอร์',
+        sub: 'สต็อกปกซิม + นายหน้า VIP',
+        weight: 'cond',
+        simGroup: 'กลุ่ม 3: ซิมเปล่าดีลเลอร์ + กลุ่ม 1: เบอร์ VIP ฝากขาย/นายหน้า',
+        summary: 'เว็บที่ถือเบอร์หลักหมื่นไม่ได้เปิดซิมเป็นชื่อเจ้าของเว็บ แต่เก็บเฉพาะ "บาร์โค้ด/ปกซิมเปล่า" ในฐานข้อมูล และทำนายหน้าจับคู่สำหรับเบอร์รายเดือน',
+        steps: [
+          'รับซิมเปล่าลอตใหญ่จากดีลเลอร์ (เก็บข้อมูลปกซิมในระบบ)',
+          'ลูกค้าเลือกเบอร์ตามเลขศาสตร์/วันเกิดบนเว็บ',
+          'ซิมเปล่า → ส่งไปเปิดชื่อลูกค้าเอง / เบอร์ VIP → นัดโอนที่ศูนย์ก่อนส่งมอบ',
+          'ออกใบเสร็จ/บันทึกสต็อกแยกเลขเบอร์ (Serial)'
+        ],
+        canDo: [
+          'ไม่ต้องขอใบอนุญาตประกอบกิจการโทรคมนาคม (พ.ร.บ. 2544) เพราะเป็นร้านค้าปลีกสินค้า',
+          'ทำเป็นนายหน้าจับคู่เบอร์ไร้สต็อก (CapEx 0฿) เพื่อทดสอบตลาดได้ทันที'
+        ],
+        watchOut: [
+          'ต้องเช็กวันหมดอายุซิมเปล่าและแยกภาษีขายสินค้า ม.40(8) ออกจากค่านายหน้า ม.40(2)',
+          'เบอร์ที่ติดสัญญาค่ายต้องรอครบ 90–365 วันก่อนโอน'
+        ]
+      },
+      {
+        id: 'carrier',
+        title: 'ค่ายมือถือ & ประมูล กสทช.',
+        sub: 'AIS · True/dtac · NT · Auction',
+        weight: 'ok',
+        simGroup: 'กลุ่ม 1: Consumer Postpaid (เบอร์ Super-VIP 777 / 789)',
+        summary: 'ต้นน้ำของเลขตองและเบอร์มังกรทั้งหมด ค่ายมือถือคัดออกขายพร้อมสัญญารายเดือน ส่วนเลขระดับท็อปถูกนำเข้าประมูล กสทช.',
+        steps: [
+          'กสทช. จัดสรร/ประมูลเลขสวย (auction.nbtc.go.th เริ่ม 20,000฿+)',
+          'ค่ายมือถือคัดเลขสวยลงพูล VIP รายเดือน (399–1,199+฿/ด.)',
+          'ขายพร้อมสัญญา 12 เดือน หรือออกหนังสือรับรองสิทธิผู้ชนะประมูล',
+          'รายย่อยใช้เป็นราคากลาง หรือรับเป็นนายหน้าให้ผู้ชนะประมูล'
+        ],
+        canDo: [
+          'เข้าร่วมประมูล กสทช. ได้อย่างถูกกฎหมาย 100% เพื่อนำสิทธิไปต่อยอด',
+          'ใช้เทียบราคาตลาดจริงก่อนตัดสินใจซื้อลอตซิม'
+        ],
+        watchOut: [
+          'นี่คือสาเหตุที่ซิมกล่องสุ่มทั่วไปเหลือเบอร์สวยระดับต้น–กลาง (~6%) ไม่ใช่ 20%',
+          'เงินลงทุนต่อเบอร์สูง (หลักหมื่นถึงหลักล้าน)'
+        ]
+      },
+      {
+        id: 'vending',
+        title: 'บริษัทตู้ Vending เบิกเอง',
+        sub: 'บริบทเฉพาะของคุณ (โอนก่อน 100%)',
+        weight: 'gray',
+        simGroup: 'กลุ่ม 2: Corporate SIM (ห้ามใช้ M2M / IoT)',
+        summary: 'เมื่อล็อกกฎจ่าย → โอนชื่อเสร็จ 100% → ค่อยส่งซิม ความเสี่ยงซิมม้าหายไป แต่ต้องตรวจสัญญาองค์กรจริงกับทนายเพื่อไม่ให้กระทบฟลีตตู้',
+        steps: [
+          'ให้ทนายตรวจสัญญาองค์กร (Anti-Resale / ค่าปรับ)',
+          'คัดเฉพาะซิมที่โทร+รับ OTP ได้ (ตัด M2M/IoT ออก)',
+          'รอครบสัญญา 12–24 ด. และรับเงินลูกค้า',
+          'ไปโอนชื่อที่ศูนย์ด้วยเอกสาร DBD ให้เสร็จก่อนส่งมอบซิม'
+        ],
+        canDo: [
+          'ซิมธรรมดา 40 เบอร์ถูกใช้งานจริงในตู้ Vending (Salvage Loss = 0฿)',
+          'ไม่เสี่ยงซิมม้าหากโอนชื่อเสร็จก่อนส่งมอบทุกครั้ง'
+        ],
+        watchOut: [
+          'สีเทาด้านสัญญาองค์กร: ค่ายอาจมองว่าเบิกซิมผิดวัตถุประสงค์และกระทบซิมตู้จริงทั้งฟลีต',
+          'ต้องตรวจวัตถุประสงค์ DBD ข้อ 3 และออก VAT 7% ถ้าบริษัทจด VAT แล้ว'
+        ]
+      }
+    ];
+
+    const LAWS = [
+      {
+        num: '1',
+        title: 'พ.ร.บ. การประกอบกิจการโทรคมนาคม พ.ศ. 2544',
+        weight: 'ok',
+        short: 'ขายซิมปลีก/ตัวแทน ไม่ต้องขอใบอนุญาต Operator จาก กสทช.',
+        impact: 'การซื้อซิมมาขายต่อในฐานะสินค้า หรือเปิดเว็บขายซิมเปล่า/นายหน้าเบอร์ ไม่ถือเป็นผู้ให้บริการโครงข่าย จึงไม่ต้องขอใบอนุญาตโทรคมนาคมใหญ่'
+      },
+      {
+        num: '2',
+        title: 'ประกาศ กสทช. 2567–2569 (ลงทะเบียน & ขายออนไลน์)',
+        weight: 'cond',
+        short: 'คุมเข้ม Liveness (ส.ค. 68), Smart Card Reader (พ.ย. 68), ผู้เยาว์ <18 ปี (ก.พ. 69)',
+        impact: 'ถือ 1–5 ซิม/ค่ายใช้เกณฑ์ปกติ (6–100 / 101+ ต้องชี้แจงเหตุผล); ต่างชาติ ≤3 ซิม/ค่าย และ Tourist SIM ≤60 วัน; ขายออนไลน์ต้องให้ลูกค้าเปิดเองผ่านแอปค่าย/ThaiD หรือขายผ่านลูกตู้ที่มี Smart Card Reader'
+      },
+      {
+        num: '3',
+        title: 'พ.ร.ก. อาชญากรรมทางเทคโนโลยี พ.ศ. 2566 & (ฉบับที่ 2) พ.ศ. 2568',
+        weight: 'no',
+        short: 'ห้ามโอนลอย / ห้ามรับบัตรลูกค้าลงทะเบียนแทน (มีผล 13 เม.ย. 2568)',
+        impact: 'มาตรา 9 (จำคุก ≤3 ปี / ปรับ ≤300,000฿) และมาตรา 11 (จำคุก 2–5 ปี / ปรับ 200,000–500,000฿) · เมื่อคุณล็อกกฎโอนชื่อเสร็จ 100% ก่อนส่งมอบ จึงตัดความเสี่ยงหลักนี้ได้ แต่ควรเก็บหลักฐานการโอนไว้ยืนยัน (ดูคำถามทนายข้อ 3)'
+      },
+      {
+        num: '4',
+        title: 'พ.ร.บ. ขายตรงและตลาดแบบตรง (สคบ.) + กฎกระทรวง พ.ศ. 2561',
+        weight: 'cond',
+        short: 'ขายออนไลน์เข้าข่ายตลาดแบบตรง แต่มีข้อยกเว้น SME / ≤1.8 ลบ.',
+        impact: 'บุคคลธรรมดารายได้อีคอมเมิร์ซ ≤1.8 ล้านบาท/ปี หรือ SME ที่จดทะเบียนกับ สสว. ได้รับยกเว้นไม่ต้องจดทะเบียนตลาดแบบตรง (ยังคงต้องติดป้ายราคาและรายละเอียดสินค้าชัดเจน)'
+      },
+      {
+        num: '5',
+        title: 'พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)',
+        weight: 'ok',
+        short: 'ขายซิมเปล่าไม่เก็บสำเนาบัตรลูกค้า → ความเสี่ยงต่ำมาก',
+        impact: 'ถ้าร้านเก็บแค่ชื่อ-ที่อยู่จัดส่งพัสดุตามฐานสัญญาจะปลอดภัย แต่ห้ามเด็ดขาดที่จะขอภาพถ่ายบัตรประชาชน/ใบหน้าลูกค้าทางแชตไปลงทะเบียนแทน (ชนข้อมูลอ่อนไหว ม.26 โทษปรับสูงสุด 5 ลบ.)'
+      },
+      {
+        num: '6',
+        title: 'ประมวลรัษฎากร, ทะเบียนพาณิชย์ & DBD',
+        weight: 'cond',
+        short: 'แยก ม.40(8) vs ม.40(2), CIT SME, วัตถุประสงค์ DBD ข้อ 3 และ VAT 7%',
+        impact: 'บุคคลธรรมดาจดทะเบียนพาณิชย์ใน 30 วัน (50฿); ขายซิมจริง = ม.40(8) หักเหมา 60% หรือตามจริง (นายหน้าอาจโดน ม.40(2)); รายได้เกิน 1.8 ลบ./ปี ต้องจด VAT และคิด 7% จากราคาขายเบอร์มงคลเต็มจำนวน'
+      },
+      {
+        num: '7',
+        title: 'สัญญาองค์กรค่ายมือถือ (Corporate MSA / Anti-Resale)',
+        weight: 'gray',
+        short: 'ข้อมูลไม่เปิดเผยสาธารณะ — ต้องตรวจตัวสัญญาจริงกับทนาย',
+        impact: 'เงื่อนไขเฉพาะบริษัท (ห้ามขายต่อ, โควตาโอนออก, ค่าปรับเลิกสัญญา, สิทธิระงับบัญชีฟลีตตู้ Vending) เป็นข้อตกลงลับเฉพาะราย ต้องให้ทนายตรวจเอกสารจริงก่อนเบิกซิมมาขาย'
+      }
+    ];
+
+    const LAWYER_QS = [
+      {
+        q: 'ในสัญญาองค์กรที่บริษัทตู้ Vending เซ็นกับค่ายมือถือ มีข้อห้ามนำซิมที่ไม่ใช่ M2M/IoT มาโอนเปลี่ยนชื่อขายให้บุคคลธรรมดาหรือไม่ และกระทบซิมในตู้จริงทั้งฟลีตได้ไหม?',
+        ctx: 'ตรวจสัญญาจริง (Private Enterprise MSA) ว่ามี Anti-Resale Clause หรือค่าปรับหรือไม่',
+        want: 'ฟันธงเป็นลายลักษณ์อักษร: โอนได้ไม่จำกัด / มีเพดาน / ห้ามเด็ดขาด'
+      },
+      {
+        q: 'หากซื้อ "ซิมเปล่าที่ยังไม่ลงทะเบียน" จากดีลเลอร์/ยี่ปั๊ว มาขายออนไลน์ (Shopee/Lazada/เว็บ) โดยให้ลูกค้าลงทะเบียนเองผ่าน myAIS / True / dtac App + ThaiD ต้องขอใบอนุญาตเพิ่มจาก กสทช. หรือไม่?',
+        ctx: 'อ้างอิงประกาศควบคุมการขายซิมออนไลน์ล่าสุดปี 2568–2569',
+        want: 'ยืนยันรายการเอกสารแหล่งที่มาสินค้า (ใบเสร็จ/บิลดีลเลอร์) ที่ต้องเก็บไว้'
+      },
+      {
+        q: 'เมื่อรับเงิน → โอนเปลี่ยนชื่อเสร็จ 100% → ค่อยส่งมอบซิม ต้องเก็บหลักฐานชุดไหนไว้บ้างเพื่อพิสูจน์ว่าพ้นความรับผิดตาม พ.ร.ก. ซิมม้า 2566 & 2568 หากวันหน้าผู้ซื้อนำไปใช้ผิด?',
+        ctx: 'ป้องกันหมายเรียกย้อนหลังจากการที่เบอร์เคยผูกชื่อเราหรือบริษัทมาก่อน',
+        want: 'เช็กลิสต์หลักฐานต่อ 1 รายการขาย + ระยะเวลาเก็บรักษาเอกสาร'
+      },
+      {
+        q: 'ควรแยกเปิดนิติบุคคลใหม่ (SPV) สำหรับธุรกิจเบอร์มงคล/ลูกตู้ เพื่อไม่ให้กระทบกระแสเงินสดและบัญชีซิมของบริษัทตู้ Vending เดิมหรือไม่?',
+        ctx: 'เทียบต้นทุนบัญชีรายปีกับการทำกำแพงกันความเสี่ยง (Liability Firewall)',
+        want: 'คำแนะนำโครงสร้างบริษัท + วัตถุประสงค์ DBD ข้อ 3'
+      },
+      {
+        q: 'ควรร่างสัญญาซื้อขาย/ใบเสร็จเบอร์มงคลอย่างไรให้สรรพากรจัดเป็นการขายสินค้า (ม.40(8)) ไม่ใช่ค่านายหน้า (ม.40(2)) และหากจด VAT ต้องคิด 7% จากราคาขายเบอร์มงคลเต็มจำนวนใช่ไหม?',
+        ctx: 'แยกสต็อกเบอร์มงคลออกจากซิมค่าใช้จ่ายตู้ Vending ในงบการเงิน',
+        want: 'ข้อความมาตรฐานบนใบเสร็จ/สัญญาซื้อขายและแนวทางลงบัญชีสต็อกรายเบอร์'
+      },
+      {
+        q: 'สำหรับร้านขายซิมเปล่าออนไลน์ที่เก็บแค่ชื่อ-ที่อยู่จัดส่งพัสดุ (ไม่เก็บบัตรลูกค้า) ต้องจัดทำเอกสาร PDPA และใช้สิทธิยกเว้นตลาดแบบตรง สคบ. (กฎกระทรวง 2561) อย่างไร?',
+        ctx: 'เตรียมเอกสารให้ถูกต้องตั้งแต่เปิดร้านวันแรกโดยไม่เกินความจำเป็น',
+        want: 'เทมเพลต Privacy Notice สั้น ๆ หน้าเว็บ/LINE OA และเช็กเงื่อนไขยกเว้น สคบ.'
+      }
+    ];
+
+    let activeChannel = 'shopee';
+    let activeLawFilter = 'all';
+
+    function weightBadge(w) {
+      const m = WEIGHT_META[w];
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border border-[var(--card-border)] bg-[var(--card)] whitespace-nowrap" style="color:${m.color}">
+        <span>${m.sym}</span><span>${m.label}</span>
+      </span>`;
+    }
+
+    function renderChannels() {
+      const grid = document.getElementById('channel-grid');
+      grid.innerHTML = CHANNELS.map(c => {
+        const active = c.id === activeChannel;
+        return `<button type="button" data-ch="${c.id}"
+          class="channel-card ${active ? 'active bg-[var(--content)]' : 'bg-[var(--card)] hover:border-[var(--border)]'} text-left rounded-xl border border-[var(--card-border)] p-3.5 space-y-2 cursor-pointer">
+          <div class="flex items-start justify-between gap-1.5">
+            <div class="text-sm font-semibold leading-snug">${c.title}</div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-snug">${c.sub}</div>
+          <div>${weightBadge(c.weight)}</div>
+        </button>`;
+      }).join('');
+
+      grid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeChannel = btn.dataset.ch;
+          renderChannels();
+        });
+      });
+
+      const curr = CHANNELS.find(x => x.id === activeChannel);
+      const wm = WEIGHT_META[curr.weight];
+      document.getElementById('channel-detail').innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+          <div class="space-y-1 max-w-3xl">
+            <div class="text-xs text-[var(--muted-foreground)]">ซิมที่ใช้จริง: <strong class="text-[var(--foreground)]">${curr.simGroup}</strong></div>
+            <h3 class="text-lg font-semibold leading-snug">${curr.title} — ${curr.sub}</h3>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${curr.summary}</p>
+          </div>
+          ${weightBadge(curr.weight)}
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--foreground)]">ขั้นตอนการทำงานจริง (ซ้าย → ขวา)</div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+            ${curr.steps.map((st, idx) => `
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3 text-xs sm:text-sm">
+                <div class="text-xs font-bold mb-1" style="color:${wm.color}">ขั้นที่ ${idx + 1}</div>
+                <div class="leading-snug">${st}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--success)]">✓ ข้อดี / สิ่งที่นำไปใช้ได้</div>
+            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+              ${curr.canDo.map(x => `<li>${x}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--warning)]">! จุดที่ต้องระวัง / คอขวด</div>
+            <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+              ${curr.watchOut.map(x => `<li>${x}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLawFilters() {
+      const filters = [
+        { id: 'all', label: 'ทั้งหมด (7 ฉบับ)' },
+        { id: 'ok', label: '✓ ทำได้ชัด' },
+        { id: 'cond', label: '! มีเงื่อนไข' },
+        { id: 'gray', label: '? สีเทาถามทนาย' },
+        { id: 'no', label: '✕ ห้ามเด็ดขาด' }
+      ];
+      const wrap = document.getElementById('law-filters');
+      wrap.innerHTML = filters.map(f => `
+        <button type="button" data-filter="${f.id}"
+          class="filter-pill ${f.id === activeLawFilter ? 'active' : 'bg-[var(--content)] text-[var(--foreground)]'} px-3 py-1.5 rounded-full border border-[var(--card-border)] font-semibold cursor-pointer transition-colors">
+          ${f.label}
+        </button>
+      `).join('');
+
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeLawFilter = btn.dataset.filter;
+          renderLawFilters();
+          renderLaws();
+        });
+      });
+    }
+
+    function renderLaws() {
+      const list = activeLawFilter === 'all' ? LAWS : LAWS.filter(l => l.weight === activeLawFilter);
+      document.getElementById('law-list').innerHTML = list.map(l => `
+        <article class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <h3 class="text-sm font-semibold leading-snug flex-1 min-w-0">${l.num}. ${l.title}</h3>
+            ${weightBadge(l.weight)}
+          </div>
+          <div class="text-xs font-medium text-[var(--foreground)]">${l.short}</div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${l.impact}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderLawyer() {
+      document.getElementById('lawyer-list').innerHTML = LAWYER_QS.map((item, idx) => `
+        <label class="flex items-start gap-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 cursor-pointer hover:border-[var(--border)] transition-colors">
+          <input type="checkbox" class="mt-1 w-4 h-4 accent-[var(--primary)] shrink-0" />
+          <div class="space-y-1 min-w-0">
+            <div class="text-sm font-semibold leading-snug">คำถามที่ ${idx + 1}: ${item.q}</div>
+            <div class="text-xs text-[var(--muted-foreground)]"><strong>บริบท:</strong> ${item.ctx}</div>
+            <div class="text-xs font-medium" style="color:var(--primary)"><strong>สิ่งที่อยากให้ทนายฟันธง:</strong> ${item.want}</div>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    document.getElementById('copy-lawyer').addEventListener('click', async () => {
+      const txt = 'ชุดคำถามปรึกษาทนายส่วนตัว — โปรเจกต์ MY53 (ขายซิมเบอร์มงคลในไทย)\n\n' +
+        LAWYER_QS.map((item, i) => `${i + 1}. ${item.q}\n   - บริบท: ${item.ctx}\n   - สิ่งที่ต้องการให้ฟันธง: ${item.want}`).join('\n\n');
+      const btn = document.getElementById('copy-lawyer');
+      try {
+        await navigator.clipboard.writeText(txt);
+        btn.textContent = 'คัดลอกเรียบร้อย ✓';
+      } catch {
+        btn.textContent = 'กรุณาคัดลอกรายการด้านล่าง';
+      }
+      setTimeout(() => { btn.textContent = 'คัดลอกชุดคำถามส่งทนาย (6 ข้อ)'; }, 2200);
+    });
+
+    renderChannels();
+    renderLawFilters();
+    renderLaws();
+    renderLawyer();
+  </script>
+</body>
+</html>

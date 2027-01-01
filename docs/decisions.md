@@ -15,3 +15,7 @@
 ## 2026-12-31 — Public Static Repo + GitHub Pages Preview During Cloudflare MCP Block
 - **Decision:** Publish `Maimiamai/my53-app` as a public static repository with GitHub Pages enabled as an immediate preview while `work.miary.uk` is attached via Cloudflare Pages.
 - **Reason:** Cloudflare MCP `dns_records` and `execute` calls for `/zones` and `/pages/projects` returned `Forbidden: rejected by transport` in this session.
+
+## 2027-01-01 — Expand `MY53` into Real-World Market & Legal-Weighting Knowledge Base + Lawyer Brief
+- **Decision:** Document how established Thai sellers actually operate (Shopee/Lazada unregistered SIMs, mall `ลูกตู้`/sub-dealers with Smart Card Readers, 10,000+ lucky-number stock sites, carrier VIP/NBTC auctions, and corporate vending SIMs), weight 7 Thai laws into 4 tiers (`✓` / `!` / `?` / `✕`), and isolate exactly 6 high-ROI questions for Mia's personal lawyer in `market.html`, `docs/market_operations_and_legal_map_th.md`, and `docs/lawyer_brief_th.md`.
+- **Reason:** Public research alone cannot settle private corporate MSA clauses (Anti-Resale / fleet contagion) or tailored tax/contract wording; focusing the database on lawful market paths maximizes practical options while keeping lawyer consultation fast and targeted.
