@@ -66,34 +66,36 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
 
   <!-- Unified MY53 Top Navigation + Admin Key Button -->
-  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex items-center gap-2 text-xs">
-    <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
-      <a href="./" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        คู่มือประเภทซิม
-      </a>
-      <a href="./market.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">
-        ตลาดจริง &amp; กฎหมาย
-      </a>
-      <a href="./questions.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        ชุดคำถาม 40 ข้อ
-      </a>
-      <a href="./survey.html" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
-        แบบสอบถาม 18 ข้อ
-      </a>
-      <a href="./venn.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        แผนภาพ Venn 3 วง
-      </a>
-      <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        PDF A4 (3 หน้า)
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 text-xs">
+    <div class="flex items-center gap-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-2">
+      <div class="flex flex-wrap items-center gap-y-2 gap-x-2.5 min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-1">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
+          <a href="./" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
+          <a href="./venn.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn 3 วง</a>
+          <a href="./market.html" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">ตลาด &amp; กฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือขาย</span>
+          <a href="./suppliers.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">แหล่งซิม &amp; สต็อก</a>
+          <a href="./numerology.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์ &amp; LINE</a>
+          <a href="./templates.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เอกสารกฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">ภาคสนาม</span>
+          <a href="./questions.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คำถาม 40 ข้อ</a>
+          <a href="./survey.html" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
+          <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF A4</a>
+      </div>
+      </div>
+      <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+        class="ml-auto shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="15" r="4"/>
+          <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+        </svg>
       </a>
     </div>
-    <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
-      class="ml-auto shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
-      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="8" cy="15" r="4"/>
-        <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
-      </svg>
-    </a>
   </nav>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
@@ -444,10 +446,10 @@
       },
       {
         num: '2',
-        title: 'ประกาศ กสทช. 2567–2569 (ลงทะเบียน & ขายออนไลน์)',
+        title: 'ประกาศ กสทช. 2567–2569 (ลงทะเบียน, Mobile Banking & เบอร์วน)',
         weight: 'cond',
-        short: 'คุมเข้ม Liveness (ส.ค. 68), Smart Card Reader (พ.ย. 68), ผู้เยาว์ <18 ปี (ก.พ. 69)',
-        impact: 'ถือ 1–5 ซิม/ค่ายใช้เกณฑ์ปกติ (6–100 / 101+ ต้องชี้แจงเหตุผล); ต่างชาติ ≤3 ซิม/ค่าย และ Tourist SIM ≤60 วัน; ขายออนไลน์ต้องให้ลูกค้าเปิดเองผ่านแอปค่าย/ThaiD หรือขายผ่านลูกตู้ที่มี Smart Card Reader'
+        short: 'Liveness (ส.ค. 68), Smart Card (พ.ย. 68), ชื่อซิมตรงแอปธนาคาร (*179*), พักเบอร์วน 45 วัน',
+        impact: 'ถือ 1–5 ซิม/ค่ายใช้เกณฑ์ปกติ (6–100 / 101+ ต้องชี้แจงเหตุผล); ต่างชาติ ≤3 ซิม/ค่าย และ Tourist SIM ≤60 วัน; ผู้เยาว์ <18 ปีต้องมีผู้ปกครองยินยอม; ซื้อเป็นของขวัญต้องให้ผู้ใช้งานจริงลงทะเบียนเพื่อใช้ Mobile Banking (เช็กด้วย *179*เลขบัตร# เว้นกลุ่มครอบครัว/นิติบุคคลที่ยื่นเอกสารกับธนาคาร); ค่ายพักเบอร์ที่ยกเลิกอย่างน้อย 45 วันก่อนวนขายใหม่ (เบอร์วน)'
       },
       {
         num: '3',
@@ -474,8 +476,8 @@
         num: '6',
         title: 'ประมวลรัษฎากร, ทะเบียนพาณิชย์ & DBD',
         weight: 'cond',
-        short: 'แยก ม.40(8) vs ม.40(2), CIT SME, วัตถุประสงค์ DBD ข้อ 3 และ VAT 7%',
-        impact: 'บุคคลธรรมดาจดทะเบียนพาณิชย์ใน 30 วัน (50฿); ขายซิมจริง = ม.40(8) หักเหมา 60% หรือตามจริง (นายหน้าอาจโดน ม.40(2)); รายได้เกิน 1.8 ลบ./ปี ต้องจด VAT และคิด 7% จากราคาขายเบอร์มงคลเต็มจำนวน'
+        short: 'ม.40(8) ยื่น ภ.ง.ด.94+90, กับดักหักเหมา 60% vs บิลต้นทุนตามจริง และ VAT 7%',
+        impact: 'บุคคลธรรมดาจดทะเบียนพาณิชย์ใน 30 วัน (50฿); ขายซิมจริง = ม.40(8) ต้องยื่นครึ่งปี ภ.ง.ด.94 (ก.ค.–ก.ย.) และประจำปี ภ.ง.ด.90 (ม.ค.–มี.ค.) · กับดักสำคัญ: ซิมทุนต่ำกำไรสูงคุ้มที่จะหักเหมา 60% แต่เบอร์คัดเกรดแพง (ทุน >60%) ต้องมีบิลต้นทุนจากยี่ปั๊วจึงจะหักตามจริงได้ (นายหน้าล้วนอาจโดน ม.40(2)); รายได้เกิน 1.8 ลบ./ปี ต้องจด VAT 7% จากราคาขายเต็มจำนวน'
       },
       {
         num: '7',
@@ -500,10 +502,10 @@
       },
       {
         num: '10',
-        title: 'ภาษี e-Payment (ประมวลรัษฎากร ม.3 สัตตรส)',
+        title: 'ภาษี e-Payment (ม.3 สัตตรส) & บัญชีพิเศษแพลตฟอร์ม',
         weight: 'cond',
-        short: 'รับโอน ≥3,000 ครั้ง/ปี หรือ ≥400 ครั้ง & ≥2 ลบ./ปี ธนาคารส่งสรรพากร',
-        impact: 'ระบบรายงานธุรกรรมอัตโนมัติ ไม่ได้แปลว่าผิด แต่จะถูกตรวจรายได้ง่ายขึ้น · ต้องแยกบัญชีธนาคารร้านค้าออกจากบัญชีส่วนตัวตั้งแต่วันแรกและเก็บบิลต้นทุนครบ'
+        short: 'Shopee/Lazada/TikTok ส่งบัญชีพิเศษตรงสรรพากร + เกณฑ์ธนาคาร 3,000 ครั้ง / 400 ครั้ง+2 ลบ.',
+        impact: 'แพลตฟอร์มรายได้ >1,000 ลบ./ปี (Shopee, Lazada, TikTok Shop) นำส่งข้อมูลรายรับและเลขบัญชีร้านผ่าน "บัญชีพิเศษ" เพื่อทำ Data Matching แม้ยอดโอนยังไม่ถึงเกณฑ์ e-Payment ธนาคาร (≥3,000 ครั้ง/ปี หรือ ≥400 ครั้ง & ≥2 ลบ./ปี) · ต้องแยกบัญชีธนาคารร้านค้าและเก็บบิลต้นทุนครบตั้งแต่วันแรก'
       },
       {
         num: '11',
@@ -521,10 +523,10 @@
       },
       {
         num: '13',
-        title: 'ประมวลกฎหมายแพ่งฯ (สิทธิการใช้เลขหมาย & สัญญาฝากขาย)',
+        title: 'ประมวลกฎหมายแพ่งฯ (สิทธิการใช้เลขหมาย, เบอร์วน & เคลมซิม)',
         weight: 'gray',
-        short: 'เลขหมายเป็นทรัพย์สินของรัฐ/กสทช. ผู้ซื้อถือ "สิทธิการใช้"',
-        impact: 'ไม่ควรเขียนว่าเป็นกรรมสิทธิ์ถาวรเหมือนที่ดิน ให้ทนายช่วยร่างเงื่อนไขซื้อขาย/ฝากขายให้ชัดว่าการส่งมอบเสร็จสมบูรณ์เมื่อค่ายยืนยันเปลี่ยนชื่อหรือเปิดเบอร์สำเร็จ'
+        short: 'เลขหมายเป็นของรัฐ/กสทช. · ต้องระบุเงื่อนไขเคลมเบอร์วน 7 วันกันพิพาท สคบ./กสทช.',
+        impact: 'ไม่ควรเขียนว่าเป็นกรรมสิทธิ์ถาวรเหมือนที่ดิน ให้ทนายร่างเงื่อนไขซื้อขาย/ฝากขายให้ชัดว่าการส่งมอบสมบูรณ์เมื่อค่ายยืนยันเปลี่ยนชื่อหรือเปิดเบอร์สำเร็จ พร้อมเงื่อนไขเคลม/เปลี่ยนซิมภายใน 7 วันกรณีซิมชำรุดหรือพบเบอร์วน (ติด LINE เก่า/Whoscall/ทวงหนี้) เพื่อลดข้อร้องเรียน สคบ. 1166 และ กสทช. 1200'
       },
       {
         num: '14',
@@ -547,12 +549,14 @@
       'ไม่ขอรูปบัตรประชาชน/หน้าตรงทางแชต: ให้ลูกค้ายืนยันตัวตนในแอปค่าย + ThaiD เท่านั้น',
       'แยกบัญชีธนาคารร้านค้า: ไม่ปนกับบัญชีส่วนตัวและบัญชีบริษัทตู้ Vending',
       'ตรวจชื่อบัญชีผู้โอนให้ตรงผู้ซื้อ: โดยเฉพาะเบอร์หลักพัน–หมื่น กัน AOC 1441 อายัดบัญชี',
+      'เตือนเคสของขวัญ & Mobile Banking: ผู้ใช้งานจริงต้องลงทะเบียนซิมด้วยบัตรตนเอง (เช็กด้วย *179*เลขบัตร#)',
       'ไม่โฆษณาเกินจริง: ระบุชัดว่าเป็นความเชื่อส่วนบุคคล/ศาสตร์ตัวเลข ห้ามการันตีความรวย',
-      'เก็บใบเสร็จ/ใบกำกับภาษีต้นน้ำ: ระบุเลขซิม/ลอต และคำยืนยันว่ายังไม่เคยลงทะเบียน',
+      'เก็บบิลต้นทุนต้นน้ำระบุ ICCID/Lot: สำคัญมากสำหรับเบอร์คัดเกรดทุน >60% เพื่อหักภาษีตามจริง ม.40(8)',
+      'ล็อกเงื่อนไขเคลมเบอร์วน 7 วัน: ยืนยันกับยี่ปั๊วเรื่องเปลี่ยนซิมชำรุด/เบอร์วน (LINE เก่า/Whoscall/ทวงหนี้)',
       'อัดวิดีโอตอนแพ็ก & เช็กวันหมดอายุซอง: กันข้อพิพาท COD "ส่งดี" และสต็อกหมดอายุ',
-      'แยกบัญชีขายสินค้า ม.40(8) กับนายหน้า ม.40(2): ไม่ปนกับค่าเน็ตตู้ Vending',
+      'เตรียมภาษีบัญชีพิเศษ & ภ.ง.ด.94: แพลตฟอร์มส่งรายได้ตรงสรรพากร ยื่นครึ่งปี ก.ค.–ก.ย. และวางแผน VAT ก่อนแตะ 1.8 ลบ.',
       'ไม่แอบอ้างโลโก้ค่ายมือถือ: ใช้ข้อความบอกเครือข่ายตามข้อเท็จจริง',
-      'แยกนิติบุคคล (SPV) เมื่อยอดขายโต: และวางแผนจด VAT 7% ก่อนแตะ 1.8 ลบ./ปี'
+      'แยกนิติบุคคล (SPV) เมื่อยอดขายโต: กันความเสี่ยงไม่ให้กระทบฟลีตตู้ Vending เดิม'
     ];
 
     const LAWYER_QS = [
@@ -585,6 +589,11 @@
         q: 'สำหรับร้านขายซิมเปล่าออนไลน์ที่เก็บแค่ชื่อ-ที่อยู่จัดส่งพัสดุ (ไม่เก็บบัตรลูกค้า) ต้องจัดทำเอกสาร PDPA และใช้สิทธิยกเว้นตลาดแบบตรง สคบ. (กฎกระทรวง 2561) อย่างไร?',
         ctx: 'เตรียมเอกสารให้ถูกต้องตั้งแต่เปิดร้านวันแรกโดยไม่เกินความจำเป็น',
         want: 'เทมเพลต Privacy Notice สั้น ๆ หน้าเว็บ/LINE OA และเช็กเงื่อนไขยกเว้น สคบ.'
+      },
+      {
+        q: 'ข้อตกลงเคลม/เปลี่ยนซิมภายใน 7 วันกรณี "เบอร์วน" (สายทวงหนี้/LINE เก่า/Whoscall) ควรเขียนขอบเขตอย่างไร และบิลซื้อซิมจากยี่ปั๊วแบบไหนที่สรรพากรยอมรับให้หักต้นทุนตามจริง ม.40(8) / CIT?',
+        ctx: 'กันข้อพิพาท สคบ. 1166 / กสทช. 1200 และกับดักภาษีกรณีเบอร์คัดเกรดทุนเกิน 60%',
+        want: 'ข้อความมาตรฐานเงื่อนไขรับประกันเบอร์วน และเช็กลิสต์เอกสารจ่ายเงินต้นทุนซิมที่หักภาษีได้'
       }
     ];
 

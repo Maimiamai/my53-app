@@ -17,16 +17,24 @@ Visual Thai-first guide explaining Thailand's mobile SIM card taxonomy, transfer
 | Path | Description |
 | :--- | :--- |
 | `index.html` | Visual SIM Family Tree Guide (v2, transfer-first 100%, STEP 1–4, printable CSS) |
-| `market.html` | Real-world Thai SIM reseller database (8 models including MBK/Fortune wholesalers, consignment, TikTok Live/O2O), 15-law searchable weighted map, 10-point Safe Seller Shield, and copyable 6-question Lawyer Brief |
+| `market.html` | Real-world Thai SIM reseller database (8 models including MBK/Fortune wholesalers, consignment, TikTok Live/O2O), 15-law searchable weighted map (incl. Platform Special Account, `ภ.ง.ด.94`, `*179*` Mobile Banking, recycled numbers), 12-point Safe Seller Shield, and copyable 7-question Lawyer Brief |
+| `suppliers.html` | Track 1: Wholesale & carrier dealer hub (5 tiers, 11 channels), Individual vs Juristic onboarding matrix, 8-point dealer checklist (`localStorage`), copyable 6-question vendor inquiry script, MOQ/unit-cost simulator, and SIM inventory & activation-expiry tracker (CSV export/import for Google Sheets) |
+| `numerology.html` | Track 2: Lucky number analyzer (10-digit & 7-digit sums, recursive roots, 8-cycle Thaksa, 6 career presets, batch lot screener), OCPB-verified LINE OA customer summary card, TikTok Live & LINE OA playbooks, and live OCPB Section 22 ad copy linter |
+| `templates.html` | Track 3: Interactive legal & operational template generator (Individual 40(8) vs Juristic Person + Unregistered Prepaid vs Transfer-First) covering PDPA Privacy Notice, Sales Agreement/Receipt (incl. 7-day recycled-number claim & Mobile Banking clauses), Anti-Mule & AOC 1441 SOP, and 1-page A4 Customer Self-Activation Guide (`*179*`, Whoscall/LINE/1200) |
 | `questions.html` | Dedicated 40-question interactive due-diligence hub (6 stakeholder categories, progress bar, search, critical-only filter, localStorage answer notes, copy/print) |
 | `survey.html` | Mobile-first 18-question Story Stepper survey (2x2 large buttons, per-step Cloudflare D1 auto-save, resume & offline retry queue) |
 | `admin.html` | Custom Username/Password protected admin report portal (responses, step-by-step save logs, edge/device metadata, Markdown/CSV/JSON export, 90-day purge, MY00 §6 audit logs) |
 | `venn.html` | Interactive 3-Circle Venn Feasibility Map + Profit/Hidden-Cost Simulator + Corporate Rep Checklist |
 | `sim_types_guide_th.pdf` | Pre-rendered 3-page A4 Portrait print-ready PDF (`339 KB`) |
 | `migrations/0001_init.sql`, `migrations/0002_page_visits.sql` | Cloudflare D1 (SQLite) schema for `survey_sessions`, `survey_answers`, `survey_step_events`, `login_attempts`, `audit_logs`, and `page_visits` |
-| `visit.js` | Shared lightweight passive visit beacon loaded by public pages (`/`, `/survey`, `/market`, `/questions`, `/venn`; excluded from `/admin`) |
-| `shared/` | Shared Web Crypto auth/validation helpers (`security.js`) and core 18-question schema (`survey_data.js`) outside `/functions` |
+| `visit.js` | Shared lightweight passive visit beacon loaded by public pages (`/`, `/survey`, `/market`, `/suppliers`, `/numerology`, `/templates`, `/questions`, `/venn`; excluded from `/admin`) |
+| `shared/security.js`, `shared/survey_data.js` | Shared Web Crypto auth/validation helpers and core 18-question schema outside `/functions` |
+| `shared/suppliers_data.js` | Track 1 pure-JS ES module: supplier tiers, 11 structured vendor records, Individual vs Juristic comparison data, 8-item checklist, `VENDOR_INQUIRY_SCRIPT`, activation-expiry classifier, RFC-4180 CSV builder/parser, filtering, and MOQ/cost estimator |
+| `shared/numerology.js` | Track 2 pure-JS ES module: 8-cycle Thaksa rules, 10-digit/7-digit sums & recursive roots, `00–99` 2-digit pair catalog, 6 `CAREER_PRESETS`, birth-date/day-night mapping, scorer, `buildLineCustomerSummary`, and batch screener |
+| `shared/marketing_compliance.js` | Track 2 pure-JS ES module: TikTok Live & LINE OA playbooks, negation-aware OCPB Section 22 & anti-redirect ad copy linter, and compliant ad templates |
+| `shared/legal_templates.js` | Track 3 pure-JS ES module: Individual 40(8) vs Juristic Person input validation, deterministic download filename builder, and renderer for 4 original Thai legal/SOP documents |
 | `functions/api/` | Cloudflare Pages Functions backend (`_middleware.js`, `visit.js`, `/survey/{start,step,complete}`, `/admin/{login,logout,session,logs}`) |
+| `tests/` | Automated verification suite: pure-JS ESM unit tests (`run_unit_tests.mjs`), Gate 2 regression suite (`regression_gate2.mjs`), static syntax/DOM/compliance/SQLite checks (`check_static.py`), and headless Chrome smoke checks (`smoke_browser.py`) |
 | `_headers` | Static security headers for Cloudflare Pages |
 | `docs/questions_playbook_th.md` | Markdown source of truth for all 40 due-diligence questions |
 | `docs/market_operations_and_legal_map_th.md` | Full Thai research base covering real-world market channels and 7 weighted Thai laws |
@@ -42,7 +50,7 @@ This project is deployed on Cloudflare Pages (`my53-app` → `https://work.miary
 - **Required Encrypted Secrets (Pages → Settings → Variables and Secrets):**
   - `ADMIN_USERNAME`
   - `ADMIN_PASSWORD`
-  - `SITE_PIN` (protects `/`, `/market`, `/questions`, `/venn`, PDF, and repo static files at the edge; `/survey` remains public without a PIN)
+  - `SITE_PIN` (protects `/`, `/market`, `/suppliers`, `/numerology`, `/templates`, `/questions`, `/venn`, `shared/*`, PDF, and repo static files at the edge; `/survey` remains public without a PIN)
 - **Optional Secrets / Env Vars:** `SESSION_SECRET`, `SURVEY_TOKEN_SECRET`, `IP_HASH_SALT`, `INVITE_CODE`
 - **GitHub Pages:** Static preview only (`functions/` APIs do not run on GitHub Pages).
 

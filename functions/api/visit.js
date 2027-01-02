@@ -19,6 +19,12 @@ const ALLOWED_PATHS = new Map([
   ['/questions.html', '/questions'],
   ['/venn', '/venn'],
   ['/venn.html', '/venn'],
+  ['/suppliers', '/suppliers'],
+  ['/suppliers.html', '/suppliers'],
+  ['/numerology', '/numerology'],
+  ['/numerology.html', '/numerology'],
+  ['/templates', '/templates'],
+  ['/templates.html', '/templates'],
 ]);
 
 function normalizePath(rawPath) {

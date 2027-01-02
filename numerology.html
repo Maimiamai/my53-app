@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY53 · เครื่องมือเลขศาสตร์, ทักษา 8 รอบวัน &amp; ตัวตรวจข้อความ สคบ. ม.22</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+      --purple: #7c3aed;
+    }
+    body {
+      font-family: "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .tab-pill.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      section, header, article { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+
+  <!-- Unified MY53 Top Navigation + Admin Key Button -->
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 text-xs">
+    <div class="flex items-center gap-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-2">
+      <div class="flex flex-wrap items-center gap-y-2 gap-x-2.5 min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-1">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
+          <a href="./" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
+          <a href="./venn.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn 3 วง</a>
+          <a href="./market.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">ตลาด &amp; กฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือขาย</span>
+          <a href="./suppliers.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">แหล่งซิม &amp; สต็อก</a>
+          <a href="./numerology.html" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">เลขศาสตร์ &amp; LINE</a>
+          <a href="./templates.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เอกสารกฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">ภาคสนาม</span>
+          <a href="./questions.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คำถาม 40 ข้อ</a>
+          <a href="./survey.html" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
+          <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF A4</a>
+      </div>
+      </div>
+      <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+        class="ml-auto shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="15" r="4"/>
+          <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- Hero -->
+    <header class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col gap-3">
+        <div class="space-y-1.5 w-full">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-semibold">
+            MY53 Track 2 · วิเคราะห์เบอร์มงคล, คัดกรองลิสต์ดีลเลอร์ &amp; ตรวจโฆษณา สคบ. ม.22
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
+            เครื่องมือเลขศาสตร์ไทย (ทักษา 8 รอบวัน), คัดลิสต์ซิม &amp; คู่มือ TikTok Live / LINE OA
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            คำนวณครบทั้ง <strong class="text-[var(--foreground)]">ผลรวม 10 หลัก</strong>, <strong class="text-[var(--foreground)]">ผลรวม 7 หลักท้าย</strong>, <strong class="text-[var(--foreground)]">รากเลขเดี่ยว (1–9)</strong>, <strong class="text-[var(--foreground)]">คู่เลข 2 หลัก 6 ตำแหน่ง</strong> และ <strong class="text-[var(--foreground)]">ทักษา 8 รอบวันเกิด (รวมพุธกลางวัน/กลางคืน และเกณฑ์ 06:00 น.)</strong> พร้อมตัวตรวจข้อความโฆษณาตาม พ.ร.บ. คุ้มครองผู้บริโภค ม.22
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <button type="button" id="print-page-btn" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+            พิมพ์หน้านี้ / PDF
+          </button>
+          <a href="#single-analyzer" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
+            วิเคราะห์เบอร์รายเลข
+          </a>
+          <a href="#batch-screener" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+            คัดกรองลิสต์ดีลเลอร์
+          </a>
+          <a href="#marketing-linter" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+            ตรวจโฆษณา สคบ. ม.22
+          </a>
+        </div>
+      </div>
+
+      <!-- Locked Operating Reminder -->
+      <div class="rounded-xl bg-[var(--secondary)] border border-[var(--card-border)] p-3.5 text-xs sm:text-sm text-[var(--secondary-foreground)] leading-relaxed">
+        <strong>กรอบปฏิบัติการ MY53:</strong> ขายเฉพาะ <strong>ซิมเปล่าใหม่ที่ยังไม่ลงทะเบียน</strong> (ลูกค้าเปิดใช้งานเองผ่าน myAIS / True App + ThaiD) หรือ <strong>โอนเปลี่ยนชื่อเสร็จ 100% ที่ศูนย์บริการก่อนส่งมอบ</strong> ห้ามขอรูปบัตรประชาชนทางแชตและห้ามโอนลอยทุกกรณี
+      </div>
+    </header>
+
+    <!-- SECTION 1: Single-Number Analyzer -->
+    <section id="single-analyzer" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="space-y-1.5">
+        <div class="step-badge">ส่วนที่ 1 · วิเคราะห์เบอร์รายเลข</div>
+        <h2 class="text-lg sm:text-xl font-semibold">ตรวจผลรวม 10 หลัก + 7 หลักท้าย + ทักษา 8 รอบวัน + คู่เลข 6 ตำแหน่ง</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          รองรับเบอร์ไทย 10 หลัก (06x / 08x / 09x หรือ +66) เลือกวันเกิดจาก 8 รอบวันโดยตรง หรือระบุวันเดือนปีเกิดและช่วงเวลาเพื่อให้ระบบคำนวณวันทักษาตามหลักเปลี่ยนวัน 06:00 น. ให้อัตโนมัติ
+        </p>
+      </div>
+
+      <!-- Input Controls -->
+      <div class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div>
+            <label for="phone-input" class="block text-xs font-semibold mb-1.5">เบอร์โทรศัพท์มือถือ (10 หลัก หรือ +66)</label>
+            <input id="phone-input" type="text" inputmode="tel" value="089-456-2459" placeholder="เช่น 089-456-2459 หรือ +66894562459"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-sm font-semibold tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+
+          <div>
+            <label for="thaksa-day-select" class="block text-xs font-semibold mb-1.5">วันเกิดทักษา (8 รอบวัน)</label>
+            <select id="thaksa-day-select"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
+          </div>
+
+          <div>
+            <label for="goal-select" class="block text-xs font-semibold mb-1.5">เป้าหมายการใช้งาน</label>
+            <select id="goal-select"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+              <option value="all">ภาพรวมทุกด้าน (สมดุล)</option>
+              <option value="trade">ค้าขาย / เจรจา / ออนไลน์</option>
+              <option value="wealth">การเงิน / ทรัพย์สิน / บริหารทุน</option>
+              <option value="leadership">ผู้บริหาร / บารมี / ทีมงาน</option>
+              <option value="charm">เสน่ห์ / บริการ / งานครีเอทีฟ</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Optional Birth Date + Time Period Helper + Thaksa Scope -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-3 border-t border-[var(--card-border)]">
+          <div>
+            <label for="birth-date-input" class="block text-xs font-semibold mb-1.5">ตัวช่วยคำนวณจากวันเกิด (ไม่บังคับ)</label>
+            <input id="birth-date-input" type="date"
+              class="w-full px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+
+          <div>
+            <label for="birth-period-select" class="block text-xs font-semibold mb-1.5">ช่วงเวลาเกิด (เกณฑ์เปลี่ยนวัน 06:00 น.)</label>
+            <select id="birth-period-select"
+              class="w-full px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+              <option value="day">กลางวัน (06:00 - 17:59 น.)</option>
+              <option value="night">กลางคืน (18:00 - 23:59 น.)</option>
+              <option value="pre_0600">หลังเที่ยงคืนก่อน 06:00 น. (00:00 - 05:59 น.)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="thaksa-scope-select" class="block text-xs font-semibold mb-1.5">ขอบเขตการตรวจเลขกาลกิณี</label>
+            <select id="thaksa-scope-select"
+              class="w-full px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+              <option value="last7">เฉพาะ 7 หลักท้าย (มาตรฐานตลาดเบอร์)</option>
+              <option value="all10">ทั้ง 10 หลัก (เข้มงวดสูงสุด)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="birth-date-note" aria-live="polite" class="text-xs text-[var(--muted-foreground)]"></div>
+
+        <!-- Career Niche Preset Pills -->
+        <div class="pt-3 border-t border-[var(--card-border)] space-y-2">
+          <div class="text-xs font-semibold">คัดตามสายอาชีพ / โจทย์ลูกค้า (ช่วยจับคู่เลขเด่นเฉพาะกลุ่ม)</div>
+          <div id="career-preset-pills" class="flex flex-wrap gap-1.5 text-xs"></div>
+        </div>
+
+        <!-- Quick Samples -->
+        <div class="no-print flex flex-wrap items-center gap-2 pt-1 text-xs">
+          <span class="text-[var(--muted-foreground)] font-medium">ตัวอย่างทดสอบด่วน:</span>
+          <button type="button" data-sample-phone="089-456-2459" class="sample-phone-btn px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium tabular-nums cursor-pointer">
+            089-456-2459
+          </button>
+          <button type="button" data-sample-phone="095-645-5956" class="sample-phone-btn px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium tabular-nums cursor-pointer">
+            095-645-5956
+          </button>
+          <button type="button" data-sample-phone="+66 81-789-4565" class="sample-phone-btn px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium tabular-nums cursor-pointer">
+            +66 81-789-4565
+          </button>
+          <button type="button" data-sample-phone="081-234-6789" class="sample-phone-btn px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium tabular-nums cursor-pointer">
+            081-234-6789 (มีคู่ควรเลี่ยง)
+          </button>
+        </div>
+      </div>
+
+      <!-- Analysis Output Container -->
+      <div id="single-result" aria-live="polite" class="space-y-4"></div>
+
+      <!-- LINE OA Customer Summary Card (OCPB Section 22 & MY53 Verified) -->
+      <div id="line-summary-box" class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <h3 class="text-sm sm:text-base font-semibold">การ์ดสรุปวิเคราะห์เบอร์พร้อมส่งลูกค้าทาง LINE OA</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">รวมผลวิเคราะห์ + เงื่อนไขซิมเปล่า ThaiD + คำเตือน Mobile Banking (*179*) ตรวจผ่าน สคบ. ม.22 อัตโนมัติ</p>
+          </div>
+          <span id="line-card-lint-badge" class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] text-xs font-bold shrink-0">
+            [ผ่านเกณฑ์ สคบ. ม.22]
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label for="line-card-carrier" class="block font-semibold mb-1">เครือข่าย (ไม่บังคับ)</label>
+            <select id="line-card-carrier" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+              <option value="">ไม่ระบุเครือข่าย</option>
+              <option value="AIS">AIS</option>
+              <option value="TrueMove H">TrueMove H</option>
+              <option value="dtac">dtac</option>
+              <option value="my by NT">my by NT</option>
+            </select>
+          </div>
+          <div>
+            <label for="line-card-price" class="block font-semibold mb-1">ราคาเสนอขาย (บาท, ไม่บังคับ)</label>
+            <input id="line-card-price" type="number" min="0" step="1" placeholder="เช่น 2990"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums" />
+          </div>
+          <div>
+            <label for="line-card-expiry" class="block font-semibold mb-1">วันหมดอายุเปิดซิมหน้าซอง (ไม่บังคับ)</label>
+            <input id="line-card-expiry" type="text" placeholder="เช่น 31 ธ.ค. 2570"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+          </div>
+        </div>
+
+        <textarea id="line-card-output" readonly rows="9"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm leading-relaxed focus:outline-none"></textarea>
+
+        <div class="no-print flex flex-wrap items-center gap-2 text-xs">
+          <button type="button" id="line-card-copy-btn" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer whitespace-nowrap">
+            คัดลอกส่ง LINE OA
+          </button>
+          <button type="button" id="line-card-send-linter-btn" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer whitespace-nowrap">
+            ส่งไปปรับแต่งในตัวตรวจ สคบ. ด้านล่าง
+          </button>
+          <span id="line-card-copy-status" class="font-semibold text-[var(--success)]"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Batch Dealer-List Screener -->
+    <section id="batch-screener" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="space-y-1.5">
+        <div class="step-badge">ส่วนที่ 2 · คัดกรองลิสต์เบอร์จากดีลเลอร์</div>
+        <h2 class="text-lg sm:text-xl font-semibold">วางรายการเบอร์จากไฟล์ส่ง (สูงสุด 500 บรรทัด) เพื่อคัดเกรด &amp; ตัดกาลกิณีอัตโนมัติ</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          ใช้เกณฑ์วันทักษาและเป้าหมายจากส่วนที่ 1 ระบบจะตัดเบอร์ซ้ำ แยกบรรทัดที่ไม่ใช่เบอร์มือถือไทย และจัดอันดับคะแนนจากสูงไปต่ำ
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 space-y-2">
+          <label for="batch-input" class="block text-xs font-semibold">รายการเบอร์โทรศัพท์ (บรรทัดละ 1 เบอร์)</label>
+          <textarea id="batch-input" rows="6"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+        </div>
+
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="text-xs font-semibold">ตัวกรองลิสต์ดีลเลอร์</div>
+            <label class="flex items-start gap-2.5 text-xs cursor-pointer">
+              <input id="filter-exclude-kalakini" type="checkbox" class="mt-0.5 w-4 h-4 accent-[var(--primary)]" />
+              <span>ตัดเบอร์ที่มีเลขกาลกิณีออก</span>
+            </label>
+            <label class="flex items-start gap-2.5 text-xs cursor-pointer">
+              <input id="filter-exclude-avoid" type="checkbox" class="mt-0.5 w-4 h-4 accent-[var(--primary)]" />
+              <span>ตัดเบอร์ที่มีคู่เลขควรเลี่ยงออก</span>
+            </label>
+          </div>
+
+          <div class="no-print flex flex-wrap gap-2">
+            <button type="button" id="batch-run-btn" class="flex-1 px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer whitespace-nowrap">
+              คัดกรองและจัดอันดับ
+            </button>
+            <button type="button" id="batch-sample-btn" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer whitespace-nowrap">
+              ใส่ตัวอย่าง
+            </button>
+            <button type="button" id="batch-clear-btn" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer whitespace-nowrap">
+              ล้าง
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="batch-summary" aria-live="polite" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+      <div id="batch-invalid-box" class="hidden rounded-xl bg-[var(--content)] border border-[var(--warning)] p-3.5 text-xs space-y-1"></div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--card-border)]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-[var(--content)] text-xs text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+            <tr>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">อันดับ</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">หมายเลข</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">คะแนน / เกรด</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">ผลรวม 10 หลัก (ราก)</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">ผลรวม 7 ท้าย (ราก)</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">กาลกิณี</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold">คู่เลข 7 หลักท้าย</th>
+            </tr>
+          </thead>
+          <tbody id="batch-table-body" class="divide-y divide-[var(--card-border)] bg-[var(--card)]"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TikTok Live & LINE OA Playbook + Copyable Templates + Live OCPB Linter -->
+    <section id="marketing-linter" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-6">
+      <div class="space-y-1.5">
+        <div class="step-badge">ส่วนที่ 3 · คู่มือ TikTok Live / LINE OA &amp; ตัวตรวจ สคบ. ม.22</div>
+        <h2 class="text-lg sm:text-xl font-semibold">มาตรฐานขายจริงไม่โดนแบนช่อง + เทมเพลตพร้อมใช้ + ตัวตรวจข้อความโฆษณา</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          ลดค่า GP Marketplace (~17%-22%+) อย่างปลอดภัยด้วยกติกาห้ามดึงออกนอกแอปบน TikTok, SOP ปิดยอดกันบัญชีม้าบน LINE OA และตรวจข้อความก่อนยิงแอดหรือไลฟ์จริง
+        </p>
+      </div>
+
+      <!-- Playbooks (Rendered from marketing_compliance.js) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <article id="tiktok-playbook-card" class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3.5"></article>
+        <article id="lineoa-playbook-card" class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3.5"></article>
+      </div>
+
+      <!-- Copyable Compliant Templates -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-semibold">เทมเพลตข้อความต้นแบบ (ผ่านเกณฑ์ สคบ. ม.22 และกฎ MY53 แล้ว)</h3>
+          <span class="text-xs text-[var(--muted-foreground)]">กดคัดลอกหรือส่งเข้าตัวตรวจด้านล่างเพื่อปรับแต่งตามสินค้าจริง</span>
+        </div>
+        <div id="ad-templates-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Live OCPB Section 22 Linter -->
+      <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-semibold">ตัวตรวจข้อความโฆษณาแบบเรียลไทม์ (สคบ. ม.22 + TikTok Anti-Redirect + กฎ MY53)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">รองรับประโยคปฏิเสธที่ถูกต้อง เช่น "ไม่ต้องส่งรูปบัตรประชาชนมาทางแชต" และ "ห้ามโอนลอย"</p>
+          </div>
+          <div class="no-print flex flex-wrap gap-1.5 text-xs">
+            <button type="button" id="lint-preset-pass" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium cursor-pointer">
+              ตัวอย่างที่ผ่าน
+            </button>
+            <button type="button" id="lint-preset-negation" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] font-medium cursor-pointer">
+              ตัวอย่างประโยคปฏิเสธ
+            </button>
+            <button type="button" id="lint-preset-fail" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--error)] font-medium cursor-pointer">
+              ตัวอย่างคำต้องห้าม
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="lint-channel-select" class="block text-xs font-semibold mb-1.5">ช่องทางที่จะเผยแพร่</label>
+                <select id="lint-channel-select"
+                  class="w-full px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                  <option value="tiktok">TikTok Live / คลิปสั้น (เข้มงวด Anti-Redirect)</option>
+                  <option value="line_oa">LINE OA (แชตปิดการขาย / บรอดแคสต์)</option>
+                  <option value="marketplace">Shopee / Lazada / เว็บไซต์</option>
+                  <option value="general">ทั่วไป (ตรวจสอบทุกกฎหลัก)</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button type="button" id="lint-run-btn" class="no-print w-full px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90 cursor-pointer">
+                  ตรวจสอบข้อความทันที
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="lint-textarea" class="block text-xs font-semibold mb-1.5">ข้อความโฆษณา / สคริปต์ไลฟ์ / แคปชั่น</label>
+              <textarea id="lint-textarea" rows="5"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+            </div>
+          </div>
+
+          <div id="lint-result-box" aria-live="polite" class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-4 space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-4">
+      MY53 · เครื่องมือเลขศาสตร์ไทยและตัวตรวจข้อความโฆษณา · เนื้อหาเลขศาสตร์เป็นความเชื่อส่วนบุคคล ใช้ประกอบการคัดกรองและอธิบายสินค้าอย่างโปร่งใสภายใต้กรอบ พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 มาตรา 22
+    </footer>
+  </main>
+
+  <script type="module">
+    import {
+      THAKSA_DAYS,
+      CAREER_PRESETS,
+      getThaksaDayFromBirthDate,
+      scorePhoneNumber,
+      buildLineCustomerSummary,
+      batchFilterNumbers,
+    } from './shared/numerology.js';
+    import {
+      TIKTOK_LIVE_PLAYBOOK,
+      LINE_OA_PLAYBOOK,
+      AD_COPY_TEMPLATES,
+      lintAdCopy,
+    } from './shared/marketing_compliance.js';
+
+    const GOAL_LABELS = {
+      all: 'ภาพรวม',
+      trade: 'ค้าขาย/เจรจา',
+      wealth: 'การเงิน/ทรัพย์',
+      leadership: 'ผู้บริหาร/บารมี',
+      charm: 'เสน่ห์/บริการ',
+    };
+
+    const GRADE_META = {
+      good: { label: '[ดี]', color: 'var(--success)', bg: 'rgba(22, 163, 74, 0.08)', border: 'rgba(22, 163, 74, 0.35)' },
+      neutral: { label: '[กลาง]', color: 'var(--muted-foreground)', bg: 'var(--card)', border: 'var(--card-border)' },
+      avoid: { label: '[ควรเลี่ยง]', color: 'var(--error)', bg: 'rgba(220, 38, 38, 0.08)', border: 'rgba(220, 38, 38, 0.35)' },
+    };
+
+    const TIER_META = {
+      'A+': { label: 'เกรด A+ · คัดเด่นมาก', color: 'var(--success)' },
+      B: { label: 'เกรด B · ใช้งานได้ดี', color: 'var(--primary)' },
+      C: { label: 'เกรด C · พอใช้/เฉพาะทาง', color: 'var(--warning)' },
+      avoid: { label: 'ควรคัดออก/พิจารณาใหม่', color: 'var(--error)' },
+      invalid: { label: 'หมายเลขไม่ถูกต้อง', color: 'var(--error)' },
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const phoneInput = document.getElementById('phone-input');
+    const thaksaDaySelect = document.getElementById('thaksa-day-select');
+    const goalSelect = document.getElementById('goal-select');
+    const birthDateInput = document.getElementById('birth-date-input');
+    const birthPeriodSelect = document.getElementById('birth-period-select');
+    const thaksaScopeSelect = document.getElementById('thaksa-scope-select');
+    const birthDateNote = document.getElementById('birth-date-note');
+    const singleResultEl = document.getElementById('single-result');
+    const careerPresetPillsEl = document.getElementById('career-preset-pills');
+    const lineCardCarrier = document.getElementById('line-card-carrier');
+    const lineCardPrice = document.getElementById('line-card-price');
+    const lineCardExpiry = document.getElementById('line-card-expiry');
+    const lineCardOutput = document.getElementById('line-card-output');
+    const lineCardLintBadge = document.getElementById('line-card-lint-badge');
+    const lineCardCopyBtn = document.getElementById('line-card-copy-btn');
+    const lineCardCopyStatus = document.getElementById('line-card-copy-status');
+    const lineCardSendLinterBtn = document.getElementById('line-card-send-linter-btn');
+
+    let activeCareerPreset = 'all';
+    let lastScoreResult = null;
+
+    function renderCareerPresetPills() {
+      careerPresetPillsEl.innerHTML = Object.values(CAREER_PRESETS)
+        .map((preset) => {
+          const isActive = activeCareerPreset === preset.key;
+          return `<button type="button" data-career-preset="${escapeHtml(preset.key)}"
+            class="px-3 py-1.5 rounded-full border font-semibold cursor-pointer transition-colors ${isActive ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}">
+            ${escapeHtml(preset.label)}
+          </button>`;
+        })
+        .join('');
+
+      careerPresetPillsEl.querySelectorAll('[data-career-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-career-preset') || 'all';
+          activeCareerPreset = key;
+          const preset = CAREER_PRESETS[key];
+          if (preset && preset.goal) {
+            goalSelect.value = preset.goal;
+          }
+          renderCareerPresetPills();
+          renderSingleAnalysis();
+          renderBatchScreener();
+        });
+      });
+    }
+
+    function renderLineSummaryCard(scoreResult) {
+      if (!scoreResult || !scoreResult.ok) {
+        lineCardOutput.value = '';
+        lineCardLintBadge.textContent = '[รอเบอร์ที่ถูกต้อง]';
+        lineCardLintBadge.className = 'px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--warning)] text-[var(--warning)] text-xs font-bold shrink-0';
+        return;
+      }
+      const summary = buildLineCustomerSummary(scoreResult, {
+        carrier: lineCardCarrier.value,
+        priceThb: lineCardPrice.value,
+        activationExpiry: lineCardExpiry.value,
+        shopName: 'MY53',
+        careerPresetKey: activeCareerPreset,
+      });
+      lineCardOutput.value = summary;
+      const check = lintAdCopy(summary, 'line_oa');
+      if (check.status === 'pass') {
+        lineCardLintBadge.textContent = '[ผ่านเกณฑ์ สคบ. ม.22 & กฎ MY53]';
+        lineCardLintBadge.className = 'px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] text-xs font-bold shrink-0';
+      } else if (check.passed) {
+        lineCardLintBadge.textContent = `[ผ่านพร้อมคำแนะนำ ${check.warnings.length}]`;
+        lineCardLintBadge.className = 'px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--warning)] text-[var(--warning)] text-xs font-bold shrink-0';
+      } else {
+        lineCardLintBadge.textContent = `[พบจุดต้องตรวจ ${check.violations.length}]`;
+        lineCardLintBadge.className = 'px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--error)] text-[var(--error)] text-xs font-bold shrink-0';
+      }
+    }
+
+    const batchInput = document.getElementById('batch-input');
+    const excludeKalakiniCheck = document.getElementById('filter-exclude-kalakini');
+    const excludeAvoidCheck = document.getElementById('filter-exclude-avoid');
+    const batchSummaryEl = document.getElementById('batch-summary');
+    const batchInvalidBox = document.getElementById('batch-invalid-box');
+    const batchTableBody = document.getElementById('batch-table-body');
+
+    const tiktokPlaybookCard = document.getElementById('tiktok-playbook-card');
+    const lineoaPlaybookCard = document.getElementById('lineoa-playbook-card');
+    const adTemplatesGrid = document.getElementById('ad-templates-grid');
+    const lintChannelSelect = document.getElementById('lint-channel-select');
+    const lintTextarea = document.getElementById('lint-textarea');
+    const lintResultBox = document.getElementById('lint-result-box');
+
+    // Populate 8-day Thaksa select
+    thaksaDaySelect.innerHTML = Object.values(THAKSA_DAYS)
+      .map((day) => `<option value="${escapeHtml(day.key)}">${escapeHtml(day.label)} · กาลกิณี ${day.kalakini}</option>`)
+      .join('');
+
+    function syncBirthDateToThaksa() {
+      const val = birthDateInput.value;
+      if (!val) {
+        birthDateNote.textContent = 'ยังไม่ได้ระบุวันเดือนปีเกิด (กำลังใช้วันทักษาจากช่องเลือก 8 รอบวันโดยตรง)';
+        return;
+      }
+      const res = getThaksaDayFromBirthDate(val, birthPeriodSelect.value);
+      if (!res.ok) {
+        birthDateNote.textContent = res.error;
+        return;
+      }
+      thaksaDaySelect.value = res.dayKey;
+      birthDateNote.textContent = `คำนวณได้: ${res.dayLabel} (${res.note})`;
+    }
+
+    function renderSingleAnalysis() {
+      const result = scorePhoneNumber(phoneInput.value, {
+        dayKey: thaksaDaySelect.value,
+        goal: goalSelect.value,
+        careerPreset: activeCareerPreset,
+        thaksaScope: thaksaScopeSelect.value,
+      });
+      lastScoreResult = result;
+      renderLineSummaryCard(result);
+
+      if (!result.ok) {
+        singleResultEl.innerHTML = `
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--error)] p-4 text-xs sm:text-sm text-[var(--error)] font-medium">
+            [ไม่ผ่าน] ${escapeHtml(result.warnings[0] || 'กรุณากรอกเบอร์มือถือไทย 10 หลัก')}
+          </div>
+        `;
+        return;
+      }
+
+      const tierMeta = TIER_META[result.tier] || TIER_META.C;
+      const s10Grade = GRADE_META[result.sums.sum10Info.grade];
+      const s7Grade = GRADE_META[result.sums.sum7Info.grade];
+
+      singleResultEl.innerHTML = `
+        <!-- Score Header -->
+        <div class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs text-[var(--muted-foreground)]">ผลการวิเคราะห์หมายเลข (${escapeHtml(result.thaksa.dayLabel)})</div>
+            <div class="text-2xl sm:text-3xl font-bold tracking-wide tabular-nums">${escapeHtml(result.formatted)}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">
+              เลขเด่นประจำวันเกิด: ศรี <strong>${result.thaksa.siDigit}</strong> · เดช <strong>${result.thaksa.detDigit}</strong> · มนตรี <strong>${result.thaksa.montriDigit}</strong> · กาลกิณี <strong class="text-[var(--error)]">${result.thaksa.kalakiniDigit}</strong>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] px-4 py-2.5 text-center">
+              <div class="text-xs text-[var(--muted-foreground)]">คะแนนรวม</div>
+              <div class="text-2xl font-bold tabular-nums" style="color:${tierMeta.color}">${result.score}/100</div>
+            </div>
+            <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] px-4 py-2.5">
+              <div class="text-xs text-[var(--muted-foreground)]">ระดับการคัดกรอง</div>
+              <div class="text-sm font-bold" style="color:${tierMeta.color}">${escapeHtml(tierMeta.label)}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Sums: 10-digit & Last-7-digit with Recursive Digital Roots -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <article class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">ผลรวม 10 หลัก (ทั้งเบอร์)</h3>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold border" style="color:${s10Grade.color};background:${s10Grade.bg};border-color:${s10Grade.border}">
+                ${s10Grade.label}
+              </span>
+            </div>
+            <div class="flex items-baseline gap-3">
+              <span class="text-2xl font-bold tabular-nums">${result.sums.sum10}</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                รากเลขเดี่ยว: ${result.sums.root10}
+              </span>
+            </div>
+            <div class="text-xs font-semibold">${escapeHtml(result.sums.sum10Info.title)}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(result.sums.sum10Info.summary)}</p>
+          </article>
+
+          <article class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">ผลรวม 7 หลักท้าย (ไม่รวม 3 ตัวหน้า)</h3>
+              <span class="px-2 py-0.5 rounded-full text-xs font-semibold border" style="color:${s7Grade.color};background:${s7Grade.bg};border-color:${s7Grade.border}">
+                ${s7Grade.label}
+              </span>
+            </div>
+            <div class="flex items-baseline gap-3">
+              <span class="text-2xl font-bold tabular-nums">${result.sums.sum7}</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                รากเลขเดี่ยว: ${result.sums.root7}
+              </span>
+            </div>
+            <div class="text-xs font-semibold">${escapeHtml(result.sums.sum7Info.title)}</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(result.sums.sum7Info.summary)}</p>
+          </article>
+        </div>
+
+        <!-- Thaksa Breakdown -->
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold">
+              โครงสร้างทักษา (${result.thaksa.scope === 'all10' ? 'ทั้ง 10 หลัก' : '7 หลักท้าย'})
+            </h3>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                กาลกิณี (${result.thaksa.kalakiniDigit}): <strong class="${result.thaksa.kalakiniCount > 0 ? 'text-[var(--error)]' : 'text-[var(--success)]'}">${result.thaksa.kalakiniCount} ตัว</strong>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                ศรี (${result.thaksa.siDigit}): <strong>${result.thaksa.siCount}</strong>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                เดช (${result.thaksa.detDigit}): <strong>${result.thaksa.detCount}</strong>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+                มนตรี (${result.thaksa.montriDigit}): <strong>${result.thaksa.montriCount}</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            ${result.thaksa.digitBreakdown.map((d, idx) => `
+              <div class="rounded-xl bg-[var(--card)] border p-2.5 text-center space-y-1" style="border-color:${d.isKalakini ? 'var(--error)' : d.isAuspicious ? 'var(--success)' : 'var(--card-border)'}">
+                <div class="text-[11px] text-[var(--muted-foreground)]">หลักที่ ${idx + 1}</div>
+                <div class="text-lg font-bold tabular-nums" style="color:${d.isKalakini ? 'var(--error)' : d.isAuspicious ? 'var(--success)' : 'var(--foreground)'}">${d.digit}</div>
+                <div class="text-[11px] font-medium leading-tight text-[var(--muted-foreground)]">${escapeHtml(d.roleLabel)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 6 Overlapping 2-Digit Pairs -->
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-semibold">คู่เลข 2 หลักจาก 7 หลักท้าย (6 คู่ซ้อนทับ)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${result.pairs.map((p) => {
+              const gm = GRADE_META[p.grade];
+              const themeBadges = (p.themes || [])
+                .map((t) => `<span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] text-[11px] font-medium">${escapeHtml(GOAL_LABELS[t] || t)}</span>`)
+                .join('');
+              return `
+                <article class="rounded-xl border p-3.5 space-y-1.5" style="background:${gm.bg};border-color:${gm.border}">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold text-[var(--muted-foreground)]">คู่ที่ ${p.position}</span>
+                      <span class="text-lg font-bold tabular-nums">${escapeHtml(p.pair)}</span>
+                    </div>
+                    <span class="text-xs font-bold" style="color:${gm.color}">${gm.label}</span>
+                  </div>
+                  <div class="text-xs font-semibold">${escapeHtml(p.title)}</div>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(p.summary)}</p>
+                  ${themeBadges ? `<div class="flex flex-wrap gap-1 pt-1">${themeBadges}</div>` : ''}
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Reasons & Warnings -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+            <div class="font-semibold text-[var(--success)]">[จุดเด่นที่พบ]</div>
+            ${result.reasons.length
+              ? `<ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">${result.reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>`
+              : '<div class="text-[var(--muted-foreground)]">ยังไม่มีจุดเด่นพิเศษภายใต้เงื่อนไขที่เลือก</div>'}
+          </div>
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+            <div class="font-semibold text-[var(--warning)]">[จุดที่ควรระวัง]</div>
+            ${result.warnings.length
+              ? `<ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)]">${result.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`
+              : '<div class="text-[var(--muted-foreground)]">ไม่พบคู่เลขควรเลี่ยงหรือเลขกาลกิณีในขอบเขตที่เลือก</div>'}
+          </div>
+        </div>
+
+        <p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(result.disclaimer)}</p>
+      `;
+    }
+
+    const DEFAULT_BATCH_SAMPLE = [
+      '089-456-2459',
+      '095-645-5956',
+      '+66 81-789-4565',
+      '082-465-1565',
+      '064-249-5642',
+      '081-234-6789',
+      '02-123-4567',
+    ].join('\n');
+
+    function renderBatchScreener() {
+      const res = batchFilterNumbers(batchInput.value, {
+        dayKey: thaksaDaySelect.value,
+        goal: goalSelect.value,
+        careerPreset: activeCareerPreset,
+        thaksaScope: thaksaScopeSelect.value,
+        excludeKalakini: excludeKalakiniCheck.checked,
+        excludeAvoidPairs: excludeAvoidCheck.checked,
+      });
+
+      batchSummaryEl.innerHTML = `
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="text-[var(--muted-foreground)]">เบอร์มือถือที่ถูกต้อง (ไม่ซ้ำ)</div>
+          <div class="text-lg font-bold tabular-nums">${res.totalUniqueValid} เบอร์</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="text-[var(--muted-foreground)]">ผ่านตัวกรองที่เลือก</div>
+          <div class="text-lg font-bold tabular-nums text-[var(--success)]">${res.results.length} เบอร์</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="text-[var(--muted-foreground)]">บรรทัดที่ไม่ถูกต้อง</div>
+          <div class="text-lg font-bold tabular-nums text-[var(--warning)]">${res.invalidLines.length} บรรทัด</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="text-[var(--muted-foreground)]">เกินโควตา 500 บรรทัด (ข้าม)</div>
+          <div class="text-lg font-bold tabular-nums">${res.skippedCount} บรรทัด</div>
+        </div>
+      `;
+
+      if (res.invalidLines.length > 0) {
+        batchInvalidBox.classList.remove('hidden');
+        batchInvalidBox.innerHTML = `
+          <div class="font-semibold text-[var(--warning)]">[รายการบรรทัดที่ไม่ผ่านรูปแบบเบอร์มือถือไทย 10 หลัก]</div>
+          <ul class="list-disc pl-4 text-[var(--muted-foreground)] space-y-0.5">
+            ${res.invalidLines.slice(0, 8).map((inv) => `<li>บรรทัดที่ ${inv.lineNumber}: <code>${escapeHtml(inv.raw)}</code> (${escapeHtml(inv.error)})</li>`).join('')}
+            ${res.invalidLines.length > 8 ? `<li>...และอีก ${res.invalidLines.length - 8} บรรทัด</li>` : ''}
+          </ul>
+        `;
+      } else {
+        batchInvalidBox.classList.add('hidden');
+        batchInvalidBox.innerHTML = '';
+      }
+
+      if (!res.results.length) {
+        batchTableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-6 px-4 text-center text-xs text-[var(--muted-foreground)]">
+              ไม่พบเบอร์ที่ผ่านเงื่อนไขตัวกรอง ลองปิดตัวกรองบางข้อหรือวางเบอร์ใหม่
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      batchTableBody.innerHTML = res.results
+        .map((item, idx) => {
+          const tierMeta = TIER_META[item.tier] || TIER_META.C;
+          const pairBadges = item.pairs
+            .map((p) => {
+              const gm = GRADE_META[p.grade];
+              return `<span class="inline-block px-1.5 py-0.5 rounded border text-[11px] font-semibold tabular-nums" style="color:${gm.color};border-color:${gm.border}">${escapeHtml(p.pair)}</span>`;
+            })
+            .join(' ');
+          return `
+            <tr class="hover:bg-[var(--content)] transition-colors">
+              <td class="py-2.5 px-3 font-semibold tabular-nums">${idx + 1}</td>
+              <td class="py-2.5 px-3 font-semibold tabular-nums whitespace-nowrap">
+                <button type="button" data-pick-phone="${escapeHtml(item.digits)}" class="text-[var(--link)] hover:underline cursor-pointer">
+                  ${escapeHtml(item.formatted)}
+                </button>
+              </td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="font-bold tabular-nums" style="color:${tierMeta.color}">${item.score}</span>
+                <span class="text-xs text-[var(--muted-foreground)]">(${escapeHtml(item.tier)})</span>
+              </td>
+              <td class="py-2.5 px-3 tabular-nums whitespace-nowrap">${item.sums.sum10} (${item.sums.root10})</td>
+              <td class="py-2.5 px-3 tabular-nums whitespace-nowrap">${item.sums.sum7} (${item.sums.root7})</td>
+              <td class="py-2.5 px-3 tabular-nums whitespace-nowrap ${item.thaksa.kalakiniCount > 0 ? 'text-[var(--error)] font-semibold' : 'text-[var(--success)]'}">
+                ${item.thaksa.kalakiniCount} ตัว
+              </td>
+              <td class="py-2.5 px-3 min-w-[210px]">${pairBadges}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      batchTableBody.querySelectorAll('[data-pick-phone]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          phoneInput.value = btn.getAttribute('data-pick-phone') || '';
+          renderSingleAnalysis();
+          document.getElementById('single-analyzer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function renderPlaybooks() {
+      tiktokPlaybookCard.innerHTML = `
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-[var(--primary)]">ช่องทาง Traffic &amp; ไลฟ์สด</div>
+          <h3 class="text-base font-semibold">${escapeHtml(TIKTOK_LIVE_PLAYBOOK.title)}</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(TIKTOK_LIVE_PLAYBOOK.summary)}</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--error)]">[กติกาห้ามดึงออกนอกแอป]</div>
+          <ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            ${TIKTOK_LIVE_PLAYBOOK.platformRules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--success)]">[ขั้นตอนไลฟ์และปิดยอดผ่านตะกร้า]</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${TIKTOK_LIVE_PLAYBOOK.checkoutFlow.map((s) => `
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-2.5 text-xs">
+                <div class="font-semibold text-[var(--primary)]">${s.step}. ${escapeHtml(s.title)}</div>
+                <div class="text-[var(--muted-foreground)] leading-snug mt-0.5">${escapeHtml(s.detail)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      lineoaPlaybookCard.innerHTML = `
+        <div class="space-y-1">
+          <div class="text-xs font-bold text-[var(--success)]">ช่องทางปิดยอดตรง &amp; บริการหลังการขาย</div>
+          <h3 class="text-base font-semibold">${escapeHtml(LINE_OA_PLAYBOOK.title)}</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(LINE_OA_PLAYBOOK.summary)}</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold">4 ปุ่ม Rich Menu แนะนำ</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${LINE_OA_PLAYBOOK.richMenuTabs.map((t) => `
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-2.5 text-xs">
+                <div class="font-semibold">${escapeHtml(t.title)}</div>
+                <div class="text-[var(--muted-foreground)] leading-snug mt-0.5">${escapeHtml(t.detail)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold">SOP ปิดการขาย 5 ขั้น (กันบัญชีม้า AOC 1441 &amp; PDPA)</div>
+          <ol class="list-decimal pl-4 space-y-1 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            ${LINE_OA_PLAYBOOK.chatClosingSop.map((s) => `<li><strong class="text-[var(--foreground)]">${escapeHtml(s.title)}:</strong> ${escapeHtml(s.detail)}</li>`).join('')}
+          </ol>
+        </div>
+      `;
+    }
+
+    function renderAdTemplates() {
+      adTemplatesGrid.innerHTML = AD_COPY_TEMPLATES.map((tpl) => {
+        const lint = lintAdCopy(tpl.body, tpl.channel);
+        return `
+          <article class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">${escapeHtml(tpl.channelLabel)}</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-semibold border border-[var(--success)] text-[var(--success)] bg-[var(--card)]">
+                  ${lint.status === 'pass' ? '[ผ่าน สคบ. ม.22]' : '[รอตรวจ]'}
+                </span>
+              </div>
+              <h4 class="text-sm font-semibold">${escapeHtml(tpl.title)}</h4>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-3">
+                ${escapeHtml(tpl.body)}
+              </p>
+            </div>
+            <div class="no-print flex flex-wrap gap-2 text-xs">
+              <button type="button" data-copy-tpl="${escapeHtml(tpl.id)}" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">
+                คัดลอกข้อความ
+              </button>
+              <button type="button" data-load-tpl="${escapeHtml(tpl.id)}" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer">
+                ส่งเข้าตัวตรวจด้านล่าง
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      adTemplatesGrid.querySelectorAll('[data-copy-tpl]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const tpl = AD_COPY_TEMPLATES.find((t) => t.id === btn.getAttribute('data-copy-tpl'));
+          if (!tpl) return;
+          const orig = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(tpl.body);
+            btn.textContent = 'คัดลอกแล้ว [ผ่าน]';
+          } catch {
+            btn.textContent = 'คัดลอกไม่สำเร็จ';
+          }
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        });
+      });
+
+      adTemplatesGrid.querySelectorAll('[data-load-tpl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tpl = AD_COPY_TEMPLATES.find((t) => t.id === btn.getAttribute('data-load-tpl'));
+          if (!tpl) return;
+          lintChannelSelect.value = tpl.channel;
+          lintTextarea.value = tpl.body;
+          renderLintResult();
+        });
+      });
+    }
+
+    function renderLintResult() {
+      const res = lintAdCopy(lintTextarea.value, lintChannelSelect.value);
+      const statusBadge =
+        res.status === 'pass'
+          ? { text: '[ผ่านเกณฑ์]', color: 'var(--success)' }
+          : res.status === 'warn'
+            ? { text: '[ควรปรับเพิ่ม]', color: 'var(--warning)' }
+            : { text: '[ไม่ผ่าน — ห้ามใช้]', color: 'var(--error)' };
+
+      lintResultBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">ผลตรวจช่องทาง: ${escapeHtml(res.channel)}</div>
+          <span class="text-xs font-bold" style="color:${statusBadge.color}">${statusBadge.text}</span>
+        </div>
+        <div class="text-xs font-medium leading-relaxed">${escapeHtml(res.summary)}</div>
+        ${res.violations.length > 0 ? `
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-[var(--error)]">จุดต้องห้ามที่พบ (${res.violations.length})</div>
+            ${res.violations.map((v) => `
+              <div class="rounded-lg bg-[var(--content)] border border-[var(--error)] p-2.5 text-xs space-y-1">
+                <div class="font-semibold text-[var(--error)]">${escapeHtml(v.label)} · คำที่พบ: "${escapeHtml(v.matchedText)}"</div>
+                <div class="text-[var(--muted-foreground)]"><strong>กฎหมาย/กติกา:</strong> ${escapeHtml(v.lawRef)}</div>
+                <div class="text-[var(--foreground)]"><strong>วิธีแก้:</strong> ${escapeHtml(v.suggestion)}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${res.warnings.length > 0 ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-[var(--warning)]">คำแนะนำเพิ่มเติม</div>
+            ${res.warnings.map((w) => `
+              <div class="rounded-lg bg-[var(--content)] border border-[var(--warning)] p-2.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+                ${escapeHtml(w.message)}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // Event wiring
+    document.getElementById('print-page-btn').addEventListener('click', () => window.print());
+    phoneInput.addEventListener('input', renderSingleAnalysis);
+    thaksaDaySelect.addEventListener('change', () => {
+      renderSingleAnalysis();
+      renderBatchScreener();
+    });
+    goalSelect.addEventListener('change', () => {
+      renderSingleAnalysis();
+      renderBatchScreener();
+    });
+    thaksaScopeSelect.addEventListener('change', () => {
+      renderSingleAnalysis();
+      renderBatchScreener();
+    });
+    birthDateInput.addEventListener('change', () => {
+      syncBirthDateToThaksa();
+      renderSingleAnalysis();
+      renderBatchScreener();
+    });
+    birthPeriodSelect.addEventListener('change', () => {
+      syncBirthDateToThaksa();
+      renderSingleAnalysis();
+      renderBatchScreener();
+    });
+
+    document.querySelectorAll('.sample-phone-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        phoneInput.value = btn.getAttribute('data-sample-phone') || '';
+        renderSingleAnalysis();
+      });
+    });
+
+    document.getElementById('batch-run-btn').addEventListener('click', renderBatchScreener);
+    document.getElementById('batch-sample-btn').addEventListener('click', () => {
+      batchInput.value = DEFAULT_BATCH_SAMPLE;
+      renderBatchScreener();
+    });
+    document.getElementById('batch-clear-btn').addEventListener('click', () => {
+      batchInput.value = '';
+      renderBatchScreener();
+    });
+    excludeKalakiniCheck.addEventListener('change', renderBatchScreener);
+    excludeAvoidCheck.addEventListener('change', renderBatchScreener);
+
+    document.getElementById('lint-run-btn').addEventListener('click', renderLintResult);
+    [lineCardCarrier, lineCardPrice, lineCardExpiry].forEach((el) => {
+      el.addEventListener('input', () => renderLineSummaryCard(lastScoreResult));
+      el.addEventListener('change', () => renderLineSummaryCard(lastScoreResult));
+    });
+    lineCardCopyBtn.addEventListener('click', async () => {
+      if (!lineCardOutput.value) return;
+      try {
+        await navigator.clipboard.writeText(lineCardOutput.value);
+        lineCardCopyStatus.textContent = '[คัดลอกแล้ว]';
+      } catch {
+        lineCardOutput.select();
+        lineCardCopyStatus.textContent = 'กด Cmd/Ctrl+C เพื่อคัดลอก';
+      }
+      setTimeout(() => { lineCardCopyStatus.textContent = ''; }, 2000);
+    });
+    lineCardSendLinterBtn.addEventListener('click', () => {
+      if (!lineCardOutput.value) return;
+      lintChannelSelect.value = 'line_oa';
+      lintTextarea.value = lineCardOutput.value;
+      renderLintResult();
+      document.getElementById('marketing-linter').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    lintTextarea.addEventListener('input', renderLintResult);
+    lintChannelSelect.addEventListener('change', renderLintResult);
+
+    document.getElementById('lint-preset-pass').addEventListener('click', () => {
+      lintChannelSelect.value = 'tiktok';
+      lintTextarea.value = AD_COPY_TEMPLATES[0].body;
+      renderLintResult();
+    });
+    document.getElementById('lint-preset-negation').addEventListener('click', () => {
+      lintChannelSelect.value = 'line_oa';
+      lintTextarea.value =
+        'ซิมเปล่าใหม่ยังไม่ลงทะเบียน คัดตามศาสตร์ตัวเลขและความเชื่อส่วนบุคคล ลูกค้าไม่ต้องส่งรูปบัตรประชาชนมาทางแชต เปิดเบอร์เองผ่านแอปค่าย + ThaiD และร้านห้ามโอนลอยทุกกรณี';
+      renderLintResult();
+    });
+    document.getElementById('lint-preset-fail').addEventListener('click', () => {
+      lintChannelSelect.value = 'tiktok';
+      lintTextarea.value =
+        'เบอร์นี้การันตีรวยทันตา ปลดหนี้ 100% ซิมลงทะเบียนแล้วพร้อมใช้ แอดไลน์มาสั่งได้เลย LINE ID @demo';
+      renderLintResult();
+    });
+
+    // Initial render
+    renderCareerPresetPills();
+    syncBirthDateToThaksa();
+    renderSingleAnalysis();
+    batchInput.value = DEFAULT_BATCH_SAMPLE;
+    renderBatchScreener();
+    renderPlaybooks();
+    renderAdTemplates();
+    lintChannelSelect.value = 'tiktok';
+    lintTextarea.value = AD_COPY_TEMPLATES[0].body;
+    renderLintResult();
+  </script>
+  <script src="./visit.js" defer></script>
+</body>
+</html>

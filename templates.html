@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY53 · ชุดเอกสารกฎหมาย &amp; คู่มือเปิดซิม (PDPA · ม.40(8)/นิติบุคคล · AOC 1441)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+      --purple: #7c3aed;
+    }
+    body {
+      font-family: "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .mode-card.active {
+      border-color: var(--primary);
+      background: var(--secondary);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #main-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #preview-panel {
+        border: none !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      #preview-sections section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-compact-1page {
+        font-size: 11px !important;
+        line-height: 1.38 !important;
+      }
+      .print-compact-1page h2 {
+        font-size: 15px !important;
+        line-height: 1.3 !important;
+      }
+      .print-compact-1page .doc-section-card {
+        padding: 8px 10px !important;
+        margin-bottom: 6px !important;
+      }
+      .print-compact-1page .doc-section-heading {
+        font-size: 12px !important;
+        margin-bottom: 3px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+
+  <!-- Unified MY53 Top Navigation + Admin Key Button -->
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 text-xs">
+    <div class="flex items-center gap-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-2">
+      <div class="flex flex-wrap items-center gap-y-2 gap-x-2.5 min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-1">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
+          <a href="./" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
+          <a href="./venn.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn 3 วง</a>
+          <a href="./market.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">ตลาด &amp; กฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือขาย</span>
+          <a href="./suppliers.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">แหล่งซิม &amp; สต็อก</a>
+          <a href="./numerology.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์ &amp; LINE</a>
+          <a href="./templates.html" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">เอกสารกฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">ภาคสนาม</span>
+          <a href="./questions.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คำถาม 40 ข้อ</a>
+          <a href="./survey.html" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
+          <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF A4</a>
+      </div>
+      </div>
+      <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+        class="ml-auto shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="15" r="4"/>
+          <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <div id="main-container" class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- Hero -->
+    <header class="no-print rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-semibold">
+            MY53 · Track 3 · เครื่องมือสร้างเอกสารกฎหมายและคู่มือปฏิบัติงาน
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
+            ชุดเอกสารกฎหมายร้านซิม &amp; คู่มือเปิดซิมสำหรับลูกค้า (4 ฉบับ)
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            สร้างและปรับแต่งเอกสารสำคัญครบชุดสำหรับธุรกิจซิมเปล่าและเบอร์มงคลภายใต้กติกา <strong class="text-[var(--foreground)]">ไม่รับภาพบัตรทางแชต</strong> และ <strong class="text-[var(--foreground)]">โอนชื่อเสร็จ 100% ก่อนส่งมอบ</strong> รองรับทั้ง <strong class="text-[var(--foreground)]">บุคคลธรรมดา ม.40(8)</strong> และ <strong class="text-[var(--foreground)]">นิติบุคคล</strong> พร้อมแยก VAT 7% อัตโนมัติ, ดาวน์โหลด <code>.txt</code> / <code>.md</code> และพิมพ์ขนาด A4
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-reset-form" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--error)] hover:text-[var(--error)] transition-colors cursor-pointer whitespace-nowrap">
+            รีเซ็ตข้อมูลทั้งหมด
+          </button>
+          <button id="btn-print-hero" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
+            พิมพ์เอกสารที่เลือก (A4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Locked Operational Rules Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--card-border)] text-xs">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 space-y-0.5">
+          <div class="font-bold text-[var(--success)]">[หลักการ 1] ซิมเปล่า / โอนก่อน 100%</div>
+          <div class="text-[var(--muted-foreground)]">รองรับเฉพาะซิมเปล่าที่ลูกค้าเปิดเองผ่าน ThaiD หรือโอนเปลี่ยนชื่อเสร็จก่อนส่งมอบ</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 space-y-0.5">
+          <div class="font-bold text-[var(--error)]">[ข้อห้ามเด็ดขาด] ไม่ขอรูปบัตรทางแชต</div>
+          <div class="text-[var(--muted-foreground)]">ตัดความเสี่ยง PDPA ม.26 และ พ.ร.ก. ซิมม้า 2566 &amp; 2568 ตั้งแต่ต้นทาง</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 space-y-0.5">
+          <div class="font-bold text-[var(--link)]">[ภาษี &amp; บัญชี] แยก ม.40(8) และบัญชีตู้</div>
+          <div class="text-[var(--muted-foreground)]">แยกบัญชีรับเงินร้านค้าออกจากบัญชีส่วนตัวและบัญชีบริษัทตู้ Vending</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Configurator Panel -->
+    <section id="config-panel" class="no-print rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-1">
+          <div class="step-badge">ขั้นตอนที่ 1 · ตั้งค่าโครงสร้างกิจการและข้อมูลรายการ</div>
+          <h2 class="text-base sm:text-lg font-semibold">กรอกข้อมูลร้านค้าและผู้ซื้อ (บันทึกลงเบราว์เซอร์อัตโนมัติ · ช่องว่างแสดงข้อความกำกับปลอดภัย)</h2>
+        </div>
+        <div id="save-status" class="text-xs font-medium text-[var(--muted-foreground)]">พร้อมใช้งาน</div>
+      </div>
+
+      <!-- Validation Alert Banner -->
+      <div id="validation-banner" class="hidden rounded-xl border border-[var(--error)] bg-red-50 px-4 py-3 text-xs text-[var(--error)] space-y-1">
+        <div class="font-bold">[ตรวจสอบข้อมูล] พบรายการที่ต้องแก้ไข:</div>
+        <ul id="validation-errors" class="list-disc pl-5 space-y-0.5"></ul>
+      </div>
+
+      <!-- Row 1: Entity Type & Sale Mode -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Entity Type Selector -->
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+          <div class="text-xs font-bold text-[var(--foreground)]">1) รูปแบบผู้ประกอบการ (Entity Mode)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="btn-entity-individual" type="button" data-entity="individual_40_8"
+              class="mode-card text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-all">
+              <div class="text-xs font-bold text-[var(--foreground)]">บุคคลธรรมดา ม.40(8)</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ขายสินค้าทั่วไป ไม่จด VAT (หรือเลือกจด VAT เมื่อรายได้เกิน 1.8 ลบ./ปี)</div>
+            </button>
+            <button id="btn-entity-juristic" type="button" data-entity="juristic_company"
+              class="mode-card text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-all">
+              <div class="text-xs font-bold text-[var(--foreground)]">นิติบุคคล (บจก. / หจก.)</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">แสดงสาขา, วัตถุประสงค์ DBD ข้อ 3, ภ.พ.20 VAT 7% และหมายเหตุ WHT</div>
+            </button>
+          </div>
+          <div id="entity-guidance-box" class="rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-3 py-2 text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
+        </div>
+
+        <!-- Sale Mode Selector -->
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+          <div class="text-xs font-bold text-[var(--foreground)]">2) รูปแบบการส่งมอบที่อนุญาต (Sale Mode)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="btn-sale-unregistered" type="button" data-salemode="unregistered_prepaid"
+              class="mode-card text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-all">
+              <div class="text-xs font-bold text-[var(--foreground)]">ซิมเปล่า (เปิดเอง + ThaiD)</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ซิมใหม่ยังไม่ลงทะเบียน ลูกค้ายืนยันตัวตนผ่าน myAIS / True App + ThaiD</div>
+            </button>
+            <button id="btn-sale-transfer" type="button" data-salemode="transfer_first"
+              class="mode-card text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-all">
+              <div class="text-xs font-bold text-[var(--foreground)]">โอนชื่อเสร็จ 100% ก่อนส่ง</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ชำระเงิน -&gt; โอนชื่อที่ศูนย์บริการเสร็จสมบูรณ์ -&gt; ส่งมอบพร้อมเลขอ้างอิง</div>
+            </button>
+          </div>
+
+          <div id="transfer-ref-group" class="space-y-1">
+            <label for="input-transfer-ref" class="block text-xs font-semibold text-[var(--foreground)]">
+              เลขอ้างอิง / วันเวลาโอนสิทธิ์ที่ศูนย์บริการ (Transfer Reference)
+            </label>
+            <input id="input-transfer-ref" type="text" placeholder="เช่น ใบคำขอโอนสิทธิ์ศูนย์บริการ AIS/True วันที่ DD/MM/YYYY เวลา HH:MM"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Seller & Tax Fields -->
+      <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold text-[var(--foreground)]">3) ข้อมูลผู้ประกอบการ / ร้านค้า &amp; การเงิน</div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer bg-[var(--card)] border border-[var(--border)] px-3 py-1.5 rounded-xl">
+            <input id="input-vat-registered" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
+            <span>จดทะเบียนภาษีมูลค่าเพิ่ม (VAT 7%)</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label for="input-seller-name" class="block font-semibold mb-1">ชื่อร้าน / ชื่อผู้ประกอบการ / ชื่อบริษัท</label>
+            <input id="input-seller-name" type="text" placeholder="เช่น ร้านเบอร์ดี หรือ บริษัท ตัวอย่าง จำกัด"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-tax-id" class="block font-semibold mb-1">เลขประจำตัวผู้เสียภาษี (13 หลัก ไม่ใส่ขีด)</label>
+            <input id="input-tax-id" type="text" inputmode="numeric" maxlength="13" placeholder="กรอกตัวเลข 13 หลัก หรือเว้นว่าง"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div id="branch-field-wrap">
+            <label for="input-branch-code" class="block font-semibold mb-1">สาขา (เฉพาะนิติบุคคล)</label>
+            <input id="input-branch-code" type="text" placeholder="สำนักงานใหญ่"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-contact-channel" class="block font-semibold mb-1">ช่องทางติดต่อร้านค้า (LINE OA / โทร / อีเมล)</label>
+            <input id="input-contact-channel" type="text" placeholder="เช่น LINE OA @myshop หรืออีเมลร้าน"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-bank-name" class="block font-semibold mb-1">ธนาคารรับชำระเงิน (บัญชีร้านค้าแยกขาด)</label>
+            <input id="input-bank-name" type="text" placeholder="เช่น ธนาคารกสิกรไทย"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-bank-account-name" class="block font-semibold mb-1">ชื่อบัญชีธนาคารรับเงิน</label>
+            <input id="input-bank-account-name" type="text" placeholder="ชื่อบัญชีร้านค้า (ไม่ปนกับบัญชีตู้ Vending)"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label for="input-seller-address" class="block font-semibold mb-1">ที่อยู่สถานประกอบการ</label>
+            <input id="input-seller-address" type="text" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Buyer & SIM Transaction Fields -->
+      <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+        <div class="text-xs font-bold text-[var(--foreground)]">4) ข้อมูลรายการขาย เลขหมาย และผู้ซื้อ (ใช้ในสัญญา/ใบเสร็จและคู่มือ)</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div>
+            <label for="input-doc-date" class="block font-semibold mb-1">วันที่เอกสาร</label>
+            <input id="input-doc-date" type="text" placeholder="เช่น 02/01/2570"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-receipt-no" class="block font-semibold mb-1">เลขที่เอกสาร / ใบเสร็จ</label>
+            <input id="input-receipt-no" type="text" placeholder="เช่น INV-2570-001"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-phone-number" class="block font-semibold mb-1">เลขหมายโทรศัพท์ที่ขาย</label>
+            <input id="input-phone-number" type="text" placeholder="เช่น 08X-XXX-XXXX"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-carrier" class="block font-semibold mb-1">เครือข่าย</label>
+            <select id="input-carrier" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+              <option value="AIS">AIS</option>
+              <option value="True">True</option>
+              <option value="dtac">dtac</option>
+              <option value="my by NT">my by NT</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-sim-iccid" class="block font-semibold mb-1">เลขหน้าซอง / ICCID / Lot</label>
+            <input id="input-sim-iccid" type="text" placeholder="ระบุรหัสซองหรือลอตซิม"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-activation-expiry" class="block font-semibold mb-1">วันหมดอายุเปิดซิมหน้าซอง</label>
+            <input id="input-activation-expiry" type="text" placeholder="เช่น 31/12/2570"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-price-thb" class="block font-semibold mb-1">ราคาขายรวม (บาท)</label>
+            <input id="input-price-thb" type="number" min="0" step="1" placeholder="เช่น 1990"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-buyer-name" class="block font-semibold mb-1">ชื่อ-นามสกุลผู้ซื้อ</label>
+            <input id="input-buyer-name" type="text" placeholder="ชื่อผู้สั่งซื้อและผู้โอนเงิน"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div>
+            <label for="input-buyer-contact" class="block font-semibold mb-1">ช่องทางติดต่อผู้ซื้อ</label>
+            <input id="input-buyer-contact" type="text" placeholder="เบอร์โทร / ชื่อบัญชี LINE"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label for="input-buyer-address" class="block font-semibold mb-1">ที่อยู่จัดส่งพัสดุ</label>
+            <input id="input-buyer-address" type="text" placeholder="ที่อยู่สำหรับจัดส่งซิมเปล่าหรือเอกสารยืนยัน"
+              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Template Tabs & Preview -->
+    <section id="preview-panel" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="no-print space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-1">
+            <div class="step-badge">ขั้นตอนที่ 2 · เลือกแบบเอกสาร คัดลอก ดาวน์โหลด หรือพิมพ์ A4</div>
+            <h2 class="text-base sm:text-lg font-semibold">ตัวอย่างเอกสารที่สร้างแบบเรียลไทม์</h2>
+          </div>
+          <div id="copy-feedback" class="text-xs font-semibold text-[var(--success)] min-h-[1rem]"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div id="template-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+
+        <!-- Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+          <div id="active-doc-summary" class="text-xs text-[var(--muted-foreground)]"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-copy-plain" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
+              คัดลอกข้อความ
+            </button>
+            <button id="btn-download-txt" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+              ดาวน์โหลด .txt
+            </button>
+            <button id="btn-download-md" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+              ดาวน์โหลด .md
+            </button>
+            <button id="btn-print-doc" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
+              พิมพ์เอกสารนี้ (A4)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rendered Document Preview -->
+      <article id="preview-card" class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 sm:p-6 space-y-4">
+        <div class="space-y-2 pb-3 border-b border-[var(--card-border)]">
+          <div id="preview-badges" class="flex flex-wrap gap-1.5"></div>
+          <h2 id="preview-title" class="text-lg sm:text-xl font-semibold leading-snug text-[var(--foreground)]"></h2>
+          <div id="preview-subtitle" class="text-xs text-[var(--muted-foreground)]"></div>
+        </div>
+
+        <div id="preview-sections" class="space-y-3"></div>
+
+        <div class="pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+          หมายเหตุ: เอกสารฉบับนี้จัดทำขึ้นเพื่อช่วยจัดการโครงสร้างพื้นฐานในระบบ MY53 เท่านั้น ไม่ใช่คำปรึกษากฎหมายเฉพาะรายจากทนายความ
+        </div>
+      </article>
+
+      <!-- Raw Text View (Collapsible for quick inspection) -->
+      <details class="no-print rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 text-xs">
+        <summary class="font-semibold cursor-pointer text-[var(--foreground)]">ดูข้อความดิบสำหรับส่งแชต (Plain Text)</summary>
+        <pre id="preview-raw-text" class="mt-3 p-3 rounded-xl bg-[var(--card)] border border-[var(--card-border)] overflow-x-auto whitespace-pre-wrap leading-relaxed text-[var(--foreground)] font-mono text-xs"></pre>
+      </details>
+    </section>
+
+    <footer class="no-print text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-4">
+      MY53 · ชุดเอกสารกฎหมายและการปฏิบัติงาน (Track 3) · ข้อมูลที่กรอกถูกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่มีการส่งข้อมูลส่วนตัวออกจากเครื่อง · อัปเดต 2 ม.ค. 2570
+    </footer>
+  </div>
+
+  <script type="module">
+    import {
+      ENTITY_MODES,
+      TEMPLATE_DEFINITIONS,
+      DEFAULT_TEMPLATE_INPUTS,
+      validateTemplateInputs,
+      buildDownloadFilename,
+      renderTemplateText,
+    } from './shared/legal_templates.js';
+
+    const STORAGE_KEY = 'my53_templates_config_v1';
+    const TEMPLATE_ORDER = [
+      'pdpa_privacy_notice',
+      'sales_agreement_receipt',
+      'anti_mule_aoc1441_sop',
+      'self_activation_guide',
+    ];
+
+    let activeTemplateId = 'pdpa_privacy_notice';
+    let formState = loadSavedState();
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_TEMPLATE_INPUTS };
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return { ...DEFAULT_TEMPLATE_INPUTS };
+        return { ...DEFAULT_TEMPLATE_INPUTS, ...parsed };
+      } catch {
+        return { ...DEFAULT_TEMPLATE_INPUTS };
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
+        document.getElementById('save-status').textContent = 'บันทึกในเบราว์เซอร์แล้ว';
+      } catch {
+        document.getElementById('save-status').textContent = 'โหมดไม่บันทึกถาวร';
+      }
+    }
+
+    function syncInputsFromState() {
+      document.getElementById('input-transfer-ref').value = formState.transferRef || '';
+      document.getElementById('input-vat-registered').checked = Boolean(formState.vatRegistered);
+      document.getElementById('input-seller-name').value = formState.sellerName || '';
+      document.getElementById('input-tax-id').value = formState.taxId || '';
+      document.getElementById('input-branch-code').value = formState.branchCode || 'สำนักงานใหญ่';
+      document.getElementById('input-contact-channel').value = formState.contactChannel || '';
+      document.getElementById('input-bank-name').value = formState.bankName || '';
+      document.getElementById('input-bank-account-name').value = formState.bankAccountName || '';
+      document.getElementById('input-seller-address').value = formState.sellerAddress || '';
+      document.getElementById('input-doc-date').value = formState.docDate || '';
+      document.getElementById('input-receipt-no').value = formState.receiptNo || '';
+      document.getElementById('input-phone-number').value = formState.phoneNumber || '';
+      document.getElementById('input-carrier').value = formState.carrier || 'AIS';
+      document.getElementById('input-sim-iccid').value = formState.simIccid || '';
+      document.getElementById('input-activation-expiry').value = formState.activationExpiry || '';
+      document.getElementById('input-price-thb').value = formState.priceThb === null || formState.priceThb === undefined ? '' : String(formState.priceThb);
+      document.getElementById('input-buyer-name').value = formState.buyerName || '';
+      document.getElementById('input-buyer-contact').value = formState.buyerContact || '';
+      document.getElementById('input-buyer-address').value = formState.buyerAddress || '';
+    }
+
+    function updateModeButtons(normalized) {
+      const btnInd = document.getElementById('btn-entity-individual');
+      const btnJur = document.getElementById('btn-entity-juristic');
+      btnInd.classList.toggle('active', normalized.entityType === 'individual_40_8');
+      btnJur.classList.toggle('active', normalized.entityType === 'juristic_company');
+
+      const entityMeta = ENTITY_MODES[normalized.entityType];
+      document.getElementById('entity-guidance-box').textContent =
+        `${entityMeta.registrationNote} | ${entityMeta.vatDefaultNote}`;
+
+      const branchWrap = document.getElementById('branch-field-wrap');
+      if (normalized.entityType === 'juristic_company') {
+        branchWrap.classList.remove('opacity-60');
+      } else {
+        branchWrap.classList.add('opacity-60');
+      }
+
+      const btnUnreg = document.getElementById('btn-sale-unregistered');
+      const btnTrans = document.getElementById('btn-sale-transfer');
+      btnUnreg.classList.toggle('active', normalized.saleMode === 'unregistered_prepaid');
+      btnTrans.classList.toggle('active', normalized.saleMode === 'transfer_first');
+
+      const refGroup = document.getElementById('transfer-ref-group');
+      if (normalized.saleMode === 'transfer_first') {
+        refGroup.classList.remove('opacity-60');
+      } else {
+        refGroup.classList.add('opacity-60');
+      }
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('template-tabs');
+      wrap.innerHTML = TEMPLATE_ORDER.map((id) => {
+        const def = TEMPLATE_DEFINITIONS[id];
+        const active = id === activeTemplateId;
+        return `
+          <button type="button" data-template-id="${id}"
+            class="tab-btn ${active ? 'active' : 'bg-[var(--content)] text-[var(--foreground)] hover:border-[var(--primary)]'} text-left rounded-xl border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-colors">
+            <div class="text-xs font-bold leading-snug">${def.shortTitle}</div>
+            <div class="text-xs ${active ? 'text-blue-100' : 'text-[var(--muted-foreground)]'}">${def.badge}</div>
+          </button>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTemplateId = btn.dataset.templateId;
+          renderAll();
+        });
+      });
+    }
+
+    function renderValidation(validation) {
+      const banner = document.getElementById('validation-banner');
+      const errList = document.getElementById('validation-errors');
+      if (validation.ok) {
+        banner.classList.add('hidden');
+        errList.innerHTML = '';
+        return;
+      }
+      banner.classList.remove('hidden');
+      errList.innerHTML = validation.errors.map((err) => `<li>${escapeHtml(err)}</li>`).join('');
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isHighlightDangerSection(heading) {
+      return heading.includes('ข้อห้ามเด็ดขาด') || heading.includes('AOC 1441');
+    }
+
+    function renderPreview(validation) {
+      const rendered = renderTemplateText(activeTemplateId, validation.normalized);
+      const def = TEMPLATE_DEFINITIONS[activeTemplateId];
+
+      document.getElementById('active-doc-summary').textContent = `${def.summary} (${def.printNote})`;
+      document.getElementById('preview-title').textContent = rendered.title;
+      document.getElementById('preview-subtitle').textContent = `${rendered.entityLabel} · ${rendered.saleModeLabel}`;
+
+      const badgesWrap = document.getElementById('preview-badges');
+      badgesWrap.innerHTML = rendered.badges.map((badge) =>
+        `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--card-border)] text-[var(--secondary-foreground)]">${escapeHtml(badge)}</span>`
+      ).join('');
+
+      const previewCard = document.getElementById('preview-card');
+      previewCard.classList.toggle('print-compact-1page', activeTemplateId === 'self_activation_guide');
+
+      const sectionsWrap = document.getElementById('preview-sections');
+      sectionsWrap.innerHTML = rendered.sections.map((sec) => {
+        const isDanger = isHighlightDangerSection(sec.heading);
+        const cardBorder = isDanger ? 'border-[var(--error)] bg-red-50/70' : 'border-[var(--card-border)] bg-[var(--card)]';
+        const headingColor = isDanger ? 'text-[var(--error)]' : 'text-[var(--foreground)]';
+        return `
+          <section class="doc-section-card rounded-xl border ${cardBorder} p-4 space-y-1.5">
+            <h3 class="doc-section-heading text-sm font-semibold ${headingColor}">${escapeHtml(sec.heading)}</h3>
+            <div class="space-y-1 text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+              ${sec.lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      document.getElementById('preview-raw-text').textContent = rendered.plainText;
+      return rendered;
+    }
+
+    function renderAll() {
+      const validation = validateTemplateInputs(formState);
+      updateModeButtons(validation.normalized);
+      renderValidation(validation);
+      renderTabs();
+      renderPreview(validation);
+    }
+
+    function triggerDownload(ext) {
+      const validation = validateTemplateInputs(formState);
+      const rendered = renderTemplateText(activeTemplateId, validation.normalized);
+      const filename = buildDownloadFilename(activeTemplateId, validation.normalized.entityType, ext);
+      const content = ext === 'md' ? rendered.markdownText : rendered.plainText;
+      const mime = ext === 'md' ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showFeedback(`ดาวน์โหลด ${filename} แล้ว`);
+    }
+
+    let feedbackTimer = null;
+    function showFeedback(message) {
+      const el = document.getElementById('copy-feedback');
+      el.textContent = message;
+      if (feedbackTimer) clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => {
+        el.textContent = '';
+      }, 2600);
+    }
+
+    function bindField(id, key, transform = (v) => v) {
+      const el = document.getElementById(id);
+      const eventName = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
+      el.addEventListener(eventName, () => {
+        formState[key] = transform(el.type === 'checkbox' ? el.checked : el.value);
+        persistState();
+        renderAll();
+      });
+    }
+
+    document.getElementById('btn-entity-individual').addEventListener('click', () => {
+      formState.entityType = 'individual_40_8';
+      persistState();
+      renderAll();
+    });
+
+    document.getElementById('btn-entity-juristic').addEventListener('click', () => {
+      formState.entityType = 'juristic_company';
+      persistState();
+      renderAll();
+    });
+
+    document.getElementById('btn-sale-unregistered').addEventListener('click', () => {
+      formState.saleMode = 'unregistered_prepaid';
+      persistState();
+      renderAll();
+    });
+
+    document.getElementById('btn-sale-transfer').addEventListener('click', () => {
+      formState.saleMode = 'transfer_first';
+      persistState();
+      renderAll();
+    });
+
+    bindField('input-transfer-ref', 'transferRef');
+    bindField('input-vat-registered', 'vatRegistered', Boolean);
+    bindField('input-seller-name', 'sellerName');
+    bindField('input-tax-id', 'taxId');
+    bindField('input-branch-code', 'branchCode');
+    bindField('input-contact-channel', 'contactChannel');
+    bindField('input-bank-name', 'bankName');
+    bindField('input-bank-account-name', 'bankAccountName');
+    bindField('input-seller-address', 'sellerAddress');
+    bindField('input-doc-date', 'docDate');
+    bindField('input-receipt-no', 'receiptNo');
+    bindField('input-phone-number', 'phoneNumber');
+    bindField('input-carrier', 'carrier');
+    bindField('input-sim-iccid', 'simIccid');
+    bindField('input-activation-expiry', 'activationExpiry');
+    bindField('input-price-thb', 'priceThb');
+    bindField('input-buyer-name', 'buyerName');
+    bindField('input-buyer-contact', 'buyerContact');
+    bindField('input-buyer-address', 'buyerAddress');
+
+    document.getElementById('btn-reset-form').addEventListener('click', () => {
+      formState = { ...DEFAULT_TEMPLATE_INPUTS };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // Ignore storage restrictions
+      }
+      syncInputsFromState();
+      document.getElementById('save-status').textContent = 'รีเซ็ตเป็นค่าเริ่มต้นแล้ว';
+      renderAll();
+      showFeedback('รีเซ็ตข้อมูลทั้งหมดแล้ว');
+    });
+
+    document.getElementById('btn-copy-plain').addEventListener('click', async () => {
+      const validation = validateTemplateInputs(formState);
+      const rendered = renderTemplateText(activeTemplateId, validation.normalized);
+      try {
+        await navigator.clipboard.writeText(rendered.plainText);
+        showFeedback('คัดลอกข้อความสำเร็จ');
+      } catch {
+        showFeedback('เบราว์เซอร์ไม่อนุญาตให้คัดลอกอัตโนมัติ กรุณาคัดลอกในช่องข้อความดิบด้านล่าง');
+      }
+    });
+
+    document.getElementById('btn-download-txt').addEventListener('click', () => triggerDownload('txt'));
+    document.getElementById('btn-download-md').addEventListener('click', () => triggerDownload('md'));
+    document.getElementById('btn-print-doc').addEventListener('click', () => window.print());
+    document.getElementById('btn-print-hero').addEventListener('click', () => window.print());
+
+    syncInputsFromState();
+    renderAll();
+  </script>
+  <script src="./visit.js" defer></script>
+</body>
+</html>
