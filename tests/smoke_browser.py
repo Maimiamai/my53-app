@@ -38,6 +38,7 @@ SHARED_MODULES = [
     "shared/marketing_compliance.js",
     "shared/legal_templates.js",
     "visit.js",
+    "nav_ui.js",
 ]
 
 RENDER_PAGES = [

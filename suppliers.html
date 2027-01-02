@@ -64,51 +64,59 @@
   <!-- Unified MY53 Top Navigation + Admin Key Button -->
   <nav class="no-print sticky top-0 z-40 max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-1 text-sm" aria-label="เมนูหลัก MY53">
     <div class="my53-nav-bar rounded-2xl border border-[var(--border)] px-3 py-1.5 shadow-sm">
-      <div class="flex items-center gap-2">
-        <div class="flex lg:hidden items-center gap-2 min-w-0 flex-1">
-          <span class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] font-bold text-xs whitespace-nowrap">MY53</span>
-          <span class="font-semibold text-[var(--foreground)] truncate">แหล่งซิม &amp; สต็อก</span>
+      <div class="flex flex-wrap lg:flex-nowrap items-center gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1 lg:flex-initial lg:order-1">
+          <a href="./" title="กลับหน้าหลัก (Home)" aria-label="กลับหน้าหลัก MY53"
+            class="shrink-0 min-h-[40px] lg:min-h-[36px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl lg:rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] hover:border-[var(--primary)] font-bold text-sm transition-colors whitespace-nowrap">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/>
+            </svg>
+            <span>MY53</span>
+          </a>
+          <span class="lg:hidden font-semibold text-sm text-[var(--foreground)] truncate">แหล่งซิม &amp; สต็อก</span>
         </div>
-        <div id="nav-links-panel" class="hidden lg:flex flex-col lg:flex-row lg:items-center lg:justify-center gap-2.5 lg:gap-3.5 flex-1 min-w-0">
-        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-1">
-          <span class="px-1.5 lg:px-1 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
-          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1">
-            <a href="./" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
-            <a href="./venn.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn</a>
-            <a href="./market.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">ตลาด/กฎหมาย</a>
+        <div class="flex items-center gap-2 shrink-0 lg:order-3">
+          <button type="button" id="nav-mobile-toggle" aria-expanded="false" aria-controls="nav-links-panel"
+            class="lg:hidden min-h-[44px] px-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+            <span>เมนู</span>
+          </button>
+          <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+            class="shrink-0 min-h-[44px] min-w-[44px] lg:min-h-[36px] lg:min-w-[36px] inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="15" r="4"/>
+              <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+            </svg>
+          </a>
+        </div>
+        <div id="nav-links-panel" class="hidden lg:flex order-last lg:order-2 basis-full lg:basis-auto lg:flex-1 flex-col lg:flex-row lg:items-center lg:justify-center gap-3 lg:gap-2.5 pt-3 lg:pt-0 mt-1.5 lg:mt-0 border-t lg:border-t-0 border-[var(--card-border)] min-w-0">
+          <div class="flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-1">
+            <span class="px-1 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-nowrap items-center gap-1.5 lg:gap-1">
+              <a href="./" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--content)] lg:bg-transparent border border-[var(--card-border)] lg:border-transparent text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">หน้าหลัก</a>
+            <a href="./venn.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--content)] lg:bg-transparent border border-[var(--card-border)] lg:border-transparent text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn</a>
+            <a href="./market.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--content)] lg:bg-transparent border border-[var(--card-border)] lg:border-transparent text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">ตลาด/กฎหมาย</a>
+            </div>
+          </div>
+          <div class="flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+            <span class="px-1 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือ</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-nowrap items-center gap-1.5 lg:gap-1">
+              <a href="./suppliers.html" aria-current="page" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--primary)] border border-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">แหล่งซิม</a>
+            <a href="./numerology.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--content)] lg:bg-transparent border border-[var(--card-border)] lg:border-transparent text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์</a>
+            <a href="./templates.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--content)] lg:bg-transparent border border-[var(--card-border)] lg:border-transparent text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เอกสาร</a>
+            </div>
+          </div>
+          <div class="flex flex-col lg:flex-row lg:items-center gap-1.5 lg:gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+            <span class="px-1 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">สนาม</span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-nowrap items-center gap-1.5 lg:gap-1">
+              <a href="./questions.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--content)] lg:bg-transparent border border-[var(--card-border)] lg:border-transparent text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">40 ข้อ</a>
+            <a href="./survey.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">18 ข้อ</a>
+            <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center justify-center lg:justify-start px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--content)] lg:bg-transparent border border-[var(--card-border)] lg:border-transparent text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF</a>
+            </div>
           </div>
         </div>
-        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-3">
-          <span class="px-1.5 lg:px-1 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือ</span>
-          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1">
-            <a href="./suppliers.html" aria-current="page" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">แหล่งซิม</a>
-            <a href="./numerology.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์</a>
-            <a href="./templates.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เอกสาร</a>
-          </div>
-        </div>
-        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-3">
-          <span class="px-1.5 lg:px-1 text-xs font-semibold text-[var(--muted-foreground)] whitespace-nowrap">สนาม</span>
-          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1">
-            <a href="./questions.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">40 ข้อ</a>
-            <a href="./survey.html" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">18 ข้อ</a>
-            <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="min-h-[44px] lg:min-h-[36px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF</a>
-          </div>
-        </div>
-        </div>
-        <button type="button" id="nav-mobile-toggle" aria-expanded="false" aria-controls="nav-links-panel"
-          class="lg:hidden min-h-[44px] px-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
-          <span>เมนู</span>
-        </button>
-        <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
-          class="shrink-0 min-h-[44px] min-w-[44px] lg:min-h-[36px] lg:min-w-[36px] inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="8" cy="15" r="4"/>
-            <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
-          </svg>
-        </a>
       </div>
     </div>
   </nav>
@@ -1420,24 +1428,6 @@
     }
   </script>
   <script src="./visit.js" defer></script>
-  <script>
-    (function () {
-      var btn = document.getElementById('nav-mobile-toggle');
-      var panel = document.getElementById('nav-links-panel');
-      if (!btn || !panel) return;
-      btn.addEventListener('click', function () {
-        var isHidden = panel.classList.contains('hidden');
-        if (isHidden) {
-          panel.classList.remove('hidden');
-          panel.classList.add('flex', 'w-full', 'pt-2.5', 'mt-2', 'border-t', 'border-[var(--card-border)]');
-          btn.setAttribute('aria-expanded', 'true');
-        } else {
-          panel.classList.add('hidden');
-          panel.classList.remove('flex', 'w-full', 'pt-2.5', 'mt-2', 'border-t', 'border-[var(--card-border)]');
-          btn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    })();
-  </script>
+  <script src="./nav_ui.js" defer></script>
 </body>
 </html>
