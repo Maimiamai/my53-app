@@ -9,6 +9,31 @@
 
 body {
   font-family: "IBM Plex Sans Thai", "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.thai-body {
+  font-size: 0.9375rem;
+  line-height: 1.68;
+}
+
+.thai-paper {
+  background: #ffffff;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  font-size: 0.9375rem;
+  line-height: 1.72;
+}
+
+.placeholder-chip {
+  display: inline;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+  font-weight: 600;
+  font-size: 0.875rem;
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
