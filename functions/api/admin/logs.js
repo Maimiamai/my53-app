@@ -60,6 +60,54 @@ export async function onRequestGet(context) {
       .all(),
   ]);
 
+  let visitSummary = {
+    total_visits: 0,
+    unique_ips: 0,
+    home_visits: 0,
+    survey_visits: 0,
+    other_visits: 0,
+    expired_visits: 0,
+  };
+  let visits = [];
+  let visitsTableReady = true;
+
+  try {
+    const [vStatsRow, vRowsRes] = await Promise.all([
+      env.DB
+        .prepare(
+          `SELECT
+            COUNT(*) AS total_visits,
+            COUNT(DISTINCT ip_hash) AS unique_ips,
+            SUM(CASE WHEN path = '/' THEN 1 ELSE 0 END) AS home_visits,
+            SUM(CASE WHEN path = '/survey' THEN 1 ELSE 0 END) AS survey_visits,
+            SUM(CASE WHEN path NOT IN ('/', '/survey') THEN 1 ELSE 0 END) AS other_visits,
+            SUM(CASE WHEN expires_at < ? THEN 1 ELSE 0 END) AS expired_visits
+           FROM page_visits`
+        )
+        .bind(nowIso)
+        .first(),
+      env.DB
+        .prepare('SELECT * FROM page_visits ORDER BY visited_at DESC, id DESC LIMIT 250')
+        .all(),
+    ]);
+    visitSummary = {
+      total_visits: Number(vStatsRow?.total_visits || 0),
+      unique_ips: Number(vStatsRow?.unique_ips || 0),
+      home_visits: Number(vStatsRow?.home_visits || 0),
+      survey_visits: Number(vStatsRow?.survey_visits || 0),
+      other_visits: Number(vStatsRow?.other_visits || 0),
+      expired_visits: Number(vStatsRow?.expired_visits || 0),
+    };
+    visits = vRowsRes.results || [];
+  } catch (err) {
+    visitsTableReady = false;
+    console.error(JSON.stringify({
+      message: 'page_visits_query_failed',
+      request_id: requestId,
+      error: err instanceof Error ? err.message : String(err),
+    }));
+  }
+
   const net = extractCfNetworkMeta(request);
   const ipHash = await hashIp(net.ipRaw, env);
   context.waitUntil(writeAuditLog(env.DB, {
@@ -71,7 +119,7 @@ export async function onRequestGet(context) {
     outcome: 'success',
     sourceChannel: 'web:admin',
     ipHash,
-    details: { session_count: (sessionsRes.results || []).length },
+    details: { session_count: (sessionsRes.results || []).length, visit_count: visits.length },
   }));
 
   return jsonResponse({
@@ -87,6 +135,9 @@ export async function onRequestGet(context) {
       total_answers: Number(ansCountRow?.cnt || 0),
       total_events: Number(eventCountRow?.cnt || 0),
     },
+    visits_table_ready: visitsTableReady,
+    visit_summary: visitSummary,
+    visits,
     sessions: sessionsRes.results || [],
     answers: answersRes.results || [],
     events: eventsRes.results || [],
@@ -113,9 +164,56 @@ export async function onRequestDelete(context) {
   const url = new URL(request.url);
   const mode = clampString(url.searchParams.get('mode'), 24);
   const sessionId = clampString(url.searchParams.get('session_id'), 64);
+  const visitIdParam = clampString(url.searchParams.get('visit_id'), 24);
   const nowIso = new Date().toISOString();
   const net = extractCfNetworkMeta(request);
   const ipHash = await hashIp(net.ipRaw, env);
+
+  if (mode === 'visits') {
+    const cntRow = await env.DB.prepare('SELECT COUNT(*) AS cnt FROM page_visits').first();
+    const deletedCount = Number(cntRow?.cnt || 0);
+    await env.DB.prepare('DELETE FROM page_visits').run();
+
+    await writeAuditLog(env.DB, {
+      requestId,
+      occurredAt: nowIso,
+      actorType: 'admin',
+      actorLabel: auth.username,
+      action: 'admin_delete_visits',
+      outcome: 'success',
+      sourceChannel: 'web:admin',
+      ipHash,
+      details: { deleted_visits: deletedCount },
+    });
+
+    return jsonResponse({ ok: true, deleted: deletedCount, mode: 'visits', request_id: requestId });
+  }
+
+  if (visitIdParam) {
+    const visitId = Number(visitIdParam);
+    if (!Number.isInteger(visitId) || visitId <= 0) {
+      return jsonResponse({ ok: false, error: 'Invalid visit_id', request_id: requestId }, 400);
+    }
+    const exists = await env.DB.prepare('SELECT id FROM page_visits WHERE id = ?').bind(visitId).first();
+    if (!exists) {
+      return jsonResponse({ ok: false, error: 'Visit not found', request_id: requestId }, 404);
+    }
+    await env.DB.prepare('DELETE FROM page_visits WHERE id = ?').bind(visitId).run();
+
+    await writeAuditLog(env.DB, {
+      requestId,
+      occurredAt: nowIso,
+      actorType: 'admin',
+      actorLabel: auth.username,
+      action: 'admin_delete_visit',
+      outcome: 'success',
+      sourceChannel: 'web:admin',
+      ipHash,
+      details: { visit_id: visitId },
+    });
+
+    return jsonResponse({ ok: true, deleted: 1, visit_id: visitId, request_id: requestId });
+  }
 
   if (mode === 'expired') {
     const expiredRes = await env.DB
@@ -124,7 +222,16 @@ export async function onRequestDelete(context) {
       .first();
     const expiredCount = Number(expiredRes?.cnt || 0);
 
-    await env.DB.batch([
+    let expiredVisitsCount = 0;
+    try {
+      const evRow = await env.DB
+        .prepare('SELECT COUNT(*) AS cnt FROM page_visits WHERE expires_at < ?')
+        .bind(nowIso)
+        .first();
+      expiredVisitsCount = Number(evRow?.cnt || 0);
+    } catch {}
+
+    const stmts = [
       env.DB
         .prepare('DELETE FROM survey_step_events WHERE session_id IN (SELECT session_id FROM survey_sessions WHERE expires_at < ?)')
         .bind(nowIso),
@@ -134,7 +241,11 @@ export async function onRequestDelete(context) {
       env.DB
         .prepare('DELETE FROM survey_sessions WHERE expires_at < ?')
         .bind(nowIso),
-    ]);
+    ];
+    if (expiredVisitsCount > 0) {
+      stmts.push(env.DB.prepare('DELETE FROM page_visits WHERE expires_at < ?').bind(nowIso));
+    }
+    await env.DB.batch(stmts);
 
     await writeAuditLog(env.DB, {
       requestId,
@@ -145,10 +256,10 @@ export async function onRequestDelete(context) {
       outcome: 'success',
       sourceChannel: 'web:admin',
       ipHash,
-      details: { deleted_sessions: expiredCount },
+      details: { deleted_sessions: expiredCount, deleted_visits: expiredVisitsCount },
     });
 
-    return jsonResponse({ ok: true, deleted: expiredCount, mode: 'expired', request_id: requestId });
+    return jsonResponse({ ok: true, deleted: expiredCount, deleted_visits: expiredVisitsCount, mode: 'expired', request_id: requestId });
   }
 
   if (isUuid(sessionId)) {

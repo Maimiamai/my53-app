@@ -52,6 +52,7 @@
       toast: '',
       showAudit: false,
       showPassword: false,
+      visitPathFilter: 'all', // 'all' | '/' | '/survey' | 'other'
     };
 
     function esc(s) {
@@ -249,6 +250,61 @@
       } catch {
         showToast('เกิดข้อผิดพลาดระหว่างล้างข้อมูล');
       }
+    }
+
+    async function deleteVisit(visitId) {
+      if (!window.confirm('ต้องการลบประวัติการเข้าชมรายการนี้ใช่หรือไม่?')) return;
+      try {
+        const res = await fetch(`/api/admin/logs?visit_id=${encodeURIComponent(visitId)}`, {
+          method: 'DELETE',
+          credentials: 'same-origin',
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || !body.ok) {
+          showToast(body.error || 'ลบไม่สำเร็จ');
+          return;
+        }
+        showToast('ลบประวัติการเข้าชมเรียบร้อยแล้ว');
+        await loadLogs();
+      } catch {
+        showToast('เกิดข้อผิดพลาดระหว่างลบข้อมูล');
+      }
+    }
+
+    async function clearAllVisits() {
+      const cnt = state.data && state.data.visit_summary ? state.data.visit_summary.total_visits : 0;
+      if (!window.confirm(`ยืนยันล้างประวัติการเข้าชมและ IP ทั้งหมด (${cnt} รายการ)? (ไม่กระทบคำตอบแบบสอบถาม)`)) return;
+      try {
+        const res = await fetch('/api/admin/logs?mode=visits', {
+          method: 'DELETE',
+          credentials: 'same-origin',
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || !body.ok) {
+          showToast(body.error || 'ล้างข้อมูลไม่สำเร็จ');
+          return;
+        }
+        showToast(`ล้างประวัติผู้เข้าชมแล้ว ${body.deleted || 0} รายการ`);
+        await loadLogs();
+      } catch {
+        showToast('เกิดข้อผิดพลาดระหว่างล้างข้อมูล');
+      }
+    }
+
+    function exportVisitsCsv() {
+      if (!state.data) return;
+      const csvCell = (v) => `"${String(v === null || v === undefined ? '' : v).replace(/"/g, '""')}"`;
+      const header = ['id', 'visited_at', 'path', 'query_ref', 'ip_raw', 'city', 'region', 'country', 'isp', 'asn', 'in_app_browser', 'platform', 'language', 'screen', 'viewport', 'referrer', 'request_id'];
+      const rows = [header.map(csvCell).join(',')];
+      (state.data.visits || []).forEach((v) => {
+        rows.push([
+          v.id, v.visited_at || '', v.path || '', v.query_ref || '', v.ip_raw || '',
+          v.cf_city || '', v.cf_region || '', v.cf_country || '', v.cf_isp || '', v.cf_asn || '',
+          v.in_app_browser || '', v.platform || '', v.language || '', v.screen || '', v.viewport || '',
+          v.referrer || '', v.request_id || '',
+        ].map(csvCell).join(','));
+      });
+      downloadFile('my53-page-visits.csv', '\uFEFF' + rows.join('\n'), 'text/csv;charset=utf-8');
     }
 
     function downloadFile(filename, content, mime) {
@@ -529,8 +585,19 @@
     }
 
     function renderDashboard() {
-      const d = state.data || { summary: {}, sessions: [], answers: [], events: [], audit_logs: [], questions: [] };
+      const d = state.data || { summary: {}, visit_summary: {}, visits: [], visits_table_ready: true, sessions: [], answers: [], events: [], audit_logs: [], questions: [] };
       const sum = d.summary || {};
+      const vsum = d.visit_summary || {};
+      const filteredVisits = (d.visits || []).filter((v) => {
+        if (state.visitPathFilter === '/') return v.path === '/';
+        if (state.visitPathFilter === '/survey') return v.path === '/survey';
+        if (state.visitPathFilter === 'other') return v.path !== '/' && v.path !== '/survey';
+        return true;
+      }).filter((v) => {
+        if (!state.search.trim()) return true;
+        const t = state.search.trim().toLowerCase();
+        return `${v.path || ''} ${v.query_ref || ''} ${v.ip_raw || ''} ${v.cf_city || ''} ${v.cf_isp || ''} ${v.in_app_browser || ''} ${v.user_agent || ''}`.toLowerCase().includes(t);
+      });
       const qMap = Object.fromEntries((d.questions || []).map((q) => [q.step, q]));
       const answersBySession = {};
       (d.answers || []).forEach((a) => {
@@ -598,6 +665,86 @@
             <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4">
               <div class="text-xs text-[var(--muted-foreground)]">Step Save Log ทั้งหมด</div>
               <div class="text-2xl font-bold tabular-nums mt-1">${Number(sum.total_events || 0)}</div>
+            </div>
+          </section>
+
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <h2 class="text-base sm:text-lg font-semibold">สถิติผู้เข้าชม &amp; IP ทั้งหมด (นับทุกการเปิดหน้าเว็บ)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">นับทั้งหน้าหลัก (<code>/</code>), แบบสอบถาม (<code>/survey</code>) และหน้าอื่น ๆ แม้ยังไม่กดตอบ (เก็บไว้ไม่เกิน 90 วัน · IP ใช้ดูสถิติไม่ใช่การยืนยันตัวบุคคล)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <button type="button" id="btn-dl-visits-csv" class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold cursor-pointer">ดาวน์โหลด CSV ผู้เข้าชม</button>
+                <button type="button" id="btn-clear-visits" class="px-3 py-1.5 rounded-xl border border-[var(--error)] text-[var(--error)] font-semibold cursor-pointer">ล้าง log ผู้เข้าชม</button>
+              </div>
+            </div>
+
+            ${d.visits_table_ready === false ? `
+              <div class="rounded-xl bg-[var(--warning-bg)] border border-[var(--warning)] px-3.5 py-2.5 text-xs text-[var(--warning)] font-medium">
+                ยังไม่มีตาราง <code>page_visits</code> ใน D1 — รัน <code>migrations/0002_page_visits.sql</code> ก่อนเพื่อเริ่มนับผู้เข้าชม
+              </div>
+            ` : ''}
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5">
+                <div class="text-xs text-[var(--muted-foreground)]">ยอดเข้าชมทั้งหมด</div>
+                <div class="text-2xl font-bold tabular-nums mt-0.5">${Number(vsum.total_visits || 0)}</div>
+              </div>
+              <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5">
+                <div class="text-xs text-[var(--muted-foreground)]">จำนวน IP ไม่ซ้ำ</div>
+                <div class="text-2xl font-bold tabular-nums text-[var(--primary)] mt-0.5">${Number(vsum.unique_ips || 0)}</div>
+              </div>
+              <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5">
+                <div class="text-xs text-[var(--muted-foreground)]">หน้าหลัก (/)</div>
+                <div class="text-2xl font-bold tabular-nums mt-0.5">${Number(vsum.home_visits || 0)}</div>
+              </div>
+              <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5">
+                <div class="text-xs text-[var(--muted-foreground)]">แบบสอบถาม (/survey)</div>
+                <div class="text-2xl font-bold tabular-nums text-[var(--success)] mt-0.5">${Number(vsum.survey_visits || 0)}</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-xs">
+              ${[['all', 'ทุกหน้า'], ['/', 'หน้าหลัก (/)'], ['/survey', 'แบบสอบถาม (/survey)'], ['other', 'หน้าอื่น ๆ']].map(([k, lbl]) => `
+                <button type="button" data-visit-filter="${k}"
+                  class="inner-tab ${state.visitPathFilter === k ? 'active' : 'bg-[var(--content)]'} px-3 py-1.5 rounded-xl border border-[var(--card-border)] font-semibold cursor-pointer whitespace-nowrap">
+                  ${lbl}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-[var(--card-border)]">
+              <table class="w-full min-w-[780px] text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-[var(--content)] border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                    <th class="py-2 px-3 font-semibold">เวลา (ไทย)</th>
+                    <th class="py-2 px-3 font-semibold">หน้า</th>
+                    <th class="py-2 px-3 font-semibold">ref</th>
+                    <th class="py-2 px-3 font-semibold">IP Address</th>
+                    <th class="py-2 px-3 font-semibold">เมือง / ประเทศ</th>
+                    <th class="py-2 px-3 font-semibold">ISP / ASN</th>
+                    <th class="py-2 px-3 font-semibold">เปิดผ่าน / อุปกรณ์</th>
+                    <th class="py-2 px-3 font-semibold">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  ${filteredVisits.length ? filteredVisits.map((v) => `
+                    <tr class="hover:bg-[var(--content)]">
+                      <td class="py-2 px-3 tabular-nums whitespace-nowrap">${esc(fmtBkk(v.visited_at))}</td>
+                      <td class="py-2 px-3 font-mono font-semibold whitespace-nowrap">${esc(v.path || '/')}</td>
+                      <td class="py-2 px-3 whitespace-nowrap text-[var(--muted-foreground)]">${v.query_ref ? esc(v.query_ref) : '-'}</td>
+                      <td class="py-2 px-3 font-mono font-semibold tabular-nums whitespace-nowrap">${esc(v.ip_raw || '-')}</td>
+                      <td class="py-2 px-3 whitespace-nowrap">${esc([v.cf_city, v.cf_country].filter(Boolean).join(', ') || '-')}</td>
+                      <td class="py-2 px-3 max-w-[200px] truncate" title="${esc(v.cf_isp || '')}">${esc(v.cf_isp || '-')}${v.cf_asn ? ` <span class="text-[var(--muted-foreground)]">(AS${esc(v.cf_asn)})</span>` : ''}</td>
+                      <td class="py-2 px-3 whitespace-nowrap text-[var(--muted-foreground)]">${esc(v.in_app_browser && v.in_app_browser !== 'standard' ? v.in_app_browser : (v.platform || 'Web'))}${v.viewport ? ` · ${esc(v.viewport)}` : ''}</td>
+                      <td class="py-2 px-3 whitespace-nowrap">
+                        <button type="button" data-delete-visit="${esc(v.id)}" class="text-[var(--error)] hover:underline font-medium cursor-pointer">ลบ</button>
+                      </td>
+                    </tr>
+                  `).join('') : `<tr><td colspan="8" class="py-5 text-center text-[var(--muted-foreground)]">ยังไม่มีประวัติการเข้าชมที่ตรงกับเงื่อนไข</td></tr>`}
+                </tbody>
+              </table>
             </div>
           </section>
 
@@ -694,6 +841,17 @@
         downloadFile('my53-survey-logs.json', JSON.stringify(state.data || {}, null, 2), 'application/json');
       });
       document.getElementById('btn-purge').addEventListener('click', purgeExpired);
+      document.getElementById('btn-dl-visits-csv').addEventListener('click', exportVisitsCsv);
+      document.getElementById('btn-clear-visits').addEventListener('click', clearAllVisits);
+      document.querySelectorAll('[data-visit-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.visitPathFilter = btn.dataset.visitFilter;
+          render();
+        });
+      });
+      document.querySelectorAll('[data-delete-visit]').forEach((btn) => {
+        btn.addEventListener('click', () => deleteVisit(btn.dataset.deleteVisit));
+      });
       document.getElementById('admin-search').addEventListener('input', (e) => {
         state.search = e.target.value;
         const pos = e.target.selectionStart;

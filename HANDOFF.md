@@ -1,5 +1,15 @@
 ## Resume here
-<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T00:54:00+07:00","assistant":"Antigravity","summary":"ปรับหน้าแบบสอบถาม /survey ให้เปิดตรงเข้าข้อ 1 ทันที (ตัดหน้าแรก ช่องชื่อ และลิงก์ MY53 ออกทั้งหมด) พร้อมเปิดใช้งานจริงกับ my53-db-temp และหน้าแอดมิน /admin บน work.miary.uk","next":"Send https://work.miary.uk/survey (or ?ref=<tag>) to the industry insider, then review responses via the top-right key icon or https://work.miary.uk/admin.","blockers":[],"handbook":null} -->
+<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T01:12:00+07:00","assistant":"Antigravity","summary":"เพิ่มระบบนับผู้เข้าชมและเก็บ IP Address ทุกหน้าสาธารณะ (/, /survey, /market, /questions, /venn) ลงตาราง page_visits ใน my53-db-temp พร้อมแผงสถิติ ตาราง IP ฟิลเตอร์ และส่งออก CSV ในหน้า /admin","next":"Refresh https://work.miary.uk/admin to inspect live page visits, unique IPs, and submitted survey answers.","blockers":[],"handbook":null} -->
+
+### 2027-01-02 01:12 (+07:00) — [Antigravity]
+- **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-page-visits-tracking` -> PR #8 -> `main`)
+- **Goal:** Count and record IP/edge/device info for every visit to `https://work.miary.uk/`, `/survey`, and all other public pages inside `my53-db-temp` and surface them in `admin.html`.
+- **Completed work:**
+  - Added `migrations/0002_page_visits.sql` (`page_visits` table + 4 indexes, 90-day `expires_at` retention)
+  - Added `functions/api/visit.js` (`POST /api/visit` with allowlisted paths, same-origin check, bounded 4 KB JSON, 120 writes/hr/IP rate limit)
+  - Added shared `visit.js` beacon loaded via `<script src="./visit.js" defer></script>` on `index.html`, `survey.html`, `market.html`, `questions.html`, `venn.html` (excluded from `admin.html`)
+  - Extended `functions/api/admin/logs.js` and `admin.html` with Visitor & IP Analytics KPIs, path filters, single/bulk visit delete, expired purge, and CSV export
+- **Next concrete action:** Refresh `https://work.miary.uk/admin` after PR #8 deploys.
 
 ### 2027-01-02 00:54 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-survey-direct-q1` -> PR #6 -> `main`)
