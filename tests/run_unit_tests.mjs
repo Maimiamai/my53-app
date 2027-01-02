@@ -754,6 +754,38 @@ test('Upgrade Track 2: CAREER_PRESETS and OCPB-verified LINE OA summary card', (
   assertEqual(lint.violations.length, 0, 'LINE summary must have 0 violations');
 });
 
+test('PR #13 Legal Audit: Price Act IB trap, PDPA 72h/ROPA, Minor <20 & Stamp Duty, ABC Scam, 9-item checklist', () => {
+  const hiddenPrice = lintAdCopy('เบอร์สวย สนใจทักแชตสอบถามราคาได้เลย', 'general');
+  assertEqual(hiddenPrice.passed, false, 'Hidden-price "ทักแชตสอบถามราคา" must fail Price Act rule');
+  assert(
+    hiddenPrice.violations.some((v) => v.id === 'price_act_hidden_ib'),
+    'Expected violation id price_act_hidden_ib, got: ' + JSON.stringify(hiddenPrice.violations)
+  );
+
+  const pdpaDoc = renderTemplateText('pdpa_privacy_notice', { entityType: 'individual_40_8' });
+  assertIncludes(pdpaDoc.plainText, '72 ชั่วโมง', 'PDPA notice must include 72-hour breach reporting');
+  assertIncludes(pdpaDoc.plainText, 'ROPA', 'PDPA notice must include ROPA');
+  assertIncludes(pdpaDoc.plainText, 'มาตรา 39', 'PDPA notice must cite PDPA Section 39');
+
+  const receiptTransfer = renderTemplateText('sales_agreement_receipt', {
+    entityType: 'juristic_company',
+    saleMode: 'transfer_first',
+    transferRef: 'TRF-TEST-1',
+  });
+  assertIncludes(receiptTransfer.plainText, '20 ปี', 'Sales agreement must cite age 20 majority rule');
+  assertIncludes(receiptTransfer.plainText, 'อากรแสตมป์', 'Sales agreement transfer_first must cite POA stamp duty');
+
+  const antiMule = renderTemplateText('anti_mule_aoc1441_sop', { entityType: 'individual_40_8' });
+  assertIncludes(antiMule.plainText, 'ABC Scam', 'Anti-mule SOP must warn against ABC Scam');
+  assertIncludes(antiMule.plainText, 'ลายน้ำ', 'Anti-mule SOP must recommend image watermark');
+
+  assert(VERIFICATION_FIELD_CHECKLIST.length >= 9, 'Checklist should have >= 9 items');
+  assert(
+    VERIFICATION_FIELD_CHECKLIST.some((item) => item.id === 'chk_blacklist_check'),
+    'Checklist must include chk_blacklist_check'
+  );
+});
+
 logOut('\nSummary: ' + passed + ' passed, ' + failed + ' failed.');
 if (failed > 0) {
   if (typeof process !== 'undefined' && typeof process.exit === 'function') {
