@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>แบบสอบถาม 18 ข้อ · ตอบทีละข้อ</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./ui_polish.css" />
   <style>
     :root {
       --background: #f8fafc;
@@ -369,6 +374,11 @@
         </header>
 
         <main class="flex-1 px-4 sm:px-6 py-5 flex flex-col gap-4 overflow-y-auto">
+          ${q.step === 1 ? `
+            <div class="rounded-xl bg-[var(--secondary)] border border-[var(--card-border)] px-3.5 py-2 text-xs text-[var(--secondary-foreground)] leading-relaxed">
+              แบบสอบถามสั้น 18 ข้อ ใช้เวลาประมาณ 2 นาที · กดเลือกได้เลย หรือกดข้ามข้อที่ไม่ทราบได้
+            </div>
+          ` : ''}
           <div class="flex items-center justify-between gap-2">
             <div class="inline-flex items-center gap-2">
               <span class="w-9 h-9 rounded-xl bg-[var(--secondary)] text-[var(--primary)] flex items-center justify-center border border-[var(--card-border)]">
