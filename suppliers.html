@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY53 · แหล่งซิมเปล่า &amp; ดีลเลอร์ค่ายมือถือ + คำนวณต้นทุนลอต</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #eff6ff;
+      --secondary-foreground: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+      --purple: #7c3aed;
+    }
+    body {
+      font-family: "Sukhumvit Set", "Thonburi", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    @page { size: A4 portrait; margin: 12mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: #fff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      section, header, article { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+
+  <!-- Unified MY53 Top Navigation + Admin Key Button -->
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex items-center gap-2 text-xs">
+    <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+      <a href="./" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        คู่มือประเภทซิม
+      </a>
+      <a href="./market.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        ตลาดจริง &amp; กฎหมาย
+      </a>
+      <a href="./suppliers.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">
+        แหล่งซิม &amp; ดีลเลอร์
+      </a>
+      <a href="./numerology.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        เลขศาสตร์ &amp; การตลาด
+      </a>
+      <a href="./templates.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        ชุดเอกสารกฎหมาย
+      </a>
+      <a href="./questions.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        ชุดคำถาม 40 ข้อ
+      </a>
+      <a href="./survey.html" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
+        แบบสอบถาม 18 ข้อ
+      </a>
+      <a href="./venn.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        แผนภาพ Venn 3 วง
+      </a>
+      <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+        PDF A4 (3 หน้า)
+      </a>
+    </div>
+    <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+      class="ml-auto shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="8" cy="15" r="4"/>
+        <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+      </svg>
+    </a>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- Hero -->
+    <header class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col gap-3">
+        <div class="space-y-1.5 w-full">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-semibold">
+            MY53 · Track 1 · แหล่งซิมเปล่า ตัวแทนค่ายมือถือ &amp; เครื่องคำนวณต้นทุนลอต
+          </div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
+            ฐานข้อมูลแหล่งซิมเปล่า ดีลเลอร์ค่ายมือถือ &amp; เปรียบเทียบต้นทุนเข้าตลาด
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-4xl leading-relaxed">
+            รวบรวมครบทั้ง 5 ระดับตั้งแต่ <strong class="text-[var(--foreground)]">ฝากขาย 0 บาท</strong>, <strong class="text-[var(--foreground)]">ซิมเปล่าลอตเล็ก</strong>, <strong class="text-[var(--foreground)]">ลูกตู้ AIS / True-dtac / my by NT</strong>, <strong class="text-[var(--foreground)]">ฮับค้าส่ง MBK / ฟอร์จูน</strong> ไปจนถึง <strong class="text-[var(--foreground)]">ประมูล กสทช.</strong> โดยแยกป้ายกำกับชัดเจนระหว่างข้อมูลสาธารณะทางการ ประมาณการตลาด และเงื่อนไขที่ต้องยืนยันกับผู้ขายโดยตรง
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <button type="button" id="print-page-btn" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+            พิมพ์หน้านี้ / PDF
+          </button>
+          <a href="#simulator-section" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
+            ไปเครื่องคำนวณต้นทุน MOQ
+          </a>
+          <a href="#onboarding-section" class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] border border-[var(--card-border)] text-[var(--secondary-foreground)] text-xs font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+            เทียบบุคคลธรรมดา vs นิติบุคคล
+          </a>
+          <a href="#checklist-section" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+            เช็กลิสต์ตรวจดีลเลอร์
+          </a>
+        </div>
+      </div>
+
+      <!-- Locked Operating Rule Reminder -->
+      <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 text-xs sm:text-sm space-y-1">
+        <div class="font-semibold text-[var(--foreground)]">
+          กติกาปฏิบัติที่ล็อกไว้ 100% ก่อนรับซิมจากทุกแหล่ง:
+        </div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">
+          รองรับเฉพาะ 2 รูปแบบที่ถูกกฎหมายเท่านั้น: <strong class="text-[var(--success)]">(1) ซิมเปล่าเติมเงินที่ยังไม่ลงทะเบียน</strong> เพื่อให้ลูกค้าเปิดใช้งานเองผ่านแอปค่าย + ThaiD (หรือเปิดผ่านลูกตู้ที่มี Smart Card Reader หน้าร้าน) และ <strong class="text-[var(--success)]">(2) โอนสิทธิ์ 100% ก่อนส่งมอบ</strong> (ลูกค้าจ่ายเงิน -> โอนเปลี่ยนชื่อที่ศูนย์เสร็จสมบูรณ์ -> ค่อยส่งมอบซิม) · <strong class="text-[var(--error)]">ห้ามส่งซิมลงทะเบียนค้างชื่อ และห้ามรับรูปบัตรประชาชน/หน้าตรงลูกค้าทางแชต</strong>
+        </p>
+      </div>
+
+      <!-- Verification Source Legend -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded-full font-bold shrink-0 bg-[var(--card)] border border-[var(--success)] text-[var(--success)]">[ข้อมูลทางการ]</span>
+          <div class="text-[var(--muted-foreground)] leading-snug">อ้างอิงพอร์ทัล หน่วยงานกำกับดูแล หรือเบอร์ติดต่อสาธารณะของค่ายมือถือและ กสทช.</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded-full font-bold shrink-0 bg-[var(--card)] border border-[var(--warning)] text-[var(--warning)]">[ประมาณการตลาด]</span>
+          <div class="text-[var(--muted-foreground)] leading-snug">ช่วงราคาส่ง MOQ และทุนหมุนเวียนจากการสำรวจโครงสร้างตลาดจริง อาจเปลี่ยนตามรอบ</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded-full font-bold shrink-0 bg-[var(--card)] border border-[var(--purple)] text-[var(--purple)]">[ยืนยันกับผู้ขาย]</span>
+          <div class="text-[var(--muted-foreground)] leading-snug">เรตค่าคอม เงื่อนไขฝากขาย ใบกำกับภาษี และสัญญาเฉพาะราย ต้องเช็กเป็นลายลักษณ์อักษร</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 5 Supplier Tiers & Filterable Directory -->
+    <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="space-y-1.5">
+        <div class="step-badge">ส่วนที่ 1 · โครงสร้าง 5 ระดับ &amp; ฐานข้อมูลแหล่งซิม</div>
+        <h2 class="text-lg sm:text-xl font-semibold">เปรียบเทียบ 11 แหล่งจัดหาซิมและช่องทางดีลเลอร์ (คัดกรองตามทุนและสถานะธุรกิจ)</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">กดที่การ์ดระดับด้านล่างหรือใช้ตัวกรองเพื่อดูเอกสารที่ต้องเตรียม ข้อควรระวัง และจุดที่ต้องตรวจสอบก่อนโอนเงิน</p>
+      </div>
+
+      <!-- 5-Tier Summary Grid -->
+      <div id="tier-overview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+
+      <!-- Filters -->
+      <div class="no-print rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
+        <div class="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
+          <input id="supplier-search" type="search" placeholder="ค้นหาแหล่งซิม เช่น AIS Easy App, 8700, 1326, MBK, ฟอร์จูน, Smart Card Reader, ฝากขาย..."
+            class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="inline-flex rounded-xl bg-[var(--card)] border border-[var(--border)] p-1 gap-1" role="group" aria-label="กรองตามสถานะผู้ขาย">
+              <button type="button" data-entity="all" class="entity-btn filter-pill active px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors">ทุกสถานะ</button>
+              <button type="button" data-entity="individual" class="entity-btn filter-pill px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors">บุคคลธรรมดา</button>
+              <button type="button" data-entity="juristic" class="entity-btn filter-pill px-2.5 py-1 rounded-lg font-semibold cursor-pointer transition-colors">นิติบุคคล</button>
+            </div>
+
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold cursor-pointer select-none">
+              <input id="filter-consignment" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
+              <span>เฉพาะฝากขาย / Dropship</span>
+            </label>
+
+            <button type="button" id="reset-filters" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+              ล้างตัวกรอง
+            </button>
+          </div>
+        </div>
+
+        <div id="tier-filters" class="flex flex-wrap items-center gap-2 text-xs"></div>
+
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--card-border)]">
+          <span id="supplier-count" class="font-semibold text-[var(--foreground)]">กำลังแสดง 0 แหล่งข้อมูล</span>
+          <span>หมายเหตุ: คลิกป้ายอ้างอิงสีเขียวเพื่อเปิดพอร์ทัลทางการในแท็บใหม่</span>
+        </div>
+      </div>
+
+      <!-- Supplier Cards Container -->
+      <div id="supplier-list" class="space-y-4"></div>
+    </section>
+
+    <!-- SECTION 2: Interactive MOQ & Unit-Cost / Profit Simulator -->
+    <section id="simulator-section" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="step-badge">ส่วนที่ 2 · เครื่องคำนวณต้นทุนลอต &amp; จุดคุ้มทุน (MOQ Simulator)</div>
+          <h2 class="text-lg sm:text-xl font-semibold">จำลองต้นทุนต่อซิมที่ขายได้จริง อัตรากำไร และจุดคุ้มทุนก่อนสั่งลอต</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">คำนวณเผื่อซิมที่ไม่สวย/ขายออกช้า, ค่าจัดส่ง, และค่าธรรมเนียมแพลตฟอร์ม (GP Shopee/Lazada vs LINE OA 0%)</p>
+        </div>
+      </div>
+
+      <!-- Quick Scenarios -->
+      <div class="no-print flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-semibold text-[var(--muted-foreground)]">สถานการณ์ตัวอย่าง:</span>
+        <button type="button" data-preset="line_50" class="preset-btn px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+          ลอต 50 ซิม · ขาย LINE OA (GP 0%)
+        </button>
+        <button type="button" data-preset="marketplace_100" class="preset-btn px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+          ลอต 100 ซิม · Marketplace (GP 18%)
+        </button>
+        <button type="button" data-preset="selected_20" class="preset-btn px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+          คัดเบอร์สวย 20 ซิม (ต้นทุน 150 ฿)
+        </button>
+        <button type="button" data-preset="consignment_10" class="preset-btn px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+          ฝากขายไร้สต็อก (จ่ายเมื่อมีออเดอร์)
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Inputs -->
+        <div class="lg:col-span-5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3.5 text-xs sm:text-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="space-y-1 block">
+              <span class="font-semibold block">ราคาส่งต่อซิม (บาท)</span>
+              <input id="sim-unit-cost" type="number" min="0" step="1" value="35"
+                class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block">
+              <span class="font-semibold block">จำนวนสั่งซื้อ MOQ (ซิม)</span>
+              <input id="sim-qty" type="number" min="1" step="1" value="50"
+                class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="space-y-1 block">
+              <span class="font-semibold block">ค่าส่ง/แพ็กต่อซิม (บาท)</span>
+              <input id="sim-shipping" type="number" min="0" step="1" value="5"
+                class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block">
+              <span class="font-semibold block">สัดส่วนที่ขายได้จริง (%)</span>
+              <input id="sim-sellable-rate" type="number" min="0" max="100" step="1" value="80"
+                class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="space-y-1 block">
+              <span class="font-semibold block">ราคาขายเฉลี่ย (บาท/ซิม)</span>
+              <input id="sim-sell-price" type="number" min="0" step="1" value="199"
+                class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block">
+              <span class="font-semibold block">ค่าธรรมเนียมแพลตฟอร์ม GP (%)</span>
+              <input id="sim-gp-pct" type="number" min="0" max="99.9" step="0.5" value="0"
+                class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            </label>
+          </div>
+
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            คำแนะนำ: ซิมกล่องสุ่มทั่วไปมักมีเบอร์สวยระดับต้น-กลางเพียงบางส่วน การตั้งสัดส่วนที่ขายได้จริงไว้ที่ 60%–80% จะช่วยให้เห็นต้นทุนต่อซิมที่ขายได้จริงแม่นยำขึ้น
+          </p>
+        </div>
+
+        <!-- Results -->
+        <div class="lg:col-span-7 space-y-3">
+          <div id="simulator-error" class="hidden rounded-xl bg-[var(--card)] border border-[var(--error)] p-3.5 text-xs sm:text-sm font-semibold text-[var(--error)]"></div>
+          <div id="simulator-results" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Individual vs Juristic Person Matrix -->
+    <section id="onboarding-section" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="space-y-1.5">
+        <div class="step-badge">ส่วนที่ 3 · เปรียบเทียบบุคคลธรรมดา (ม.40(8)) vs นิติบุคคล</div>
+        <h2 class="text-lg sm:text-xl font-semibold">ตารางเทียบเอกสารสมัครดีลเลอร์ ภาษีเงินได้ VAT 7% และกำแพงกันความเสี่ยง</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">ใช้ตัดสินใจว่าจะเริ่มต้นในนามบุคคลธรรมดา (ม.40(8)) หรือตั้งนิติบุคคลแยก (SPV) ไม่ให้ปนกับบริษัทตู้ Vending เดิม</p>
+      </div>
+
+      <div id="onboarding-matrix" class="space-y-2.5"></div>
+    </section>
+
+    <!-- SECTION 4: LocalStorage Due-Diligence Checklist -->
+    <section id="checklist-section" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="step-badge">ส่วนที่ 4 · เช็กลิสต์ตรวจดีลเลอร์ก่อนโอนเงิน (บันทึกอัตโนมัติในเบราว์เซอร์)</div>
+          <h2 class="text-lg sm:text-xl font-semibold">6 จุดตรวจสอบภาคสนามก่อนจ่ายเงินซื้อซิมลอตแรก</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">ติ๊กตรวจสอบระหว่างคุยกับผู้ขายหรือหน้างาน สถานะจะถูกจำไว้ในอุปกรณ์ของคุณอัตโนมัติ</p>
+        </div>
+        <div class="no-print flex items-center gap-2.5 shrink-0">
+          <span id="checklist-progress" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-bold tabular-nums">0 / 6 รายการ</span>
+          <button type="button" id="checklist-reset" class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
+            รีเซ็ตเช็กลิสต์
+          </button>
+        </div>
+      </div>
+
+      <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-4">
+      MY53 · ข้อมูลราคาส่ง MOQ และอัตราค่าคอมมิชชันในตลาดอาจเปลี่ยนแปลงตามแคมเปญรายเดือนของค่ายมือถือและผู้ค้าส่งแต่ละราย กรุณายืนยันใบเสนอราคาและเอกสารรับรองสถานะซิมเป็นลายลักษณ์อักษรทุกครั้งก่อนชำระเงิน
+    </footer>
+  </div>
+
+  <script type="module">
+    import {
+      SUPPLIER_TIERS,
+      SUPPLIER_SOURCES,
+      ONBOARDING_COMPARISON,
+      VERIFICATION_FIELD_CHECKLIST,
+      filterSuppliers,
+      estimateSupplierCost,
+    } from './shared/suppliers_data.js';
+
+    const CHECKLIST_STORAGE_KEY = 'my53_supplier_checklist_v1';
+
+    const state = {
+      tier: 'all',
+      entityType: 'all',
+      search: '',
+      consignmentOnly: false,
+      checkedIds: loadCheckedIds(),
+    };
+
+    const VERIFICATION_META = {
+      official_public: {
+        label: '[ข้อมูลทางการ]',
+        border: 'var(--success)',
+        color: 'var(--success)',
+      },
+      market_estimate: {
+        label: '[ประมาณการตลาด]',
+        border: 'var(--warning)',
+        color: 'var(--warning)',
+      },
+      verify_with_vendor: {
+        label: '[ยืนยันกับผู้ขาย]',
+        border: 'var(--purple)',
+        color: 'var(--purple)',
+      },
+    };
+
+    const REF_KIND_META = {
+      official: {
+        prefix: '[ทางการ]',
+        border: 'var(--success)',
+        color: 'var(--success)',
+      },
+      market_estimate: {
+        prefix: '[ประมาณการ]',
+        border: 'var(--warning)',
+        color: 'var(--warning)',
+      },
+      verify_with_vendor: {
+        prefix: '[ยืนยันผู้ขาย]',
+        border: 'var(--purple)',
+        color: 'var(--purple)',
+      },
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function loadCheckedIds() {
+      try {
+        const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        if (!raw) return new Set();
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return new Set();
+        return new Set(arr.filter((id) => typeof id === 'string'));
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveCheckedIds() {
+      try {
+        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(Array.from(state.checkedIds)));
+      } catch {
+        // Ignore storage quota errors in restricted browsing modes
+      }
+    }
+
+    function renderTierOverview() {
+      const container = document.getElementById('tier-overview');
+      const tiers = Object.values(SUPPLIER_TIERS);
+      container.innerHTML = tiers.map((tier) => {
+        const isActive = state.tier === tier.id;
+        return `
+          <button type="button" data-tier-card="${escapeHtml(tier.id)}"
+            class="text-left rounded-xl p-3.5 border transition-colors cursor-pointer space-y-1.5 ${isActive ? 'bg-[var(--secondary)] border-[var(--primary)] ring-2 ring-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:border-[var(--primary)]'}">
+            <div class="text-xs font-bold text-[var(--primary)]">${escapeHtml(tier.shortLabel)}</div>
+            <div class="text-xs text-[var(--foreground)] font-semibold leading-snug">MOQ: ${escapeHtml(tier.moqSummary)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug">ทุน: ${escapeHtml(tier.capitalSummary)}</div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-tier-card]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const clicked = btn.getAttribute('data-tier-card');
+          state.tier = state.tier === clicked ? 'all' : clicked;
+          renderTierOverview();
+          renderTierFilters();
+          renderSuppliers();
+        });
+      });
+    }
+
+    function renderTierFilters() {
+      const wrap = document.getElementById('tier-filters');
+      const tiers = Object.values(SUPPLIER_TIERS);
+      const buttons = [
+        { id: 'all', label: `ทุกระดับ (${SUPPLIER_SOURCES.length})` },
+        ...tiers.map((t) => ({
+          id: t.id,
+          label: `${t.shortLabel} (${SUPPLIER_SOURCES.filter((s) => s.tier === t.id).length})`,
+        })),
+      ];
+
+      wrap.innerHTML = buttons.map((b) => `
+        <button type="button" data-tier-filter="${escapeHtml(b.id)}"
+          class="filter-pill ${state.tier === b.id ? 'active' : 'bg-[var(--card)] text-[var(--foreground)]'} px-3 py-1.5 rounded-full border border-[var(--border)] font-semibold cursor-pointer transition-colors">
+          ${escapeHtml(b.label)}
+        </button>
+      `).join('');
+
+      wrap.querySelectorAll('[data-tier-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.tier = btn.getAttribute('data-tier-filter') || 'all';
+          renderTierOverview();
+          renderTierFilters();
+          renderSuppliers();
+        });
+      });
+    }
+
+    function renderSourceRefBadge(ref) {
+      const meta = REF_KIND_META[ref.kind] || REF_KIND_META.verify_with_vendor;
+      const safeLabel = escapeHtml(`${meta.prefix} ${ref.label}`);
+      const url = String(ref.url || '').trim();
+      const styleAttr = `border-color:${meta.border};color:${meta.color}`;
+
+      if (url.startsWith('https://')) {
+        return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--card)] border text-xs font-semibold hover:opacity-85 transition-opacity"
+          style="${styleAttr}">
+          <span>${safeLabel}</span>
+          <span aria-hidden="true">-&gt;</span>
+        </a>`;
+      }
+      if (url.startsWith('./') || url.startsWith('#')) {
+        return `<a href="${escapeHtml(url)}"
+          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--card)] border text-xs font-semibold hover:opacity-85 transition-opacity"
+          style="${styleAttr}">
+          <span>${safeLabel}</span>
+          <span aria-hidden="true">-&gt;</span>
+        </a>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-[var(--card)] border text-xs font-semibold" style="${styleAttr}">
+        ${safeLabel}
+      </span>`;
+    }
+
+    function renderSuppliers() {
+      const items = filterSuppliers({
+        tier: state.tier,
+        entityType: state.entityType,
+        search: state.search,
+        consignmentOnly: state.consignmentOnly,
+      });
+
+      const countEl = document.getElementById('supplier-count');
+      countEl.textContent = `กำลังแสดง ${items.length} จาก ${SUPPLIER_SOURCES.length} แหล่งข้อมูล`;
+
+      const listEl = document.getElementById('supplier-list');
+      if (!items.length) {
+        listEl.innerHTML = `
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-6 text-center space-y-2">
+            <div class="text-sm font-semibold">ไม่พบแหล่งซิมที่ตรงกับตัวกรองปัจจุบัน</div>
+            <p class="text-xs text-[var(--muted-foreground)]">ลองล้างคำค้นหาหรือเปลี่ยนระดับ MOQ / สถานะนิติบุคคล</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map((s) => {
+        const tierObj = SUPPLIER_TIERS[s.tier];
+        const verMeta = VERIFICATION_META[s.verificationStatus] || VERIFICATION_META.verify_with_vendor;
+        const applyHref = String(s.applyUrl || '').trim();
+        const isExternalApply = applyHref.startsWith('https://');
+
+        return `
+          <article class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5 space-y-4">
+            <!-- Card Header -->
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] font-bold">
+                    ${escapeHtml(tierObj ? tierObj.shortLabel : s.tier)}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border font-bold" style="border-color:${verMeta.border};color:${verMeta.color}">
+                    ${escapeHtml(verMeta.label)}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] font-semibold ${s.entitySupport.individual ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)] line-through'}">
+                    บุคคลธรรมดา
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] font-semibold ${s.entitySupport.juristic ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)] line-through'}">
+                    นิติบุคคล
+                  </span>
+                </div>
+                <h3 class="text-base sm:text-lg font-semibold leading-snug">${escapeHtml(s.name)}</h3>
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.channelType)}</div>
+              </div>
+
+              ${applyHref ? `
+                <a href="${escapeHtml(applyHref)}" ${isExternalApply ? 'target="_blank" rel="noopener noreferrer"' : ''}
+                  class="no-print shrink-0 inline-flex items-center justify-center px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
+                  ${isExternalApply ? 'เปิดช่องทางสมัคร / ทางการ ->' : 'ดูรายละเอียดอ้างอิง ->'}
+                </a>
+              ` : ''}
+            </div>
+
+            <!-- Key Economics & Terms -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+                <div><strong class="text-[var(--foreground)]">ขั้นต่ำ (MOQ):</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(s.moqLabel)}</span></div>
+                <div><strong class="text-[var(--foreground)]">ประมาณการเงินทุน:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(s.estimatedCapitalThb)}</span></div>
+                <div><strong class="text-[var(--foreground)]">ช่วงราคาส่ง:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(s.wholesalePriceRange)}</span></div>
+              </div>
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+                <div><strong class="text-[var(--foreground)]">เงื่อนไขฝากขาย / เครดิต:</strong> <span class="text-[var(--muted-foreground)]">${escapeHtml(s.consignmentTerms)}</span></div>
+                <div>
+                  <strong class="text-[var(--foreground)]">ช่องทางติดต่อ / ตรวจสอบ:</strong>
+                  <ul class="list-disc pl-4 mt-1 space-y-0.5 text-xs text-[var(--muted-foreground)]">
+                    ${s.contactChannels.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Source References -->
+            <div class="space-y-1.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">แหล่งอ้างอิงและระดับความน่าเชื่อถือของข้อมูล:</div>
+              <div class="flex flex-wrap gap-2">
+                ${s.sourceRefs.map(renderSourceRefBadge).join('')}
+              </div>
+            </div>
+
+            <!-- Docs Comparison -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+                <div class="font-bold text-[var(--foreground)]">เอกสารฝั่งบุคคลธรรมดา</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+                  ${s.individualDocs.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+                <div class="font-bold text-[var(--foreground)]">เอกสารฝั่งนิติบุคคล</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+                  ${s.juristicDocs.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Pros / Risks / Verify Before Paying -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+                <div class="font-bold text-[var(--success)]">[ข้อดี] จุดเด่นของช่องทาง</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+                  ${s.pros.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+                <div class="font-bold text-[var(--warning)]">[ระวัง] กฎเหล็กและข้อจำกัด</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+                  ${s.risksAndRules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3.5 space-y-1.5">
+                <div class="font-bold text-[var(--primary)]">[ตรวจสอบ] ต้องเช็กก่อนโอนเงิน</div>
+                <ul class="list-disc pl-4 space-y-1 text-[var(--muted-foreground)] leading-relaxed">
+                  ${s.verifyBeforePaying.map((v) => `<li>${escapeHtml(v)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function formatThb(value) {
+      if (value === null || value === undefined || !Number.isFinite(value)) return 'ไม่สามารถคำนวณได้';
+      return `${value.toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} บาท`;
+    }
+
+    function renderSimulator() {
+      const unitCost = document.getElementById('sim-unit-cost').value;
+      const qty = document.getElementById('sim-qty').value;
+      const shippingPerUnit = document.getElementById('sim-shipping').value;
+      const sellablePctRaw = Number(document.getElementById('sim-sellable-rate').value);
+      const avgSellPrice = document.getElementById('sim-sell-price').value;
+      const platformGpPct = document.getElementById('sim-gp-pct').value;
+
+      const errEl = document.getElementById('simulator-error');
+      const resEl = document.getElementById('simulator-results');
+
+      if (!Number.isFinite(sellablePctRaw) || sellablePctRaw < 0 || sellablePctRaw > 100) {
+        errEl.textContent = 'สัดส่วนซิมที่ขายได้จริงต้องอยู่ระหว่าง 0% ถึง 100%';
+        errEl.classList.remove('hidden');
+        resEl.innerHTML = '';
+        return;
+      }
+
+      const calc = estimateSupplierCost({
+        unitCost,
+        qty,
+        shippingPerUnit,
+        expectedSellableRate: sellablePctRaw / 100,
+        avgSellPrice,
+        platformGpPct,
+      });
+
+      if (!calc.ok) {
+        errEl.textContent = calc.error;
+        errEl.classList.remove('hidden');
+        resEl.innerHTML = '';
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+
+      const profitColor = calc.netProfit >= 0 ? 'var(--success)' : 'var(--error)';
+      const roiLabel = calc.roiPct === null
+        ? 'ไม่ต้องลงทุนล่วงหน้า (0 บาท)'
+        : `${calc.roiPct.toLocaleString('th-TH', { maximumFractionDigits: 2 })}%`;
+      const breakEvenLabel = calc.breakEvenUnits === null
+        ? 'ไม่คุ้มทุน (รายรับสุทธิต่อหน่วย <= 0)'
+        : `${calc.breakEvenUnits.toLocaleString('th-TH')} ซิม`;
+
+      const metrics = [
+        { label: 'ต้นทุนรวมทั้งลอต', value: formatThb(calc.totalCost), sub: 'รวมค่าส่ง/แพ็กเกจจิ้ง', color: 'var(--foreground)' },
+        { label: 'จำนวนที่คาดว่าขายได้จริง', value: `${calc.sellableUnits.toLocaleString('th-TH')} ซิม`, sub: `จากทั้งหมด ${Number(qty).toLocaleString('th-TH')} ซิม`, color: 'var(--foreground)' },
+        { label: 'ต้นทุนจริงต่อซิมที่ขายได้', value: formatThb(calc.effectiveCostPerSellable), sub: 'เฉลี่ยหลังหักซิมขายไม่ออก', color: 'var(--primary)' },
+        { label: 'ยอดขายรวม (Gross)', value: formatThb(calc.grossRevenue), sub: `หัก GP แพลตฟอร์ม ${formatThb(calc.platformFeeTotal)}`, color: 'var(--foreground)' },
+        { label: 'กำไรสุทธิหลังหัก GP & ต้นทุน', value: formatThb(calc.netProfit), sub: `ROI: ${roiLabel}`, color: profitColor },
+        { label: 'จุดคุ้มทุน (Break-Even)', value: breakEvenLabel, sub: `รายรับสุทธิหลัง GP: ${formatThb(calc.netRevenueAfterGp)}`, color: 'var(--link)' },
+      ];
+
+      resEl.innerHTML = metrics.map((m) => `
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(m.label)}</div>
+          <div class="text-base sm:text-lg font-bold tabular-nums" style="color:${m.color}">${escapeHtml(m.value)}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(m.sub)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderOnboardingMatrix() {
+      const wrap = document.getElementById('onboarding-matrix');
+      wrap.innerHTML = `
+        <div class="hidden md:grid md:grid-cols-12 gap-3 px-4 py-2.5 rounded-xl bg-[var(--secondary)] border border-[var(--card-border)] text-xs font-bold text-[var(--secondary-foreground)]">
+          <div class="md:col-span-3">หัวข้อเปรียบเทียบ</div>
+          <div class="md:col-span-4">บุคคลธรรมดา (ม.40(8))</div>
+          <div class="md:col-span-5">นิติบุคคล (บริษัทจำกัด / หจก.)</div>
+        </div>
+        ${ONBOARDING_COMPARISON.map((row) => `
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 grid grid-cols-1 md:grid-cols-12 gap-3 text-xs sm:text-sm">
+            <div class="md:col-span-3 font-semibold text-[var(--foreground)]">${escapeHtml(row.dimension)}</div>
+            <div class="md:col-span-4 space-y-1">
+              <div class="md:hidden text-xs font-bold text-[var(--primary)]">บุคคลธรรมดา (ม.40(8))</div>
+              <div class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(row.individual)}</div>
+            </div>
+            <div class="md:col-span-5 space-y-1">
+              <div class="md:hidden text-xs font-bold text-[var(--purple)]">นิติบุคคล (บริษัทจำกัด / หจก.)</div>
+              <div class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(row.juristic)}</div>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderChecklist() {
+      const listEl = document.getElementById('checklist-items');
+      const progressEl = document.getElementById('checklist-progress');
+
+      const total = VERIFICATION_FIELD_CHECKLIST.length;
+      const done = VERIFICATION_FIELD_CHECKLIST.filter((item) => state.checkedIds.has(item.id)).length;
+      progressEl.textContent = `${done} / ${total} รายการ`;
+
+      listEl.innerHTML = VERIFICATION_FIELD_CHECKLIST.map((item) => {
+        const checked = state.checkedIds.has(item.id);
+        return `
+          <label class="flex items-start gap-3 rounded-xl border p-4 cursor-pointer transition-colors ${checked ? 'bg-[var(--secondary)] border-[var(--primary)]' : 'bg-[var(--content)] border-[var(--card-border)] hover:border-[var(--border)]'}">
+            <input type="checkbox" data-check-id="${escapeHtml(item.id)}" ${checked ? 'checked' : ''}
+              class="mt-1 w-4 h-4 accent-[var(--primary)] shrink-0" />
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--card-border)] font-bold text-[var(--foreground)]">${escapeHtml(item.category)}</span>
+                ${item.critical ? '<span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--error)] font-bold text-[var(--error)]">[จำเป็น]</span>' : ''}
+              </div>
+              <div class="text-sm font-semibold leading-snug">${escapeHtml(item.title)}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(item.detail)}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-check-id]').forEach((input) => {
+        input.addEventListener('change', () => {
+          const id = input.getAttribute('data-check-id');
+          if (!id) return;
+          if (input.checked) state.checkedIds.add(id);
+          else state.checkedIds.delete(id);
+          saveCheckedIds();
+          renderChecklist();
+        });
+      });
+    }
+
+    // Event Bindings
+    document.getElementById('print-page-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('supplier-search').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderSuppliers();
+    });
+
+    document.querySelectorAll('.entity-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.entityType = btn.getAttribute('data-entity') || 'all';
+        document.querySelectorAll('.entity-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderSuppliers();
+      });
+    });
+
+    document.getElementById('filter-consignment').addEventListener('change', (e) => {
+      state.consignmentOnly = Boolean(e.target.checked);
+      renderSuppliers();
+    });
+
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      state.tier = 'all';
+      state.entityType = 'all';
+      state.search = '';
+      state.consignmentOnly = false;
+      document.getElementById('supplier-search').value = '';
+      document.getElementById('filter-consignment').checked = false;
+      document.querySelectorAll('.entity-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-entity') === 'all');
+      });
+      renderTierOverview();
+      renderTierFilters();
+      renderSuppliers();
+    });
+
+    const PRESETS = {
+      line_50: { unitCost: 35, qty: 50, shipping: 5, sellableRate: 80, sellPrice: 199, gpPct: 0 },
+      marketplace_100: { unitCost: 28, qty: 100, shipping: 6, sellableRate: 75, sellPrice: 179, gpPct: 18 },
+      selected_20: { unitCost: 150, qty: 20, shipping: 10, sellableRate: 95, sellPrice: 690, gpPct: 0 },
+      consignment_10: { unitCost: 0, qty: 10, shipping: 0, sellableRate: 100, sellPrice: 120, gpPct: 0 },
+    };
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        const p = PRESETS[key];
+        if (!p) return;
+        document.getElementById('sim-unit-cost').value = p.unitCost;
+        document.getElementById('sim-qty').value = p.qty;
+        document.getElementById('sim-shipping').value = p.shipping;
+        document.getElementById('sim-sellable-rate').value = p.sellableRate;
+        document.getElementById('sim-sell-price').value = p.sellPrice;
+        document.getElementById('sim-gp-pct').value = p.gpPct;
+        renderSimulator();
+      });
+    });
+
+    ['sim-unit-cost', 'sim-qty', 'sim-shipping', 'sim-sellable-rate', 'sim-sell-price', 'sim-gp-pct'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderSimulator);
+    });
+
+    document.getElementById('checklist-reset').addEventListener('click', () => {
+      state.checkedIds.clear();
+      saveCheckedIds();
+      renderChecklist();
+    });
+
+    // Initial Render
+    renderTierOverview();
+    renderTierFilters();
+    renderSuppliers();
+    renderSimulator();
+    renderOnboardingMatrix();
+    renderChecklist();
+  </script>
+  <script src="./visit.js" defer></script>
+</body>
+</html>
