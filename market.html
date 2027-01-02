@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MY53 · ฐานข้อมูลตลาดจริง (8 โมเดล) & กฎหมายครบชุด (15 ฉบับ)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./ui_polish.css" />
   <style>
     :root {
       --background: #f8fafc;
@@ -66,39 +71,58 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
 
   <!-- Unified MY53 Top Navigation + Admin Key Button -->
-  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 text-xs">
-    <div class="flex items-center gap-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-2">
-      <div class="flex flex-wrap items-center gap-y-2 gap-x-2.5 min-w-0 flex-1">
-      <div class="flex flex-wrap items-center gap-1">
-        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
-          <a href="./" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
-          <a href="./venn.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn 3 วง</a>
-          <a href="./market.html" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">ตลาด &amp; กฎหมาย</a>
+  <nav class="no-print sticky top-0 z-40 max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-1 text-xs" aria-label="เมนูหลัก MY53">
+    <div class="my53-nav-bar rounded-2xl border border-[var(--border)] px-3 py-1.5 shadow-sm">
+      <div class="flex items-center gap-2">
+        <div class="flex lg:hidden items-center gap-2 min-w-0 flex-1">
+          <span class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] font-bold whitespace-nowrap">MY53</span>
+          <span class="font-semibold text-[var(--foreground)] truncate">ตลาด &amp; กฎหมาย</span>
+        </div>
+        <div id="nav-links-panel" class="hidden lg:flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 flex-1 min-w-0">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-0.5">
+          <span class="px-1.5 lg:px-1 text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
+          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1 lg:gap-0.5">
+            <a href="./" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
+            <a href="./venn.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn</a>
+            <a href="./market.html" aria-current="page" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">ตลาด/กฎหมาย</a>
+          </div>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-0.5 lg:border-l lg:border-[var(--card-border)] lg:pl-2">
+          <span class="px-1.5 lg:px-1 text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือ</span>
+          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1 lg:gap-0.5">
+            <a href="./suppliers.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">แหล่งซิม/สต็อก</a>
+            <a href="./numerology.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์</a>
+            <a href="./templates.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เอกสาร</a>
+          </div>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-0.5 lg:border-l lg:border-[var(--card-border)] lg:pl-2">
+          <span class="px-1.5 lg:px-1 text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap">สนาม</span>
+          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1 lg:gap-0.5">
+            <a href="./questions.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">40 ข้อ</a>
+            <a href="./survey.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
+            <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF</a>
+          </div>
+        </div>
+        </div>
+        <button type="button" id="nav-mobile-toggle" aria-expanded="false" aria-controls="nav-links-panel"
+          class="lg:hidden min-h-[44px] px-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>เมนู</span>
+        </button>
+        <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+          class="shrink-0 min-h-[44px] min-w-[44px] lg:min-h-[34px] lg:min-w-[34px] inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="15" r="4"/>
+            <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+          </svg>
+        </a>
       </div>
-      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
-        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือขาย</span>
-          <a href="./suppliers.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">แหล่งซิม &amp; สต็อก</a>
-          <a href="./numerology.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์ &amp; LINE</a>
-          <a href="./templates.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เอกสารกฎหมาย</a>
-      </div>
-      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
-        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">ภาคสนาม</span>
-          <a href="./questions.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คำถาม 40 ข้อ</a>
-          <a href="./survey.html" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
-          <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF A4</a>
-      </div>
-      </div>
-      <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
-        class="ml-auto shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="8" cy="15" r="4"/>
-          <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
-        </svg>
-      </a>
     </div>
   </nav>
 
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
 
     <!-- Hero -->
     <header class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
@@ -111,7 +135,7 @@
             ผู้ขายซิมในไทยทำกันยังไง (8 โมเดล) &amp; กฎหมายที่เกี่ยวข้องทั้งหมด (15 ฉบับ)
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
-            กวาดข้อมูลจริงครบทั้ง <strong class="text-[var(--foreground)]">Shopee / Lazada</strong>, <strong class="text-[var(--foreground)]">ลูกตู้ในห้าง</strong>, <strong class="text-[var(--foreground)]">เว็บเบอร์มงคล</strong>, <strong class="text-[var(--foreground)]">ยี่ปั๊ว MBK/ฟอร์จูน</strong>, <strong class="text-[var(--foreground)]">ฝากขายไร้สต็อก</strong> และ <strong class="text-[var(--foreground)]">TikTok Live/LINE OA</strong> พร้อมฐานข้อมูลกฎหมาย <strong class="text-[var(--foreground)]">15 ฉบับ</strong>, <strong class="text-[var(--foreground)]">10 กฎเหล็กกันความเสี่ยง</strong> และ 6 คำถามคม ๆ สำหรับทนายส่วนตัว
+            กวาดข้อมูลจริงครบทั้ง <strong class="text-[var(--foreground)]">Shopee / Lazada</strong>, <strong class="text-[var(--foreground)]">ลูกตู้ในห้าง</strong>, <strong class="text-[var(--foreground)]">เว็บเบอร์มงคล</strong>, <strong class="text-[var(--foreground)]">ยี่ปั๊ว MBK/ฟอร์จูน</strong>, <strong class="text-[var(--foreground)]">ฝากขายไร้สต็อก</strong> และ <strong class="text-[var(--foreground)]">TikTok Live/LINE OA</strong> พร้อมฐานข้อมูลกฎหมาย <strong class="text-[var(--foreground)]">15 ฉบับ</strong>, <strong class="text-[var(--foreground)]">12 กฎเหล็กกันความเสี่ยง</strong> และ 7 คำถามคม ๆ สำหรับทนายส่วนตัว
           </p>
         </div>
 
@@ -120,7 +144,7 @@
             พิมพ์หน้านี้ / PDF
           </button>
           <a href="#lawyer-brief" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
-            ข้ามไปชุดคำถามส่งทนาย (6 ข้อ)
+            ข้ามไปชุดคำถามส่งทนาย (7 ข้อ)
           </a>
         </div>
       </div>
@@ -207,11 +231,11 @@
       <div id="law-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- SECTION 3.5: 10-Point Safe Seller Operational Shield -->
+    <!-- SECTION 3.5: 12-Point Safe Seller Operational Shield -->
     <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
       <div class="space-y-1.5">
         <div class="step-badge">ส่วนที่ 4 · Safe Seller Operational Shield</div>
-        <h2 class="text-lg sm:text-xl font-semibold">10 กฎเหล็กกันโดนปรับ · กันอายัดบัญชี · กันคดีอาญา</h2>
+        <h2 class="text-lg sm:text-xl font-semibold">12 กฎเหล็กกันโดนปรับ · กันอายัดบัญชี · กันคดีอาญา</h2>
         <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">กติกาหน้างานที่ทำได้ตั้งแต่วันแรก เพื่อให้ธุรกิจปลอดภัยและไม่ต้องเสี่ยงโดยไม่จำเป็น</p>
       </div>
       <div id="shield-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm"></div>
@@ -225,16 +249,16 @@
       </p>
     </section>
 
-    <!-- SECTION 5: Surgical Lawyer Brief (6 Questions) -->
+    <!-- SECTION 5: Surgical Lawyer Brief (7 Questions) -->
     <section id="lawyer-brief" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="step-badge">ส่วนที่ 5 · พร้อมส่งให้ทนายส่วนตัว</div>
-          <h2 class="text-lg sm:text-xl font-semibold">6 คำถามคม ๆ (คัดเฉพาะจุดที่ต้องให้ทนายฟันธง)</h2>
+          <h2 class="text-lg sm:text-xl font-semibold">7 คำถามคม ๆ (คัดเฉพาะจุดที่ต้องให้ทนายฟันธง)</h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">เตรียมสำเนาสัญญาองค์กรซิมตู้ Vending และหนังสือบริคณห์สนธิ (วัตถุประสงค์ข้อ 3) ติดไปด้วยจะคุ้มค่าทนายที่สุด</p>
         </div>
         <button id="copy-lawyer" type="button" class="no-print px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer shrink-0">
-          คัดลอกชุดคำถามส่งทนาย (6 ข้อ)
+          คัดลอกชุดคำถามส่งทนาย (7 ข้อ)
         </button>
       </div>
 
@@ -244,7 +268,7 @@
     <footer class="text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-4">
       MY53 · ฐานข้อมูลนี้เป็นสรุปการวิจัยจากแหล่งสาธารณะเพื่อเตรียมปรึกษาทนายความ (ไม่ใช่คำปรึกษากฎหมายอย่างเป็นทางการ) · เอกสารอ้างอิงเต็มอยู่ใน repo <code>Maimiamai/my53-app</code> (<code>docs/market_operations_and_legal_map_th.md</code> และ <code>docs/lawyer_brief_th.md</code>) · อัปเดต 2 ม.ค. 2570
     </footer>
-  </div>
+  </main>
 
   <script>
     const WEIGHT_META = {
@@ -767,5 +791,24 @@
     renderLawyer();
   </script>
   <script src="./visit.js" defer></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('nav-mobile-toggle');
+      var panel = document.getElementById('nav-links-panel');
+      if (!btn || !panel) return;
+      btn.addEventListener('click', function () {
+        var isHidden = panel.classList.contains('hidden');
+        if (isHidden) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex', 'w-full', 'pt-2.5', 'mt-2', 'border-t', 'border-[var(--card-border)]');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex', 'w-full', 'pt-2.5', 'mt-2', 'border-t', 'border-[var(--card-border)]');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

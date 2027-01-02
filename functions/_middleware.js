@@ -5,6 +5,8 @@ const EXEMPT_EXACT_PATHS = new Set([
   '/survey/',
   '/survey.html',
   '/visit.js',
+  '/ui_polish.css',
+  '/favicon.svg',
   '/admin',
   '/admin/',
   '/admin.html',

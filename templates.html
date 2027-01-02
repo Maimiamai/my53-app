@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MY53 · ชุดเอกสารกฎหมาย &amp; คู่มือเปิดซิม (PDPA · ม.40(8)/นิติบุคคล · AOC 1441)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./ui_polish.css" />
   <style>
     :root {
       --background: #f8fafc;
@@ -102,315 +107,333 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
 
   <!-- Unified MY53 Top Navigation + Admin Key Button -->
-  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 text-xs">
-    <div class="flex items-center gap-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-2">
-      <div class="flex flex-wrap items-center gap-y-2 gap-x-2.5 min-w-0 flex-1">
-      <div class="flex flex-wrap items-center gap-1">
-        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
-          <a href="./" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
-          <a href="./venn.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn 3 วง</a>
-          <a href="./market.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">ตลาด &amp; กฎหมาย</a>
+  <nav class="no-print sticky top-0 z-40 max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-1 text-xs" aria-label="เมนูหลัก MY53">
+    <div class="my53-nav-bar rounded-2xl border border-[var(--border)] px-3 py-1.5 shadow-sm">
+      <div class="flex items-center gap-2">
+        <div class="flex lg:hidden items-center gap-2 min-w-0 flex-1">
+          <span class="px-2 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] font-bold whitespace-nowrap">MY53</span>
+          <span class="font-semibold text-[var(--foreground)] truncate">เอกสารกฎหมาย</span>
+        </div>
+        <div id="nav-links-panel" class="hidden lg:flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2 flex-1 min-w-0">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-0.5">
+          <span class="px-1.5 lg:px-1 text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
+          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1 lg:gap-0.5">
+            <a href="./" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
+            <a href="./venn.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn</a>
+            <a href="./market.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">ตลาด/กฎหมาย</a>
+          </div>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-0.5 lg:border-l lg:border-[var(--card-border)] lg:pl-2">
+          <span class="px-1.5 lg:px-1 text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือ</span>
+          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1 lg:gap-0.5">
+            <a href="./suppliers.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">แหล่งซิม/สต็อก</a>
+            <a href="./numerology.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์</a>
+            <a href="./templates.html" aria-current="page" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">เอกสาร</a>
+          </div>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-0.5 lg:border-l lg:border-[var(--card-border)] lg:pl-2">
+          <span class="px-1.5 lg:px-1 text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap">สนาม</span>
+          <div class="flex flex-wrap lg:flex-nowrap items-center gap-1 lg:gap-0.5">
+            <a href="./questions.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">40 ข้อ</a>
+            <a href="./survey.html" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2.5 py-1.5 lg:py-1 rounded-xl lg:rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
+            <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="min-h-[44px] lg:min-h-[32px] inline-flex items-center px-3 lg:px-2 py-1.5 lg:py-1 rounded-xl lg:rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF</a>
+          </div>
+        </div>
+        </div>
+        <button type="button" id="nav-mobile-toggle" aria-expanded="false" aria-controls="nav-links-panel"
+          class="lg:hidden min-h-[44px] px-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span>เมนู</span>
+        </button>
+        <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+          class="shrink-0 min-h-[44px] min-w-[44px] lg:min-h-[34px] lg:min-w-[34px] inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="15" r="4"/>
+            <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+          </svg>
+        </a>
       </div>
-      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
-        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือขาย</span>
-          <a href="./suppliers.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">แหล่งซิม &amp; สต็อก</a>
-          <a href="./numerology.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์ &amp; LINE</a>
-          <a href="./templates.html" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">เอกสารกฎหมาย</a>
-      </div>
-      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
-        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">ภาคสนาม</span>
-          <a href="./questions.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คำถาม 40 ข้อ</a>
-          <a href="./survey.html" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
-          <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF A4</a>
-      </div>
-      </div>
-      <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
-        class="ml-auto shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="8" cy="15" r="4"/>
-          <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
-        </svg>
-      </a>
     </div>
   </nav>
 
-  <div id="main-container" class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
+  <main id="main-container" class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
 
-    <!-- Hero -->
-    <header class="no-print rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-        <div class="space-y-1.5">
+    <!-- Compact Hero -->
+    <header class="no-print rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div class="space-y-1">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-semibold">
-            MY53 · Track 3 · เครื่องมือสร้างเอกสารกฎหมายและคู่มือปฏิบัติงาน
+            MY53 · Track 3 · Document Studio (4 ฉบับ)
           </div>
-          <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight leading-snug">
-            ชุดเอกสารกฎหมายร้านซิม &amp; คู่มือเปิดซิมสำหรับลูกค้า (4 ฉบับ)
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight leading-snug">
+            ชุดเอกสารกฎหมายร้านซิม &amp; คู่มือเปิดซิมสำหรับลูกค้า
           </h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
-            สร้างและปรับแต่งเอกสารสำคัญครบชุดสำหรับธุรกิจซิมเปล่าและเบอร์มงคลภายใต้กติกา <strong class="text-[var(--foreground)]">ไม่รับภาพบัตรทางแชต</strong> และ <strong class="text-[var(--foreground)]">โอนชื่อเสร็จ 100% ก่อนส่งมอบ</strong> รองรับทั้ง <strong class="text-[var(--foreground)]">บุคคลธรรมดา ม.40(8)</strong> และ <strong class="text-[var(--foreground)]">นิติบุคคล</strong> พร้อมแยก VAT 7% อัตโนมัติ, ดาวน์โหลด <code>.txt</code> / <code>.md</code> และพิมพ์ขนาด A4
+            รองรับทั้ง <strong class="text-[var(--foreground)]">บุคคลธรรมดา ม.40(8)</strong> และ <strong class="text-[var(--foreground)]">นิติบุคคล</strong> แยก VAT 7% อัตโนมัติ พร้อมดาวน์โหลด <code>.txt</code> / <code>.md</code> และพิมพ์ A4
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button id="btn-reset-form" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--error)] hover:text-[var(--error)] transition-colors cursor-pointer whitespace-nowrap">
-            รีเซ็ตข้อมูลทั้งหมด
+          <button id="btn-reset-form" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--error)] hover:text-[var(--error)] transition-colors cursor-pointer whitespace-nowrap">
+            รีเซ็ตข้อมูล
           </button>
-          <button id="btn-print-hero" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
-            พิมพ์เอกสารที่เลือก (A4)
+          <button id="btn-print-hero" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
+            พิมพ์เอกสารนี้ (A4)
           </button>
         </div>
       </div>
 
-      <!-- Locked Operational Rules Strip -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--card-border)] text-xs">
-        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 space-y-0.5">
-          <div class="font-bold text-[var(--success)]">[หลักการ 1] ซิมเปล่า / โอนก่อน 100%</div>
-          <div class="text-[var(--muted-foreground)]">รองรับเฉพาะซิมเปล่าที่ลูกค้าเปิดเองผ่าน ThaiD หรือโอนเปลี่ยนชื่อเสร็จก่อนส่งมอบ</div>
+      <details class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] px-3.5 py-2.5 text-xs">
+        <summary class="font-semibold text-[var(--foreground)] cursor-pointer select-none">ดูหลักความปลอดภัยที่ฝังไว้ในเอกสารทั้ง 4 ฉบับ</summary>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-3 mt-2 border-t border-[var(--card-border)]">
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3 space-y-0.5">
+            <div class="font-bold text-[var(--success)]">ซิมเปล่า / โอนก่อน 100%</div>
+            <div class="text-[var(--muted-foreground)]">รองรับเฉพาะซิมเปล่าที่ลูกค้าเปิดเองผ่าน ThaiD หรือโอนเปลี่ยนชื่อเสร็จก่อนส่งมอบ</div>
+          </div>
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3 space-y-0.5">
+            <div class="font-bold text-[var(--error)]">ไม่ขอรูปบัตรทางแชต</div>
+            <div class="text-[var(--muted-foreground)]">ตัดความเสี่ยง PDPA ม.26 และ พ.ร.ก. ซิมม้า 2566 &amp; 2568 ตั้งแต่ต้นทาง</div>
+          </div>
+          <div class="rounded-xl bg-[var(--card)] border border-[var(--card-border)] p-3 space-y-0.5">
+            <div class="font-bold text-[var(--link)]">แยก ม.40(8) และบัญชีตู้</div>
+            <div class="text-[var(--muted-foreground)]">แยกบัญชีรับเงินร้านค้าออกจากบัญชีส่วนตัวและบัญชีบริษัทตู้ Vending</div>
+          </div>
         </div>
-        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 space-y-0.5">
-          <div class="font-bold text-[var(--error)]">[ข้อห้ามเด็ดขาด] ไม่ขอรูปบัตรทางแชต</div>
-          <div class="text-[var(--muted-foreground)]">ตัดความเสี่ยง PDPA ม.26 และ พ.ร.ก. ซิมม้า 2566 &amp; 2568 ตั้งแต่ต้นทาง</div>
-        </div>
-        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 space-y-0.5">
-          <div class="font-bold text-[var(--link)]">[ภาษี &amp; บัญชี] แยก ม.40(8) และบัญชีตู้</div>
-          <div class="text-[var(--muted-foreground)]">แยกบัญชีรับเงินร้านค้าออกจากบัญชีส่วนตัวและบัญชีบริษัทตู้ Vending</div>
-        </div>
-      </div>
+      </details>
     </header>
 
-    <!-- Configurator Panel -->
-    <section id="config-panel" class="no-print rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div class="space-y-1">
-          <div class="step-badge">ขั้นตอนที่ 1 · ตั้งค่าโครงสร้างกิจการและข้อมูลรายการ</div>
-          <h2 class="text-base sm:text-lg font-semibold">กรอกข้อมูลร้านค้าและผู้ซื้อ (บันทึกลงเบราว์เซอร์อัตโนมัติ · ช่องว่างแสดงข้อความกำกับปลอดภัย)</h2>
+    <!-- Top 4-Document Selector Bar -->
+    <div id="template-tabs" class="no-print grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+
+    <!-- Split-Pane Document Studio -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left Column: Configurator Panel -->
+      <section id="config-panel" class="no-print lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-1">
+            <div class="step-badge">ขั้นตอนที่ 1 · กรอกข้อมูล</div>
+            <h2 class="text-base font-semibold">ตั้งค่ากิจการและรายการขาย</h2>
+          </div>
+          <div id="save-status" class="clean-badge bg-[var(--warning-bg)] border border-[var(--warning)] text-[var(--warning)]">บันทึกในเครื่องนี้เท่านั้น</div>
         </div>
-        <div id="save-status" class="text-xs font-medium text-[var(--muted-foreground)]">พร้อมใช้งาน</div>
-      </div>
 
-      <!-- Validation Alert Banner -->
-      <div id="validation-banner" class="hidden rounded-xl border border-[var(--error)] bg-red-50 px-4 py-3 text-xs text-[var(--error)] space-y-1">
-        <div class="font-bold">[ตรวจสอบข้อมูล] พบรายการที่ต้องแก้ไข:</div>
-        <ul id="validation-errors" class="list-disc pl-5 space-y-0.5"></ul>
-      </div>
+        <!-- Validation Alert Banner -->
+        <div id="validation-banner" class="hidden rounded-xl border border-[var(--error)] bg-[var(--error-bg)] px-4 py-3 text-xs text-[var(--error)] space-y-1">
+          <div class="font-bold">พบรายการที่ต้องแก้ไข:</div>
+          <ul id="validation-errors" class="list-disc pl-5 space-y-0.5"></ul>
+        </div>
 
-      <!-- Row 1: Entity Type & Sale Mode -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <!-- Entity Type Selector -->
-        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
-          <div class="text-xs font-bold text-[var(--foreground)]">1) รูปแบบผู้ประกอบการ (Entity Mode)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-[var(--foreground)]">1) รูปแบบผู้ประกอบการ</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button id="btn-entity-individual" type="button" data-entity="individual_40_8"
               class="mode-card text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-all">
               <div class="text-xs font-bold text-[var(--foreground)]">บุคคลธรรมดา ม.40(8)</div>
-              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ขายสินค้าทั่วไป ไม่จด VAT (หรือเลือกจด VAT เมื่อรายได้เกิน 1.8 ลบ./ปี)</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ขายสินค้าทั่วไป ไม่จด VAT (หรือจดเมื่อเกิน 1.8 ลบ.)</div>
             </button>
             <button id="btn-entity-juristic" type="button" data-entity="juristic_company"
               class="mode-card text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-all">
               <div class="text-xs font-bold text-[var(--foreground)]">นิติบุคคล (บจก. / หจก.)</div>
-              <div class="text-xs text-[var(--muted-foreground)] leading-snug">แสดงสาขา, วัตถุประสงค์ DBD ข้อ 3, ภ.พ.20 VAT 7% และหมายเหตุ WHT</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">แสดงสาขา DBD ข้อ 3 VAT 7% และ WHT</div>
             </button>
           </div>
           <div id="entity-guidance-box" class="rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-3 py-2 text-xs text-[var(--muted-foreground)] leading-relaxed"></div>
         </div>
 
         <!-- Sale Mode Selector -->
-        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
-          <div class="text-xs font-bold text-[var(--foreground)]">2) รูปแบบการส่งมอบที่อนุญาต (Sale Mode)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-2.5">
+          <div class="text-xs font-bold text-[var(--foreground)]">2) รูปแบบการส่งมอบที่อนุญาต</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button id="btn-sale-unregistered" type="button" data-salemode="unregistered_prepaid"
               class="mode-card text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-all">
               <div class="text-xs font-bold text-[var(--foreground)]">ซิมเปล่า (เปิดเอง + ThaiD)</div>
-              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ซิมใหม่ยังไม่ลงทะเบียน ลูกค้ายืนยันตัวตนผ่าน myAIS / True App + ThaiD</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ลูกค้าเปิดเองผ่าน myAIS / True App</div>
             </button>
             <button id="btn-sale-transfer" type="button" data-salemode="transfer_first"
               class="mode-card text-left rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 space-y-1 cursor-pointer transition-all">
               <div class="text-xs font-bold text-[var(--foreground)]">โอนชื่อเสร็จ 100% ก่อนส่ง</div>
-              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ชำระเงิน -&gt; โอนชื่อที่ศูนย์บริการเสร็จสมบูรณ์ -&gt; ส่งมอบพร้อมเลขอ้างอิง</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">ชำระเงิน → โอนที่ศูนย์ → ส่งมอบ</div>
             </button>
           </div>
-
           <div id="transfer-ref-group" class="space-y-1">
             <label for="input-transfer-ref" class="block text-xs font-semibold text-[var(--foreground)]">
-              เลขอ้างอิง / วันเวลาโอนสิทธิ์ที่ศูนย์บริการ (Transfer Reference)
+              เลขอ้างอิง / วันเวลาโอนสิทธิ์ที่ศูนย์บริการ
             </label>
-            <input id="input-transfer-ref" type="text" placeholder="เช่น ใบคำขอโอนสิทธิ์ศูนย์บริการ AIS/True วันที่ DD/MM/YYYY เวลา HH:MM"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+            <input id="input-transfer-ref" type="text" placeholder="เช่น ใบคำขอโอนสิทธิ์ศูนย์บริการ DD/MM/YYYY"
+              class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
           </div>
         </div>
-      </div>
 
-      <!-- Row 2: Seller & Tax Fields -->
-      <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs font-bold text-[var(--foreground)]">3) ข้อมูลผู้ประกอบการ / ร้านค้า &amp; การเงิน</div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer bg-[var(--card)] border border-[var(--border)] px-3 py-1.5 rounded-xl">
-            <input id="input-vat-registered" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
-            <span>จดทะเบียนภาษีมูลค่าเพิ่ม (VAT 7%)</span>
-          </label>
-        </div>
+        <!-- Collapsible Seller & Tax Fields -->
+        <details open class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-3">
+          <summary class="text-xs font-bold text-[var(--foreground)] cursor-pointer select-none">3) ข้อมูลร้านค้า / ผู้ประกอบการ &amp; บัญชีรับเงิน</summary>
+          <div class="space-y-3 pt-2 border-t border-[var(--card-border)] text-xs">
+            <label class="inline-flex items-center gap-2 font-semibold cursor-pointer bg-[var(--card)] border border-[var(--border)] px-3 py-2 rounded-xl">
+              <input id="input-vat-registered" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
+              <span>จดทะเบียนภาษีมูลค่าเพิ่ม (VAT 7%)</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="sm:col-span-2">
+                <label for="input-seller-name" class="block font-semibold mb-1">ชื่อร้าน / ผู้ประกอบการ / บริษัท</label>
+                <input id="input-seller-name" type="text" placeholder="เช่น ร้านเบอร์ดี หรือ บริษัท ตัวอย่าง จำกัด"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+              </div>
+              <div>
+                <label for="input-tax-id" class="block font-semibold mb-1">เลขผู้เสียภาษี (13 หลัก)</label>
+                <input id="input-tax-id" type="text" inputmode="numeric" maxlength="13" placeholder="ตัวเลข 13 หลัก"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums" />
+              </div>
+              <div id="branch-field-wrap">
+                <label for="input-branch-code" class="block font-semibold mb-1">สาขา (นิติบุคคล)</label>
+                <input id="input-branch-code" type="text" placeholder="สำนักงานใหญ่"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="input-contact-channel" class="block font-semibold mb-1">ช่องทางติดต่อร้านค้า (LINE OA / โทร / อีเมล)</label>
+                <input id="input-contact-channel" type="text" placeholder="เช่น LINE OA @myshop"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+              </div>
+              <div>
+                <label for="input-bank-name" class="block font-semibold mb-1">ธนาคารรับชำระเงิน</label>
+                <input id="input-bank-name" type="text" placeholder="เช่น ธนาคารกสิกรไทย"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+              </div>
+              <div>
+                <label for="input-bank-account-name" class="block font-semibold mb-1">ชื่อบัญชีร้านค้า</label>
+                <input id="input-bank-account-name" type="text" placeholder="ไม่ปนบัญชีตู้ Vending"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="input-seller-address" class="block font-semibold mb-1">ที่อยู่สถานประกอบการ</label>
+                <input id="input-seller-address" type="text" placeholder="บ้านเลขที่ ถนน แขวง เขต จังหวัด รหัสไปรษณีย์"
+                  class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+              </div>
+            </div>
+          </div>
+        </details>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-          <div>
-            <label for="input-seller-name" class="block font-semibold mb-1">ชื่อร้าน / ชื่อผู้ประกอบการ / ชื่อบริษัท</label>
-            <input id="input-seller-name" type="text" placeholder="เช่น ร้านเบอร์ดี หรือ บริษัท ตัวอย่าง จำกัด"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        <!-- Collapsible Buyer & SIM Transaction Fields -->
+        <details open class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3.5 space-y-3">
+          <summary class="text-xs font-bold text-[var(--foreground)] cursor-pointer select-none">4) ข้อมูลเลขหมาย รายการขาย และผู้ซื้อ</summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[var(--card-border)] text-xs">
+            <div>
+              <label for="input-doc-date" class="block font-semibold mb-1">วันที่เอกสาร</label>
+              <input id="input-doc-date" type="text" placeholder="เช่น 02/01/2570"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label for="input-receipt-no" class="block font-semibold mb-1">เลขที่เอกสาร / ใบเสร็จ</label>
+              <input id="input-receipt-no" type="text" placeholder="เช่น INV-2570-001"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label for="input-phone-number" class="block font-semibold mb-1">เลขหมายที่ขาย</label>
+              <input id="input-phone-number" type="text" placeholder="เช่น 08X-XXX-XXXX"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums" />
+            </div>
+            <div>
+              <label for="input-carrier" class="block font-semibold mb-1">เครือข่าย</label>
+              <select id="input-carrier" class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+                <option value="AIS">AIS</option>
+                <option value="True">True</option>
+                <option value="dtac">dtac</option>
+                <option value="my by NT">my by NT</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-sim-iccid" class="block font-semibold mb-1">เลขหน้าซอง / ICCID / Lot</label>
+              <input id="input-sim-iccid" type="text" placeholder="รหัสซองหรือลอตซิม"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums" />
+            </div>
+            <div>
+              <label for="input-activation-expiry" class="block font-semibold mb-1">วันหมดอายุเปิดซิม</label>
+              <input id="input-activation-expiry" type="text" placeholder="เช่น 31/12/2570"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label for="input-price-thb" class="block font-semibold mb-1">ราคาขายรวม (บาท)</label>
+              <input id="input-price-thb" type="number" min="0" step="1" placeholder="เช่น 1990"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums" />
+            </div>
+            <div>
+              <label for="input-buyer-name" class="block font-semibold mb-1">ชื่อ-นามสกุลผู้ซื้อ</label>
+              <input id="input-buyer-name" type="text" placeholder="ชื่อผู้สั่งซื้อและผู้โอน"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="input-buyer-contact" class="block font-semibold mb-1">ช่องทางติดต่อผู้ซื้อ</label>
+              <input id="input-buyer-contact" type="text" placeholder="เบอร์โทร / ชื่อบัญชี LINE"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="input-buyer-address" class="block font-semibold mb-1">ที่อยู่จัดส่งพัสดุ</label>
+              <input id="input-buyer-address" type="text" placeholder="ที่อยู่สำหรับจัดส่งซิมเปล่าหรือเอกสารยืนยัน"
+                class="w-full min-h-[40px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+            </div>
           </div>
-          <div>
-            <label for="input-tax-id" class="block font-semibold mb-1">เลขประจำตัวผู้เสียภาษี (13 หลัก ไม่ใส่ขีด)</label>
-            <input id="input-tax-id" type="text" inputmode="numeric" maxlength="13" placeholder="กรอกตัวเลข 13 หลัก หรือเว้นว่าง"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div id="branch-field-wrap">
-            <label for="input-branch-code" class="block font-semibold mb-1">สาขา (เฉพาะนิติบุคคล)</label>
-            <input id="input-branch-code" type="text" placeholder="สำนักงานใหญ่"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-contact-channel" class="block font-semibold mb-1">ช่องทางติดต่อร้านค้า (LINE OA / โทร / อีเมล)</label>
-            <input id="input-contact-channel" type="text" placeholder="เช่น LINE OA @myshop หรืออีเมลร้าน"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-bank-name" class="block font-semibold mb-1">ธนาคารรับชำระเงิน (บัญชีร้านค้าแยกขาด)</label>
-            <input id="input-bank-name" type="text" placeholder="เช่น ธนาคารกสิกรไทย"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-bank-account-name" class="block font-semibold mb-1">ชื่อบัญชีธนาคารรับเงิน</label>
-            <input id="input-bank-account-name" type="text" placeholder="ชื่อบัญชีร้านค้า (ไม่ปนกับบัญชีตู้ Vending)"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div class="sm:col-span-2 lg:col-span-3">
-            <label for="input-seller-address" class="block font-semibold mb-1">ที่อยู่สถานประกอบการ</label>
-            <input id="input-seller-address" type="text" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-        </div>
-      </div>
+        </details>
+      </section>
 
-      <!-- Row 3: Buyer & SIM Transaction Fields -->
-      <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-4 space-y-3">
-        <div class="text-xs font-bold text-[var(--foreground)]">4) ข้อมูลรายการขาย เลขหมาย และผู้ซื้อ (ใช้ในสัญญา/ใบเสร็จและคู่มือ)</div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-          <div>
-            <label for="input-doc-date" class="block font-semibold mb-1">วันที่เอกสาร</label>
-            <input id="input-doc-date" type="text" placeholder="เช่น 02/01/2570"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+      <!-- Right Column: Sticky Live Preview Panel -->
+      <section id="preview-panel" class="lg:col-span-7 lg:sticky lg:top-20 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+        <div class="no-print space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="step-badge">ขั้นตอนที่ 2 · พรีวิว &amp; ส่งออก</div>
+              <div id="active-doc-summary" class="text-xs text-[var(--muted-foreground)]"></div>
+            </div>
+            <div id="copy-feedback" class="text-xs font-semibold text-[var(--success)] min-h-[1rem]"></div>
           </div>
-          <div>
-            <label for="input-receipt-no" class="block font-semibold mb-1">เลขที่เอกสาร / ใบเสร็จ</label>
-            <input id="input-receipt-no" type="text" placeholder="เช่น INV-2570-001"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-phone-number" class="block font-semibold mb-1">เลขหมายโทรศัพท์ที่ขาย</label>
-            <input id="input-phone-number" type="text" placeholder="เช่น 08X-XXX-XXXX"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-carrier" class="block font-semibold mb-1">เครือข่าย</label>
-            <select id="input-carrier" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
-              <option value="AIS">AIS</option>
-              <option value="True">True</option>
-              <option value="dtac">dtac</option>
-              <option value="my by NT">my by NT</option>
-            </select>
-          </div>
-          <div>
-            <label for="input-sim-iccid" class="block font-semibold mb-1">เลขหน้าซอง / ICCID / Lot</label>
-            <input id="input-sim-iccid" type="text" placeholder="ระบุรหัสซองหรือลอตซิม"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-activation-expiry" class="block font-semibold mb-1">วันหมดอายุเปิดซิมหน้าซอง</label>
-            <input id="input-activation-expiry" type="text" placeholder="เช่น 31/12/2570"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-price-thb" class="block font-semibold mb-1">ราคาขายรวม (บาท)</label>
-            <input id="input-price-thb" type="number" min="0" step="1" placeholder="เช่น 1990"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-buyer-name" class="block font-semibold mb-1">ชื่อ-นามสกุลผู้ซื้อ</label>
-            <input id="input-buyer-name" type="text" placeholder="ชื่อผู้สั่งซื้อและผู้โอนเงิน"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div>
-            <label for="input-buyer-contact" class="block font-semibold mb-1">ช่องทางติดต่อผู้ซื้อ</label>
-            <input id="input-buyer-contact" type="text" placeholder="เบอร์โทร / ชื่อบัญชี LINE"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-          <div class="sm:col-span-2 lg:col-span-3">
-            <label for="input-buyer-address" class="block font-semibold mb-1">ที่อยู่จัดส่งพัสดุ</label>
-            <input id="input-buyer-address" type="text" placeholder="ที่อยู่สำหรับจัดส่งซิมเปล่าหรือเอกสารยืนยัน"
-              class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Template Tabs & Preview -->
-    <section id="preview-panel" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-4">
-      <div class="no-print space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div class="space-y-1">
-            <div class="step-badge">ขั้นตอนที่ 2 · เลือกแบบเอกสาร คัดลอก ดาวน์โหลด หรือพิมพ์ A4</div>
-            <h2 class="text-base sm:text-lg font-semibold">ตัวอย่างเอกสารที่สร้างแบบเรียลไทม์</h2>
-          </div>
-          <div id="copy-feedback" class="text-xs font-semibold text-[var(--success)] min-h-[1rem]"></div>
-        </div>
-
-        <!-- Tabs -->
-        <div id="template-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
-
-        <!-- Action Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
-          <div id="active-doc-summary" class="text-xs text-[var(--muted-foreground)]"></div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-copy-plain" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
+          <!-- Action Bar -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--card-border)]">
+            <button id="btn-copy-plain" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
               คัดลอกข้อความ
             </button>
-            <button id="btn-download-txt" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+            <button id="btn-download-txt" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
               ดาวน์โหลด .txt
             </button>
-            <button id="btn-download-md" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
+            <button id="btn-download-md" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors cursor-pointer whitespace-nowrap">
               ดาวน์โหลด .md
             </button>
-            <button id="btn-print-doc" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
+            <button id="btn-print-doc" type="button" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap">
               พิมพ์เอกสารนี้ (A4)
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- Rendered Document Preview -->
-      <article id="preview-card" class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 sm:p-6 space-y-4">
-        <div class="space-y-2 pb-3 border-b border-[var(--card-border)]">
-          <div id="preview-badges" class="flex flex-wrap gap-1.5"></div>
-          <h2 id="preview-title" class="text-lg sm:text-xl font-semibold leading-snug text-[var(--foreground)]"></h2>
-          <div id="preview-subtitle" class="text-xs text-[var(--muted-foreground)]"></div>
-        </div>
+        <!-- Rendered Document Preview -->
+        <article id="preview-card" class="rounded-2xl bg-[var(--content)] border border-[var(--border)] p-4 sm:p-6 space-y-4">
+          <div class="space-y-2 pb-3 border-b border-[var(--card-border)]">
+            <div id="preview-badges" class="flex flex-wrap gap-1.5"></div>
+            <h2 id="preview-title" class="text-lg sm:text-xl font-semibold leading-snug text-[var(--foreground)]"></h2>
+            <div id="preview-subtitle" class="text-xs text-[var(--muted-foreground)]"></div>
+          </div>
 
-        <div id="preview-sections" class="space-y-3"></div>
+          <div id="preview-sections" class="space-y-3"></div>
 
-        <div class="pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
-          หมายเหตุ: เอกสารฉบับนี้จัดทำขึ้นเพื่อช่วยจัดการโครงสร้างพื้นฐานในระบบ MY53 เท่านั้น ไม่ใช่คำปรึกษากฎหมายเฉพาะรายจากทนายความ
-        </div>
-      </article>
+          <div class="pt-2 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+            หมายเหตุ: เอกสารฉบับนี้จัดทำขึ้นเพื่อช่วยจัดการโครงสร้างพื้นฐานในระบบ MY53 เท่านั้น ไม่ใช่คำปรึกษากฎหมายเฉพาะรายจากทนายความ
+          </div>
+        </article>
 
-      <!-- Raw Text View (Collapsible for quick inspection) -->
-      <details class="no-print rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 text-xs">
-        <summary class="font-semibold cursor-pointer text-[var(--foreground)]">ดูข้อความดิบสำหรับส่งแชต (Plain Text)</summary>
-        <pre id="preview-raw-text" class="mt-3 p-3 rounded-xl bg-[var(--card)] border border-[var(--card-border)] overflow-x-auto whitespace-pre-wrap leading-relaxed text-[var(--foreground)] font-mono text-xs"></pre>
-      </details>
-    </section>
+        <!-- Raw Text View (Collapsible) -->
+        <details class="no-print rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3 text-xs">
+          <summary class="font-semibold cursor-pointer text-[var(--foreground)]">ดูข้อความดิบสำหรับส่งแชต (Plain Text)</summary>
+          <pre id="preview-raw-text" class="mt-3 p-3 rounded-xl bg-[var(--card)] border border-[var(--card-border)] overflow-x-auto whitespace-pre-wrap leading-relaxed text-[var(--foreground)] font-mono text-xs"></pre>
+        </details>
+      </section>
+    </div>
+
+    <div id="toast-stack" class="my53-toast-stack" aria-live="polite"></div>
 
     <footer class="no-print text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-4">
       MY53 · ชุดเอกสารกฎหมายและการปฏิบัติงาน (Track 3) · ข้อมูลที่กรอกถูกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่มีการส่งข้อมูลส่วนตัวออกจากเครื่อง · อัปเดต 2 ม.ค. 2570
     </footer>
-  </div>
+  </main>
 
   <script type="module">
     import {
@@ -614,10 +637,35 @@
       showFeedback(`ดาวน์โหลด ${filename} แล้ว`);
     }
 
+    function showToast(message, options = {}) {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      const el = document.createElement('div');
+      el.className = 'my53-toast';
+      const msgSpan = document.createElement('span');
+      msgSpan.textContent = message;
+      el.appendChild(msgSpan);
+      let timer = null;
+      if (options.actionLabel && typeof options.onAction === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = options.actionLabel;
+        btn.addEventListener('click', () => {
+          if (timer) clearTimeout(timer);
+          el.remove();
+          options.onAction();
+        });
+        el.appendChild(btn);
+      }
+      stack.appendChild(el);
+      timer = setTimeout(() => el.remove(), options.durationMs || 4000);
+    }
+
     let feedbackTimer = null;
     function showFeedback(message) {
       const el = document.getElementById('copy-feedback');
       el.textContent = message;
+      showToast(message);
       if (feedbackTimer) clearTimeout(feedbackTimer);
       feedbackTimer = setTimeout(() => {
         el.textContent = '';
@@ -679,6 +727,7 @@
     bindField('input-buyer-address', 'buyerAddress');
 
     document.getElementById('btn-reset-form').addEventListener('click', () => {
+      const backup = { ...formState };
       formState = { ...DEFAULT_TEMPLATE_INPUTS };
       try {
         localStorage.removeItem(STORAGE_KEY);
@@ -688,7 +737,17 @@
       syncInputsFromState();
       document.getElementById('save-status').textContent = 'รีเซ็ตเป็นค่าเริ่มต้นแล้ว';
       renderAll();
-      showFeedback('รีเซ็ตข้อมูลทั้งหมดแล้ว');
+      showToast('รีเซ็ตข้อมูลทั้งหมดแล้ว', {
+        actionLabel: 'เลิกทำ',
+        durationMs: 5500,
+        onAction: () => {
+          formState = backup;
+          persistState();
+          syncInputsFromState();
+          renderAll();
+          showFeedback('กู้คืนข้อมูลก่อนรีเซ็ตแล้ว');
+        },
+      });
     });
 
     document.getElementById('btn-copy-plain').addEventListener('click', async () => {
@@ -707,9 +766,62 @@
     document.getElementById('btn-print-doc').addEventListener('click', () => window.print());
     document.getElementById('btn-print-hero').addEventListener('click', () => window.print());
 
+    // Apply URL query prefill (e.g. from numerology.html handoff)
+    const params = new URLSearchParams(window.location.search);
+    const docParam = params.get('doc');
+    if (docParam && TEMPLATE_ORDER.includes(docParam)) {
+      activeTemplateId = docParam;
+    }
+    let prefilled = false;
+    const phoneParam = params.get('phone');
+    if (phoneParam) {
+      formState.phoneNumber = phoneParam;
+      prefilled = true;
+    }
+    const carrierParam = params.get('carrier');
+    if (carrierParam) {
+      formState.carrier = carrierParam === 'TrueMove H' ? 'True' : carrierParam;
+      prefilled = true;
+    }
+    const priceParam = params.get('price');
+    if (priceParam && Number.isFinite(Number(priceParam)) && Number(priceParam) >= 0) {
+      formState.priceThb = String(Number(priceParam));
+      prefilled = true;
+    }
+    const expiryParam = params.get('expiry');
+    if (expiryParam) {
+      formState.activationExpiry = expiryParam;
+      prefilled = true;
+    }
+    if (prefilled) {
+      persistState();
+    }
+
     syncInputsFromState();
     renderAll();
+    if (prefilled) {
+      showToast('ดึงข้อมูลรายการจากหน้าเลขศาสตร์แล้ว');
+    }
   </script>
   <script src="./visit.js" defer></script>
+  <script>
+    (function () {
+      var btn = document.getElementById('nav-mobile-toggle');
+      var panel = document.getElementById('nav-links-panel');
+      if (!btn || !panel) return;
+      btn.addEventListener('click', function () {
+        var isHidden = panel.classList.contains('hidden');
+        if (isHidden) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex', 'w-full', 'pt-2.5', 'mt-2', 'border-t', 'border-[var(--card-border)]');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex', 'w-full', 'pt-2.5', 'mt-2', 'border-t', 'border-[var(--card-border)]');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

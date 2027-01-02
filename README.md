@@ -35,7 +35,7 @@ Visual Thai-first guide explaining Thailand's mobile SIM card taxonomy, transfer
 | `shared/legal_templates.js` | Track 3 pure-JS ES module: Individual 40(8) vs Juristic Person input validation, deterministic download filename builder, and renderer for 4 original Thai legal/SOP documents |
 | `functions/api/` | Cloudflare Pages Functions backend (`_middleware.js`, `visit.js`, `/survey/{start,step,complete}`, `/admin/{login,logout,session,logs}`) |
 | `tests/` | Automated verification suite: pure-JS ESM unit tests (`run_unit_tests.mjs`), Gate 2 regression suite (`regression_gate2.mjs`), static syntax/DOM/compliance/SQLite checks (`check_static.py`), and headless Chrome smoke checks (`smoke_browser.py`) |
-| `_headers` | Static security headers for Cloudflare Pages |
+| `_headers`, `favicon.svg`, `robots.txt`, `ui_polish.css` | Cloudflare Pages security headers, SVG favicon, crawler block (`Disallow: /`), and shared cross-OS Thai font (`IBM Plex Sans Thai`) / WCAG AA / toast / tab styles |
 | `docs/questions_playbook_th.md` | Markdown source of truth for all 40 due-diligence questions |
 | `docs/market_operations_and_legal_map_th.md` | Full Thai research base covering real-world market channels and 7 weighted Thai laws |
 | `docs/lawyer_brief_th.md` | Focused 6-question brief prepared for Mia's personal lawyer |

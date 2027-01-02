@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MY53 · ระบบรายงานคำตอบหลังบ้าน (Admin)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./ui_polish.css" />
   <style>
     :root {
       --background: #f8fafc;
@@ -37,7 +42,7 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
-  <div id="root" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8"></div>
+  <main id="root" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
 
   <script>
     let state = {
@@ -389,7 +394,7 @@
               </div>
               <h1 class="text-xl font-semibold">MY53 · เข้าสู่ระบบหลังบ้าน</h1>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                ใช้ Username และ Password ของแอดมินที่ตั้งไว้ใน Cloudflare Pages Secrets (ไม่ต้องล็อกอินบัญชี Cloudflare)
+                เข้าสู่ระบบจัดการข้อมูลและรายงานผลการสำรวจ
               </p>
             </div>
 
@@ -408,7 +413,7 @@
               <div class="space-y-1">
                 <div class="flex items-center justify-between">
                   <label for="login-password" class="block text-xs font-semibold">Password</label>
-                  <button type="button" id="toggle-pw" class="text-[11px] font-medium text-[var(--primary)] cursor-pointer">
+                  <button type="button" id="toggle-pw" class="text-xs font-medium text-[var(--primary)] cursor-pointer">
                     ${state.showPassword ? 'ซ่อน' : 'แสดง'}
                   </button>
                 </div>
@@ -423,7 +428,7 @@
 
             <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
               <a href="./" class="hover:text-[var(--primary)] font-medium">← กลับหน้าหลัก work.miary.uk</a>
-              <span>Cookie 12 ชม. · Lock 5 ครั้ง</span>
+              <span>ระบบจัดการข้อมูลภายใน</span>
             </div>
           </div>
         </div>
@@ -445,13 +450,13 @@
               <div class="space-y-1 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
                   <strong class="text-sm sm:text-base">${esc(s.respondent_name || 'ไม่ระบุชื่อ')}</strong>
-                  <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-[11px] font-medium text-[var(--muted-foreground)]">
+                  <span class="px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--card-border)] text-xs font-medium text-[var(--muted-foreground)]">
                     ชื่อที่กรอกเอง (ยังไม่ยืนยันตัวตน)
                   </span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background:${isDone ? 'var(--success-bg)' : 'var(--warning-bg)'};color:${isDone ? 'var(--success)' : 'var(--warning)'}">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-semibold" style="background:${isDone ? 'var(--success-bg)' : 'var(--warning-bg)'};color:${isDone ? 'var(--success)' : 'var(--warning)'}">
                     ${isDone ? 'ตอบครบ' : 'กำลังตอบ'}
                   </span>
-                  ${s.invite_ref ? `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-[11px] font-semibold">ref: ${esc(s.invite_ref)}</span>` : ''}
+                  ${s.invite_ref ? `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">ref: ${esc(s.invite_ref)}</span>` : ''}
                 </div>
                 <div class="text-xs text-[var(--muted-foreground)] tabular-nums">
                   เริ่ม: ${esc(fmtBkk(s.started_at))} · ล่าสุด: ${esc(fmtBkk(s.last_active_at))} · หมดอายุเก็บข้อมูล: ${esc(fmtBkk(s.expires_at))}
@@ -548,7 +553,7 @@
                               <span class="font-medium">${e.skipped ? 'ข้าม' : esc(e.choice_value || '-')}</span>
                               ${e.note_text ? ` <span class="text-[var(--muted-foreground)]">· ${esc(e.note_text)}</span>` : ''}
                             </td>
-                            <td class="py-2 px-3 font-mono text-[11px] text-[var(--muted-foreground)]">${esc((e.request_id || '').slice(0, 8))}</td>
+                            <td class="py-2 px-3 font-mono text-xs text-[var(--muted-foreground)]">${esc((e.request_id || '').slice(0, 8))}</td>
                           </tr>
                         `).join('') : `<tr><td colspan="4" class="py-4 text-center text-[var(--muted-foreground)]">ไม่มี Step Log</td></tr>`}
                       </tbody>
@@ -791,7 +796,7 @@
                         <td class="py-2 px-3 whitespace-nowrap">${esc(a.actor_type)} ${a.actor_label ? `(${esc(a.actor_label)})` : ''}</td>
                         <td class="py-2 px-3 font-medium">${esc(a.action)}</td>
                         <td class="py-2 px-3 font-semibold" style="color:${a.outcome === 'success' ? 'var(--success)' : 'var(--error)'}">${esc(a.outcome)}</td>
-                        <td class="py-2 px-3 font-mono text-[11px] text-[var(--muted-foreground)]">${esc((a.request_id || '').slice(0, 8))}</td>
+                        <td class="py-2 px-3 font-mono text-xs text-[var(--muted-foreground)]">${esc((a.request_id || '').slice(0, 8))}</td>
                       </tr>
                     `).join('')}
                   </tbody>
