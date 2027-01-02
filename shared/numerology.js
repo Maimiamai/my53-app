@@ -302,6 +302,51 @@ function buildAllPairs() {
 
 export const PAIR_MEANINGS = buildAllPairs();
 
+export const CAREER_PRESETS = Object.freeze({
+  all: {
+    key: 'all',
+    label: 'ภาพรวมทุกด้าน (สมดุล)',
+    goal: 'all',
+    preferredPairs: [],
+    summary: 'เน้นคะแนนสมดุล ปราศจากเลขกาลกิณีและคู่เลขควรเลี่ยง',
+  },
+  trade: {
+    key: 'trade',
+    label: 'ค้าขาย / เซลล์ / ปิดดีลออนไลน์',
+    goal: 'trade',
+    preferredPairs: ['24', '42', '46', '64', '36', '63', '45', '54'],
+    summary: 'เน้นวาจาเจรจา การตอบแชต-ไลฟ์สด และความคล่องตัวด้านการขาย',
+  },
+  business_owner: {
+    key: 'business_owner',
+    label: 'เจ้าของกิจการ / บริหารทีม',
+    goal: 'leadership',
+    preferredPairs: ['15', '51', '56', '65', '59', '95', '78', '87'],
+    summary: 'เน้นการวางระบบ บารมีบริหารทีม และการคุมต้นทุนระยะยาว',
+  },
+  wealth: {
+    key: 'wealth',
+    label: 'การเงิน / ลงทุน / บริหารทุน',
+    goal: 'wealth',
+    preferredPairs: ['16', '61', '28', '82', '56', '65', '66', '69'],
+    summary: 'เน้นความรอบคอบด้านงบประมาณ กระแสเงินสด และการวางแผนทุน',
+  },
+  creator: {
+    key: 'creator',
+    label: 'งานออนไลน์ / ครีเอเตอร์ / บริการ',
+    goal: 'charm',
+    preferredPairs: ['24', '42', '26', '62', '29', '92', '49', '94'],
+    summary: 'เน้นเสน่ห์การสื่อสาร ไอเดียสร้างสรรค์ และการสร้างฐานลูกค้าประจำ',
+  },
+  executive: {
+    key: 'executive',
+    label: 'งานราชการ / ที่ปรึกษา / วิชาการ',
+    goal: 'leadership',
+    preferredPairs: ['14', '41', '15', '51', '19', '91', '55', '59'],
+    summary: 'เน้นความน่าเชื่อถือ งานเอกสารที่เป็นระบบ และวิสัยทัศน์ระยะยาว',
+  },
+});
+
 export function normalizeThaiPhone(input) {
   if (input === null || input === undefined) {
     return {
@@ -587,11 +632,17 @@ export function analyzeThaksaCompatibility(digitsInput, dayKey = 'sunday', scope
 
 export function scorePhoneNumber(
   input,
-  { dayKey = 'sunday', goal = 'all', thaksaScope = 'last7' } = {}
+  { dayKey = 'sunday', goal = 'all', careerPreset = '', thaksaScope = 'last7' } = {}
 ) {
   const norm = normalizeThaiPhone(input);
   const disclaimer =
     'หมายเหตุ: การวิเคราะห์เลขศาสตร์และทักษาเป็นข้อมูลเชิงความเชื่อส่วนบุคคล เพื่อใช้คัดกรองและอธิบายสินค้าอย่างโปร่งใส ไม่ใช่การรับประกันผลลัพธ์ทางการเงินหรือโชคลาภ';
+
+  const presetObj =
+    careerPreset && Object.prototype.hasOwnProperty.call(CAREER_PRESETS, careerPreset)
+      ? CAREER_PRESETS[careerPreset]
+      : null;
+  const effectiveGoal = goal === 'all' && presetObj && presetObj.goal !== 'all' ? presetObj.goal : goal;
 
   if (!norm.ok) {
     return {
@@ -600,6 +651,7 @@ export function scorePhoneNumber(
       formatted: '',
       score: 0,
       tier: 'invalid',
+      careerPreset: presetObj ? presetObj.key : 'all',
       reasons: [],
       warnings: [norm.error],
       disclaimer,
@@ -628,12 +680,22 @@ export function scorePhoneNumber(
     score -= tailAvoidPairs.length * 5;
   }
 
-  if (goal && goal !== 'all') {
-    const goalMatched = goodPairs.filter((p) => p.themes.includes(goal));
+  if (effectiveGoal && effectiveGoal !== 'all') {
+    const goalMatched = goodPairs.filter((p) => p.themes.includes(effectiveGoal));
     if (goalMatched.length > 0) {
       score += goalMatched.length * 3;
       reasons.push(
         `มีคู่เลขตรงเป้าหมาย (${goalMatched.map((p) => p.pair).join(', ')})`
+      );
+    }
+  }
+
+  if (presetObj && presetObj.key !== 'all' && presetObj.preferredPairs.length > 0) {
+    const presetMatched = goodPairs.filter((p) => presetObj.preferredPairs.includes(p.pair));
+    if (presetMatched.length > 0) {
+      score += Math.min(6, presetMatched.length * 2);
+      reasons.push(
+        `เด่นเฉพาะสายงาน (${presetObj.label}): คู่เลข ${presetMatched.map((p) => p.pair).join(', ')}`
       );
     }
   }
@@ -712,6 +774,7 @@ export function scorePhoneNumber(
     formatted: norm.formatted,
     score,
     tier,
+    careerPreset: presetObj ? presetObj.key : 'all',
     reasons,
     warnings,
     disclaimer,
@@ -721,10 +784,77 @@ export function scorePhoneNumber(
   };
 }
 
+export function buildLineCustomerSummary(scoreResult, options = {}) {
+  if (!scoreResult || !scoreResult.ok) return '';
+
+  const {
+    carrier = '',
+    priceThb = '',
+    activationExpiry = '',
+    shopName = 'MY53',
+    careerPresetKey = '',
+  } = options || {};
+
+  const safeCarrier = String(carrier || '').trim();
+  const safeExpiry = String(activationExpiry || '').trim();
+  const safeShop = String(shopName || 'MY53').trim() || 'MY53';
+  const rawPrice = priceThb === '' || priceThb === null || priceThb === undefined ? NaN : Number(priceThb);
+  const hasPrice = Number.isFinite(rawPrice) && rawPrice > 0;
+
+  const headerParts = [`สรุปข้อมูลหมายเลข ${scoreResult.formatted}`];
+  if (safeCarrier) headerParts.push(`(${safeCarrier})`);
+  if (hasPrice) headerParts.push(`ราคา ${rawPrice.toLocaleString('th-TH')} บาท`);
+
+  const lines = [
+    `[${safeShop}] ${headerParts.join(' ')}`,
+  ];
+
+  const effectivePresetKey = careerPresetKey || scoreResult.careerPreset || 'all';
+  if (
+    effectivePresetKey !== 'all' &&
+    Object.prototype.hasOwnProperty.call(CAREER_PRESETS, effectivePresetKey)
+  ) {
+    lines.push(`แนวทางสายงานที่คัดเทียบ: ${CAREER_PRESETS[effectivePresetKey].label}`);
+  }
+
+  lines.push(
+    `คะแนนคัดกรอง: ${scoreResult.score}/100 (เกรด ${scoreResult.tier})`,
+    `ผลรวม 10 หลัก: ${scoreResult.sums.sum10} (ราก ${scoreResult.sums.root10}) - ${scoreResult.sums.sum10Info.title}`,
+    `ผลรวม 7 หลักท้าย: ${scoreResult.sums.sum7} (ราก ${scoreResult.sums.root7}) - ${scoreResult.sums.sum7Info.title}`,
+    `เทียบวันเกิดทักษา (${scoreResult.thaksa.dayLabel}): กาลกิณี (${scoreResult.thaksa.kalakiniDigit}) = ${scoreResult.thaksa.kalakiniCount} ตัว`
+  );
+
+  const uniqueGoodPairs = [];
+  const seenPairs = new Set();
+  for (let i = 0; i < scoreResult.pairs.length; i += 1) {
+    const p = scoreResult.pairs[i];
+    if (p.grade === 'good' && !seenPairs.has(p.pair)) {
+      seenPairs.add(p.pair);
+      uniqueGoodPairs.push(`${p.pair} (${p.title})`);
+    }
+    if (uniqueGoodPairs.length >= 4) break;
+  }
+
+  if (uniqueGoodPairs.length > 0) {
+    lines.push(`คู่เลขเด่นใน 7 หลักท้าย: ${uniqueGoodPairs.join(', ')}`);
+  }
+
+  const expiryText = safeExpiry ? ` · เปิดใช้งานก่อน ${safeExpiry}` : '';
+  lines.push(
+    '',
+    `สถานะซิม: ซิมเปล่าเติมเงินใหม่ที่ยังไม่ลงทะเบียน ลูกค้าเปิดใช้งานด้วยตนเองผ่านแอป myAIS / True App + ThaiD${expiryText} (ร้านไม่ขอรับรูปบัตรประชาชนหรือภาพหน้าตรงทางแชต)`,
+    'การชำระเงิน & Mobile Banking: โอนชำระจากบัญชีที่ชื่อตรงกับผู้ซื้อ และลงทะเบียนซิมด้วยบัตรประชาชนของผู้ใช้งานจริงเพื่อให้ชื่อตรงกับแอปธนาคาร (เช็กหลังเปิดซิมกด *179*เลขบัตร 13 หลัก#)',
+    'หมายเหตุ: ข้อมูลเลขศาสตร์และทักษาเป็นความเชื่อส่วนบุคคลเพื่อประกอบการเลือกหมายเลข ไม่ใช่การรับประกันผลลัพธ์ทางการเงินหรือโชคลาภ'
+  );
+
+  return lines.join('\n');
+}
+
 export function batchFilterNumbers(rawText, options = {}) {
   const {
     dayKey = 'sunday',
     goal = 'all',
+    careerPreset = '',
     thaksaScope = 'last7',
     excludeKalakini = false,
     excludeAvoidPairs = false,
@@ -757,7 +887,7 @@ export function batchFilterNumbers(rawText, options = {}) {
   });
 
   const scoredAll = uniqueDigits.map((digits) =>
-    scorePhoneNumber(digits, { dayKey, goal, thaksaScope })
+    scorePhoneNumber(digits, { dayKey, goal, careerPreset, thaksaScope })
   );
 
   const filtered = scoredAll.filter((item) => {

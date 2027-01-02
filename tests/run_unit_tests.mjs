@@ -6,6 +6,11 @@ import {
   SUPPLIER_SOURCES,
   ONBOARDING_COMPARISON,
   VERIFICATION_FIELD_CHECKLIST,
+  VENDOR_INQUIRY_SCRIPT,
+  INVENTORY_CSV_HEADERS,
+  classifyActivationExpiry,
+  buildInventoryCsv,
+  parseInventoryCsv,
   filterSuppliers,
   estimateSupplierCost,
 } from '../shared/suppliers_data.js';
@@ -14,12 +19,14 @@ import {
   THAKSA_DAYS,
   SUM_MEANINGS,
   PAIR_MEANINGS,
+  CAREER_PRESETS,
   normalizeThaiPhone,
   getThaksaDayFromBirthDate,
   calculatePhoneSums,
   extractLast7Pairs,
   analyzeThaksaCompatibility,
   scorePhoneNumber,
+  buildLineCustomerSummary,
   batchFilterNumbers,
 } from '../shared/numerology.js';
 
@@ -634,6 +641,117 @@ test('Track 3: renderTemplateText renders all 4 templates across both entityMode
   assertIncludes(guide.plainText, 'True', 'Self-activation guide must include True');
   assertIncludes(guide.plainText, 'ThaiD', 'Self-activation guide must include ThaiD');
   assertIncludes(guide.plainText, 'Liveness', 'Self-activation guide must include Liveness Detection');
+  assertIncludes(guide.plainText, '*179*', 'Self-activation guide must include *179* Mobile Banking check');
+  assertIncludes(guide.plainText, 'Whoscall', 'Self-activation guide must include Whoscall guidance');
+  assertIncludes(guide.plainText, 'LINE', 'Self-activation guide must include LINE guidance');
+  assertIncludes(guide.plainText, '1200', 'Self-activation guide must include NBTC 1200 hotline');
+
+  assertIncludes(indivReceipt.plainText, 'เบอร์วน', 'Sales agreement must include recycled number clause');
+  assertIncludes(indivReceipt.plainText, '7 วัน', 'Sales agreement must include 7-day claim clause');
+  assertIncludes(indivReceipt.plainText, 'Mobile Banking', 'Sales agreement must include Mobile Banking match clause');
+});
+
+test('Upgrade Track 1: Checklist 8 items, tax updates, vendor script, expiry classifier & CSV round-trip', () => {
+  assert(VERIFICATION_FIELD_CHECKLIST.length >= 8, 'Checklist should have >= 8 items');
+  const ids = VERIFICATION_FIELD_CHECKLIST.map((x) => x.id);
+  assert(ids.includes('chk_recycled_claim'), 'Checklist missing chk_recycled_claim');
+  assert(ids.includes('chk_cost_bill_rule'), 'Checklist missing chk_cost_bill_rule');
+
+  const onboardingText = JSON.stringify(ONBOARDING_COMPARISON);
+  assertIncludes(onboardingText, 'ภ.ง.ด.94', 'ONBOARDING_COMPARISON must cite half-year tax filing ภ.ง.ด.94');
+  assertIncludes(onboardingText, 'บัญชีพิเศษ', 'ONBOARDING_COMPARISON must cite Special Account platform reporting');
+
+  assert(typeof VENDOR_INQUIRY_SCRIPT === 'string' && VENDOR_INQUIRY_SCRIPT.length > 100, 'VENDOR_INQUIRY_SCRIPT too short');
+  assertNoEmojiOrLeak(VENDOR_INQUIRY_SCRIPT, 'VENDOR_INQUIRY_SCRIPT');
+  assertIncludes(VENDOR_INQUIRY_SCRIPT, '100%', 'Vendor script must ask unregistered 100% guarantee');
+  assertIncludes(VENDOR_INQUIRY_SCRIPT, 'ICCID', 'Vendor script must ask ICCID/Lot invoice');
+  assertIncludes(VENDOR_INQUIRY_SCRIPT, 'เบอร์วน', 'Vendor script must ask recycled number claim');
+
+  assertEqual(classifyActivationExpiry('2027-01-01', '2027-01-02').status, 'expired');
+  assertEqual(classifyActivationExpiry('2027-01-20', '2027-01-02').status, 'critical');
+  assertEqual(classifyActivationExpiry('2027-02-15', '2027-01-02').status, 'warning');
+  assertEqual(classifyActivationExpiry('2027-06-01', '2027-01-02').status, 'safe');
+  assertEqual(classifyActivationExpiry('not-a-date', '2027-01-02').status, 'unknown');
+  assertEqual(classifyActivationExpiry('', '2027-01-02').status, 'unknown');
+
+  assert(INVENTORY_CSV_HEADERS.includes('phone_number'), 'CSV headers missing phone_number');
+  const sampleRows = [
+    {
+      phoneNumber: '089-456-2459',
+      carrier: 'AIS',
+      simIccid: 'LOT-01',
+      ownershipMode: 'consignment',
+      vendorName: 'Vendor "A", MBK',
+      hasCostInvoice: true,
+      costThb: 0,
+      targetPriceThb: 2990,
+      activationExpiry: '2027-01-25',
+      saleStatus: 'in_stock',
+      notes: 'Note with, comma and "quote"',
+    },
+    {
+      phoneNumber: '095-645-5956',
+      carrier: 'TrueMove H',
+      simIccid: 'LOT-02',
+      ownershipMode: 'owned',
+      vendorName: 'Vendor B',
+      hasCostInvoice: false,
+      costThb: 1500,
+      targetPriceThb: 3900,
+      activationExpiry: '2027-08-01',
+      saleStatus: 'reserved',
+      notes: 'Clean blank SIM',
+    },
+  ];
+  const csv = buildInventoryCsv(sampleRows, '2027-01-02');
+  assert(csv.startsWith('\uFEFF'), 'CSV should include UTF-8 BOM for Thai Google Sheets/Excel');
+  const parsed = parseInventoryCsv(csv);
+  assertEqual(parsed.length, 2);
+  assertEqual(parsed[0].phoneNumber, '089-456-2459');
+  assertEqual(parsed[0].ownershipMode, 'consignment');
+  assertEqual(parsed[0].vendorName, 'Vendor "A", MBK');
+  assertEqual(parsed[0].notes, 'Note with, comma and "quote"');
+  assertEqual(parsed[0].hasCostInvoice, true);
+  assertEqual(parsed[1].hasCostInvoice, false);
+  assertEqual(parsed[1].saleStatus, 'reserved');
+});
+
+test('Upgrade Track 2: CAREER_PRESETS and OCPB-verified LINE OA summary card', () => {
+  const expectedKeys = ['all', 'trade', 'business_owner', 'wealth', 'creator', 'executive'];
+  expectedKeys.forEach((k) => {
+    assert(Boolean(CAREER_PRESETS[k]), 'Missing CAREER_PRESETS.' + k);
+    assertNoEmojiOrLeak(CAREER_PRESETS[k].label, 'CAREER_PRESETS.' + k + '.label');
+  });
+
+  const tradeScore = scorePhoneNumber('089-456-2459', {
+    dayKey: 'sunday',
+    careerPreset: 'trade',
+    thaksaScope: 'last7',
+  });
+  assertEqual(tradeScore.ok, true);
+  assertEqual(tradeScore.careerPreset, 'trade');
+  assert(tradeScore.score >= 0 && tradeScore.score <= 100, 'Score out of 0..100 range');
+  assert(
+    tradeScore.reasons.some((r) => r.includes('เด่นเฉพาะสายงาน')),
+    'Trade preset should detect matching preferred pairs'
+  );
+
+  const summary = buildLineCustomerSummary(tradeScore, {
+    carrier: 'AIS',
+    priceThb: 2990,
+    activationExpiry: '31 ธ.ค. 2570',
+    careerPresetKey: 'trade',
+  });
+  assert(summary.length > 100, 'LINE summary too short');
+  assertNoEmojiOrLeak(summary, 'buildLineCustomerSummary');
+  assertIncludes(summary, '*179*', 'LINE summary must include *179* Mobile Banking check');
+  assertIncludes(summary, 'ThaiD', 'LINE summary must include ThaiD self-activation');
+  assertIncludes(summary, '2,990', 'LINE summary must format price');
+
+  const lint = lintAdCopy(summary, 'line_oa');
+  assertEqual(lint.passed, true, 'LINE summary must pass lintAdCopy(line_oa): ' + JSON.stringify(lint.violations));
+  assertEqual(lint.status, 'pass', 'LINE summary must have status=pass (got ' + lint.status + '): ' + JSON.stringify(lint.warnings));
+  assertEqual(lint.violations.length, 0, 'LINE summary must have 0 violations');
 });
 
 logOut('\nSummary: ' + passed + ' passed, ' + failed + ' failed.');

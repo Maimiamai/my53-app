@@ -102,43 +102,36 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
 
   <!-- Unified MY53 Top Navigation + Admin Key Button -->
-  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex items-center gap-2 text-xs">
-    <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
-      <a href="./" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        คู่มือประเภทซิม
-      </a>
-      <a href="./market.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        ตลาดจริง &amp; กฎหมาย
-      </a>
-      <a href="./suppliers.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        แหล่งซิม &amp; ดีลเลอร์
-      </a>
-      <a href="./numerology.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        เลขศาสตร์ &amp; การตลาด
-      </a>
-      <a href="./templates.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">
-        ชุดเอกสารกฎหมาย
-      </a>
-      <a href="./questions.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        ชุดคำถาม 40 ข้อ
-      </a>
-      <a href="./survey.html" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
-        แบบสอบถาม 18 ข้อ
-      </a>
-      <a href="./venn.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        แผนภาพ Venn 3 วง
-      </a>
-      <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        PDF A4 (3 หน้า)
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 text-xs">
+    <div class="flex items-center gap-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-2">
+      <div class="flex flex-wrap items-center gap-y-2 gap-x-2.5 min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-1">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
+          <a href="./" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
+          <a href="./venn.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn 3 วง</a>
+          <a href="./market.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">ตลาด &amp; กฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือขาย</span>
+          <a href="./suppliers.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">แหล่งซิม &amp; สต็อก</a>
+          <a href="./numerology.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์ &amp; LINE</a>
+          <a href="./templates.html" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">เอกสารกฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">ภาคสนาม</span>
+          <a href="./questions.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คำถาม 40 ข้อ</a>
+          <a href="./survey.html" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
+          <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF A4</a>
+      </div>
+      </div>
+      <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+        class="ml-auto shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="15" r="4"/>
+          <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+        </svg>
       </a>
     </div>
-    <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
-      class="ml-auto shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
-      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="8" cy="15" r="4"/>
-        <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
-      </svg>
-    </a>
   </nav>
 
   <div id="main-container" class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">

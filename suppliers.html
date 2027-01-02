@@ -57,43 +57,36 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
 
   <!-- Unified MY53 Top Navigation + Admin Key Button -->
-  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 flex items-center gap-2 text-xs">
-    <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
-      <a href="./" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        คู่มือประเภทซิม
-      </a>
-      <a href="./market.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        ตลาดจริง &amp; กฎหมาย
-      </a>
-      <a href="./suppliers.html" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">
-        แหล่งซิม &amp; ดีลเลอร์
-      </a>
-      <a href="./numerology.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        เลขศาสตร์ &amp; การตลาด
-      </a>
-      <a href="./templates.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        ชุดเอกสารกฎหมาย
-      </a>
-      <a href="./questions.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        ชุดคำถาม 40 ข้อ
-      </a>
-      <a href="./survey.html" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">
-        แบบสอบถาม 18 ข้อ
-      </a>
-      <a href="./venn.html" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        แผนภาพ Venn 3 วง
-      </a>
-      <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
-        PDF A4 (3 หน้า)
+  <nav class="no-print max-w-6xl mx-auto px-4 sm:px-6 pt-5 text-xs">
+    <div class="flex items-center gap-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-2">
+      <div class="flex flex-wrap items-center gap-y-2 gap-x-2.5 min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-1">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">หลัก</span>
+          <a href="./" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คู่มือซิม</a>
+          <a href="./venn.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">Venn 3 วง</a>
+          <a href="./market.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">ตลาด &amp; กฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">เครื่องมือขาย</span>
+          <a href="./suppliers.html" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold whitespace-nowrap">แหล่งซิม &amp; สต็อก</a>
+          <a href="./numerology.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เลขศาสตร์ &amp; LINE</a>
+          <a href="./templates.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">เอกสารกฎหมาย</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-1 lg:border-l lg:border-[var(--card-border)] lg:pl-2.5">
+        <span class="px-1.5 text-[10px] font-semibold tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">ภาคสนาม</span>
+          <a href="./questions.html" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">คำถาม 40 ข้อ</a>
+          <a href="./survey.html" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 transition-opacity whitespace-nowrap">แบบสอบถาม 18 ข้อ</a>
+          <a href="./sim_types_guide_th.pdf" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg text-[var(--foreground)] hover:bg-[var(--content)] font-medium transition-colors whitespace-nowrap">PDF A4</a>
+      </div>
+      </div>
+      <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
+        class="ml-auto shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-[var(--content)] border border-[var(--card-border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="15" r="4"/>
+          <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
+        </svg>
       </a>
     </div>
-    <a href="./admin.html" title="เข้าสู่ระบบหลังบ้าน (Admin)" aria-label="เข้าสู่ระบบหลังบ้าน (Admin)"
-      class="ml-auto shrink-0 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors">
-      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="8" cy="15" r="4"/>
-        <path d="M10.85 12.15L19 4M16 7l3 3M18 5l2 2"/>
-      </svg>
-    </a>
   </nav>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
@@ -125,6 +118,9 @@
           </a>
           <a href="#checklist-section" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
             เช็กลิสต์ตรวจดีลเลอร์
+          </a>
+          <a href="#inventory-section" class="px-3.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] transition-colors whitespace-nowrap">
+            ตารางคุมสต็อก &amp; วันหมดอายุ
           </a>
         </div>
       </div>
@@ -301,11 +297,11 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
           <div class="step-badge">ส่วนที่ 4 · เช็กลิสต์ตรวจดีลเลอร์ก่อนโอนเงิน (บันทึกอัตโนมัติในเบราว์เซอร์)</div>
-          <h2 class="text-lg sm:text-xl font-semibold">6 จุดตรวจสอบภาคสนามก่อนจ่ายเงินซื้อซิมลอตแรก</h2>
+          <h2 class="text-lg sm:text-xl font-semibold">8 จุดตรวจสอบภาคสนามก่อนจ่ายเงินซื้อซิมลอตแรก</h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">ติ๊กตรวจสอบระหว่างคุยกับผู้ขายหรือหน้างาน สถานะจะถูกจำไว้ในอุปกรณ์ของคุณอัตโนมัติ</p>
         </div>
         <div class="no-print flex items-center gap-2.5 shrink-0">
-          <span id="checklist-progress" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-bold tabular-nums">0 / 6 รายการ</span>
+          <span id="checklist-progress" class="px-3 py-1.5 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--card-border)] text-xs font-bold tabular-nums">0 / 8 รายการ</span>
           <button type="button" id="checklist-reset" class="px-3 py-1.5 rounded-xl bg-[var(--content)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer transition-colors">
             รีเซ็ตเช็กลิสต์
           </button>
@@ -313,6 +309,142 @@
       </div>
 
       <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+      <!-- Section 4B: Copyable Vendor Inquiry Script -->
+      <div class="rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5 space-y-3 mt-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <h3 class="text-sm sm:text-base font-semibold">สคริปต์ทักเช็กยี่ปั๊ว/ดีลเลอร์ (คัดลอกส่ง LINE ได้เลย)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">ใช้ส่งสอบถามผู้ขายจริงอย่างน้อย 3 เจ้า เพื่อเทียบเงื่อนไขฝากขาย บิลต้นทุน และเคลมเบอร์วนก่อนลงเงิน</p>
+          </div>
+          <div class="no-print flex items-center gap-2 shrink-0">
+            <span id="vendor-script-status" class="text-xs font-semibold text-[var(--success)]"></span>
+            <button type="button" id="vendor-script-copy-btn" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 cursor-pointer whitespace-nowrap">
+              คัดลอกสคริปต์
+            </button>
+          </div>
+        </div>
+        <textarea id="vendor-script-text" readonly rows="8"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs sm:text-sm leading-relaxed focus:outline-none"></textarea>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SIM Inventory & Activation Expiry Tracker -->
+    <section id="inventory-section" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="step-badge">ส่วนที่ 5 · ตารางคุมสต็อก &amp; แจ้งเตือนซิมหมดอายุ</div>
+          <h2 class="text-lg sm:text-xl font-semibold">บันทึกสต็อกซิมเปล่า/ฝากขาย เตือนวันหมดอายุหน้าซอง (CSV นำเข้า Google Sheets ได้)</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">ข้อมูลบันทึกไว้ในเบราว์เซอร์เครื่องนี้ (LocalStorage) สามารถส่งออกเป็นไฟล์ <code>.csv</code> เพื่อเปิดบน Google Sheets หรือนำเข้ากลับได้ทันที</p>
+        </div>
+        <div class="no-print flex flex-wrap items-center gap-2 shrink-0 text-xs">
+          <button type="button" id="inv-sample-btn" class="px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--border)] font-semibold hover:border-[var(--primary)] cursor-pointer whitespace-nowrap">
+            ใส่ตัวอย่าง 3 รายการ
+          </button>
+          <button type="button" id="inv-export-csv-btn" class="px-3 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer whitespace-nowrap">
+            ดาวน์โหลด CSV (Google Sheets)
+          </button>
+          <label for="inv-import-csv-input" class="px-3 py-2 rounded-xl bg-[var(--secondary)] border border-[var(--primary)] text-[var(--secondary-foreground)] font-semibold hover:opacity-90 cursor-pointer whitespace-nowrap">
+            นำเข้า CSV
+          </label>
+          <input id="inv-import-csv-input" type="file" accept=".csv,text/csv" class="hidden" />
+          <button type="button" id="inv-clear-btn" class="px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[var(--error)] font-semibold hover:border-[var(--error)] cursor-pointer whitespace-nowrap">
+            ล้างตาราง
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Bar -->
+      <div id="inv-kpi-bar" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs"></div>
+
+      <!-- Add Form -->
+      <form id="inv-form" class="no-print rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div>
+          <label for="inv-phone" class="block font-semibold mb-1">เลขหมายโทรศัพท์ *</label>
+          <input id="inv-phone" type="text" required placeholder="089-456-2459" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums" />
+        </div>
+        <div>
+          <label for="inv-carrier" class="block font-semibold mb-1">เครือข่าย</label>
+          <select id="inv-carrier" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <option value="AIS">AIS</option>
+            <option value="TrueMove H">TrueMove H</option>
+            <option value="dtac">dtac</option>
+            <option value="my by NT">my by NT</option>
+          </select>
+        </div>
+        <div>
+          <label for="inv-iccid" class="block font-semibold mb-1">เลขซอง / ICCID / Lot</label>
+          <input id="inv-iccid" type="text" placeholder="เช่น LOT-69-01" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+        </div>
+        <div>
+          <label for="inv-ownership" class="block font-semibold mb-1">รูปแบบถือครอง</label>
+          <select id="inv-ownership" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <option value="consignment">ฝากขาย (0 บาท)</option>
+            <option value="owned">ซื้อขาด (สต็อกเอง)</option>
+          </select>
+        </div>
+        <div>
+          <label for="inv-vendor" class="block font-semibold mb-1">ชื่อยี่ปั๊ว / ดีลเลอร์</label>
+          <input id="inv-vendor" type="text" placeholder="เช่น ร้าน MBK A" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+        </div>
+        <div>
+          <label for="inv-invoice" class="block font-semibold mb-1">หลักฐานบิลต้นทุน</label>
+          <select id="inv-invoice" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <option value="yes">มีบิลต้นทุน (หักตามจริงได้)</option>
+            <option value="no">ไม่มีบิล (ระวังกับดัก 60%)</option>
+          </select>
+        </div>
+        <div>
+          <label for="inv-cost" class="block font-semibold mb-1">ทุนซื้อ (บาท)</label>
+          <input id="inv-cost" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums" />
+        </div>
+        <div>
+          <label for="inv-price" class="block font-semibold mb-1">ราคาตั้งขาย (บาท)</label>
+          <input id="inv-price" type="number" min="0" step="1" value="1990" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums" />
+        </div>
+        <div>
+          <label for="inv-expiry" class="block font-semibold mb-1">วันหมดอายุเปิดซิมหน้าซอง</label>
+          <input id="inv-expiry" type="date" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+        </div>
+        <div>
+          <label for="inv-status" class="block font-semibold mb-1">สถานะการขาย</label>
+          <select id="inv-status" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <option value="in_stock">พร้อมขาย</option>
+            <option value="reserved">ติดจอง</option>
+            <option value="sold">ขายแล้ว</option>
+          </select>
+        </div>
+        <div>
+          <label for="inv-notes" class="block font-semibold mb-1">หมายเหตุ</label>
+          <input id="inv-notes" type="text" placeholder="เช่น ซิมใหม่ 100%, เคลม 7 วัน" class="w-full px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+        </div>
+        <div class="flex items-end">
+          <button id="inv-add-btn" type="submit" class="w-full px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold hover:opacity-90 cursor-pointer">
+            เพิ่มเข้ารายการสต็อก
+          </button>
+        </div>
+      </form>
+
+      <div id="inv-feedback" aria-live="polite" class="text-xs font-medium text-[var(--muted-foreground)]"></div>
+
+      <!-- Inventory Table -->
+      <div class="overflow-x-auto rounded-xl border border-[var(--card-border)]">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--card-border)]">
+            <tr>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">เลขหมาย / เครือข่าย</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">รูปแบบ / ผู้ขาย</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">บิลต้นทุน</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">ทุน / ตั้งขาย / ส่วนต่าง</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">วันหมดอายุซอง</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold whitespace-nowrap">สถานะ</th>
+              <th scope="col" class="py-2.5 px-3 font-semibold">หมายเหตุ</th>
+              <th scope="col" class="no-print py-2.5 px-3 font-semibold whitespace-nowrap">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="inv-table-body" class="divide-y divide-[var(--card-border)] bg-[var(--card)]"></tbody>
+        </table>
+      </div>
     </section>
 
     <footer class="text-xs text-[var(--muted-foreground)] leading-relaxed px-1 pb-4">
@@ -326,11 +458,16 @@
       SUPPLIER_SOURCES,
       ONBOARDING_COMPARISON,
       VERIFICATION_FIELD_CHECKLIST,
+      VENDOR_INQUIRY_SCRIPT,
+      classifyActivationExpiry,
+      buildInventoryCsv,
+      parseInventoryCsv,
       filterSuppliers,
       estimateSupplierCost,
     } from './shared/suppliers_data.js';
 
     const CHECKLIST_STORAGE_KEY = 'my53_supplier_checklist_v1';
+    const INVENTORY_STORAGE_KEY = 'my53_sim_inventory_v1';
 
     const state = {
       tier: 'all',
@@ -815,6 +952,309 @@
       renderChecklist();
     });
 
+    // Section 4B: Vendor Inquiry Script
+    const vendorScriptText = document.getElementById('vendor-script-text');
+    const vendorScriptCopyBtn = document.getElementById('vendor-script-copy-btn');
+    const vendorScriptStatus = document.getElementById('vendor-script-status');
+    vendorScriptText.value = VENDOR_INQUIRY_SCRIPT;
+    vendorScriptCopyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(VENDOR_INQUIRY_SCRIPT);
+        vendorScriptStatus.textContent = '[คัดลอกแล้ว]';
+      } catch {
+        vendorScriptText.select();
+        vendorScriptStatus.textContent = 'กด Cmd/Ctrl+C เพื่อคัดลอก';
+      }
+      setTimeout(() => { vendorScriptStatus.textContent = ''; }, 2000);
+    });
+
+    // Section 5: SIM Inventory & Activation Expiry Tracker
+    function loadInventory() {
+      try {
+        const raw = localStorage.getItem(INVENTORY_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveInventory(rows) {
+      try {
+        localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(rows));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function formatIsoOffset(daysFromToday) {
+      const dt = new Date();
+      dt.setUTCDate(dt.getUTCDate() + daysFromToday);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    let inventoryRows = loadInventory();
+    const invFeedbackEl = document.getElementById('inv-feedback');
+
+    function setInvFeedback(msg) {
+      invFeedbackEl.textContent = msg;
+    }
+
+    const EXPIRY_STYLE = {
+      expired: 'border-[var(--error)] text-[var(--error)] bg-[var(--content)]',
+      critical: 'border-[var(--error)] text-[var(--error)] bg-[var(--content)]',
+      warning: 'border-[var(--warning)] text-[var(--warning)] bg-[var(--content)]',
+      safe: 'border-[var(--success)] text-[var(--success)] bg-[var(--content)]',
+      unknown: 'border-[var(--border)] text-[var(--muted-foreground)] bg-[var(--content)]',
+    };
+
+    const STATUS_LABEL = {
+      in_stock: 'พร้อมขาย',
+      reserved: 'ติดจอง',
+      sold: 'ขายแล้ว',
+    };
+
+    function renderInventory() {
+      const kpiEl = document.getElementById('inv-kpi-bar');
+      const tbody = document.getElementById('inv-table-body');
+
+      let totalConsign = 0;
+      let totalOwned = 0;
+      let urgentCount = 0;
+      let warningCount = 0;
+      let tiedCapital = 0;
+
+      const enriched = inventoryRows.map((row, idx) => {
+        const exp = classifyActivationExpiry(row.activationExpiry);
+        if (row.ownershipMode === 'consignment') totalConsign += 1;
+        else totalOwned += 1;
+        if (row.saleStatus !== 'sold') {
+          if (exp.status === 'expired' || exp.status === 'critical') urgentCount += 1;
+          else if (exp.status === 'warning') warningCount += 1;
+          if (row.ownershipMode !== 'consignment') tiedCapital += Number(row.costThb) || 0;
+        }
+        return { row, idx, exp };
+      });
+
+      kpiEl.innerHTML = `
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="text-[var(--muted-foreground)]">ซิมทั้งหมดในตาราง</div>
+          <div class="text-lg font-bold tabular-nums">${inventoryRows.length} ซิม</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="text-[var(--muted-foreground)]">ฝากขาย / ซื้อขาด</div>
+          <div class="text-lg font-bold tabular-nums">${totalConsign} / ${totalOwned}</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--error)] p-3">
+          <div class="text-[var(--muted-foreground)]">เร่งระบาย (&lt;=30 วัน)</div>
+          <div class="text-lg font-bold tabular-nums text-[var(--error)]">${urgentCount} ซิม</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--warning)] p-3">
+          <div class="text-[var(--muted-foreground)]">เฝ้าระวัง (31-60 วัน)</div>
+          <div class="text-lg font-bold tabular-nums text-[var(--warning)]">${warningCount} ซิม</div>
+        </div>
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] p-3">
+          <div class="text-[var(--muted-foreground)]">ทุนจมคงคลัง</div>
+          <div class="text-lg font-bold tabular-nums">${tiedCapital.toLocaleString('th-TH')} ฿</div>
+        </div>
+      `;
+
+      if (!enriched.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-6 px-4 text-center text-xs text-[var(--muted-foreground)]">
+              ยังไม่มีรายการสต็อก ลองกด "ใส่ตัวอย่าง 3 รายการ" หรือกรอกแบบฟอร์มด้านบนเพื่อเริ่มคุมวันหมดอายุซิม
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = enriched.map(({ row, idx, exp }) => {
+        const margin = (Number(row.targetPriceThb) || 0) - (Number(row.costThb) || 0);
+        const daysText = exp.daysLeft !== null ? ` (${exp.daysLeft >= 0 ? `เหลือ ${exp.daysLeft} วัน` : `เกิน ${Math.abs(exp.daysLeft)} วัน`})` : '';
+        return `
+          <tr class="hover:bg-[var(--content)] transition-colors">
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <div class="font-semibold tabular-nums">${escapeHtml(row.phoneNumber)}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(row.carrier)}${row.simIccid ? ` · ${escapeHtml(row.simIccid)}` : ''}</div>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <div class="font-semibold">${row.ownershipMode === 'consignment' ? 'ฝากขาย 0฿' : 'ซื้อขาด'}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${escapeHtml(row.vendorName || '-')}</div>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold ${row.hasCostInvoice ? 'border-[var(--success)] text-[var(--success)]' : 'border-[var(--warning)] text-[var(--warning)]'}">
+                ${row.hasCostInvoice ? 'มีบิลต้นทุน' : 'ไม่มีบิล'}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap tabular-nums">
+              <div>ทุน ${Number(row.costThb || 0).toLocaleString('th-TH')} / ขาย ${Number(row.targetPriceThb || 0).toLocaleString('th-TH')}</div>
+              <div class="text-[11px] font-semibold ${margin >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">ส่วนต่าง ${margin.toLocaleString('th-TH')} ฿</div>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <div class="tabular-nums font-medium">${escapeHtml(row.activationExpiry || '-')}</div>
+              <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full border text-[11px] font-semibold ${EXPIRY_STYLE[exp.status] || EXPIRY_STYLE.unknown}">
+                ${escapeHtml(exp.label)}${escapeHtml(daysText)}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <select data-inv-status-idx="${idx}" aria-label="เปลี่ยนสถานะซิม" class="px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium">
+                <option value="in_stock" ${row.saleStatus === 'in_stock' ? 'selected' : ''}>${STATUS_LABEL.in_stock}</option>
+                <option value="reserved" ${row.saleStatus === 'reserved' ? 'selected' : ''}>${STATUS_LABEL.reserved}</option>
+                <option value="sold" ${row.saleStatus === 'sold' ? 'selected' : ''}>${STATUS_LABEL.sold}</option>
+              </select>
+            </td>
+            <td class="py-2.5 px-3 min-w-[140px] text-[var(--muted-foreground)]">${escapeHtml(row.notes || '-')}</td>
+            <td class="no-print py-2.5 px-3 whitespace-nowrap">
+              <button type="button" data-inv-del-idx="${idx}" class="px-2 py-1 rounded-lg border border-[var(--border)] text-[var(--error)] hover:border-[var(--error)] cursor-pointer">
+                ลบ
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.querySelectorAll('[data-inv-status-idx]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const i = Number(sel.getAttribute('data-inv-status-idx'));
+          if (inventoryRows[i]) {
+            inventoryRows[i].saleStatus = sel.value;
+            saveInventory(inventoryRows);
+            renderInventory();
+          }
+        });
+      });
+
+      tbody.querySelectorAll('[data-inv-del-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.getAttribute('data-inv-del-idx'));
+          inventoryRows.splice(i, 1);
+          saveInventory(inventoryRows);
+          renderInventory();
+          setInvFeedback('ลบรายการเรียบร้อย');
+        });
+      });
+    }
+
+    document.getElementById('inv-form').addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const phone = document.getElementById('inv-phone').value.trim();
+      if (!phone) return;
+      const newRow = {
+        phoneNumber: phone,
+        carrier: document.getElementById('inv-carrier').value,
+        simIccid: document.getElementById('inv-iccid').value.trim(),
+        ownershipMode: document.getElementById('inv-ownership').value,
+        vendorName: document.getElementById('inv-vendor').value.trim(),
+        hasCostInvoice: document.getElementById('inv-invoice').value === 'yes',
+        costThb: Math.max(0, Number(document.getElementById('inv-cost').value) || 0),
+        targetPriceThb: Math.max(0, Number(document.getElementById('inv-price').value) || 0),
+        activationExpiry: document.getElementById('inv-expiry').value,
+        saleStatus: document.getElementById('inv-status').value,
+        notes: document.getElementById('inv-notes').value.trim(),
+      };
+      inventoryRows.unshift(newRow);
+      saveInventory(inventoryRows);
+      renderInventory();
+      document.getElementById('inv-phone').value = '';
+      document.getElementById('inv-iccid').value = '';
+      document.getElementById('inv-notes').value = '';
+      setInvFeedback(`เพิ่มเบอร์ ${phone} ลงตารางสต็อกแล้ว`);
+    });
+
+    document.getElementById('inv-sample-btn').addEventListener('click', () => {
+      inventoryRows = [
+        {
+          phoneNumber: '089-456-2459',
+          carrier: 'AIS',
+          simIccid: 'SAMPLE-LOT-01',
+          ownershipMode: 'consignment',
+          vendorName: 'ตัวอย่างยี่ปั๊ว MBK',
+          hasCostInvoice: true,
+          costThb: 0,
+          targetPriceThb: 2990,
+          activationExpiry: formatIsoOffset(20),
+          saleStatus: 'in_stock',
+          notes: 'ฝากขาย 0 บาท เคลมเบอร์วน 7 วัน',
+        },
+        {
+          phoneNumber: '095-645-5956',
+          carrier: 'TrueMove H',
+          simIccid: 'SAMPLE-LOT-02',
+          ownershipMode: 'owned',
+          vendorName: 'ตัวอย่างดีลเลอร์ฟอร์จูน',
+          hasCostInvoice: true,
+          costThb: 1200,
+          targetPriceThb: 3900,
+          activationExpiry: formatIsoOffset(50),
+          saleStatus: 'reserved',
+          notes: 'ลูกค้าจองรอโอนชื่อตรง',
+        },
+        {
+          phoneNumber: '064-249-5642',
+          carrier: 'dtac',
+          simIccid: 'SAMPLE-LOT-03',
+          ownershipMode: 'owned',
+          vendorName: 'ตัวอย่างซิมเปล่าลอตเล็ก',
+          hasCostInvoice: false,
+          costThb: 55,
+          targetPriceThb: 1490,
+          activationExpiry: formatIsoOffset(180),
+          saleStatus: 'in_stock',
+          notes: 'ต้นทุนต่ำ คุ้มหักเหมา 60%',
+        },
+      ];
+      saveInventory(inventoryRows);
+      renderInventory();
+      setInvFeedback('ใส่ข้อมูลตัวอย่าง 3 รายการแล้ว (แดง/เหลือง/เขียว)');
+    });
+
+    document.getElementById('inv-export-csv-btn').addEventListener('click', () => {
+      const csv = buildInventoryCsv(inventoryRows);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `my53_sim_inventory_${formatIsoOffset(0)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setInvFeedback('ดาวน์โหลดไฟล์ CSV พร้อมเปิดใน Google Sheets แล้ว');
+    });
+
+    document.getElementById('inv-import-csv-input').addEventListener('change', async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const imported = parseInventoryCsv(text);
+        if (!imported.length) {
+          setInvFeedback('ไม่พบแถวข้อมูลที่ถูกต้องในไฟล์ CSV');
+          return;
+        }
+        inventoryRows = imported;
+        saveInventory(inventoryRows);
+        renderInventory();
+        setInvFeedback(`นำเข้าข้อมูลจาก CSV สำเร็จ ${imported.length} รายการ`);
+      } catch {
+        setInvFeedback('อ่านไฟล์ CSV ไม่สำเร็จ');
+      } finally {
+        ev.target.value = '';
+      }
+    });
+
+    document.getElementById('inv-clear-btn').addEventListener('click', () => {
+      if (!inventoryRows.length) return;
+      if (!window.confirm(`ยืนยันล้างรายการสต็อกทั้งหมด ${inventoryRows.length} รายการ?`)) return;
+      inventoryRows = [];
+      saveInventory(inventoryRows);
+      renderInventory();
+      setInvFeedback('ล้างรายการสต็อกเรียบร้อย');
+    });
+
     // Initial Render
     renderTierOverview();
     renderTierFilters();
@@ -822,6 +1262,7 @@
     renderSimulator();
     renderOnboardingMatrix();
     renderChecklist();
+    renderInventory();
   </script>
   <script src="./visit.js" defer></script>
 </body>

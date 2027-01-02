@@ -165,16 +165,17 @@ def verify_rendered_page(base_url, page):
     elif page == "suppliers.html":
         assert_contains_all(
             visible,
-            ["AIS Partner", "True Smart Merchant", "MBK", "บุคคลธรรมดา", "นิติบุคคล"],
+            ["AIS Partner", "True Smart Merchant", "MBK", "บุคคลธรรมดา", "นิติบุคคล", "สคริปต์ทักเช็กยี่ปั๊ว", "ตารางคุมสต็อก"],
             page,
         )
         assert_contains_any(visible, ["กสทช.", "NBTC"], page, "NBTC channel")
         assert_contains_any(visible, ["ต้นทุน", "MOQ"], page, "cost simulator / MOQ")
+        assert_contains_any(visible, ["Google Sheets", ".csv"], page, "CSV export for Google Sheets")
 
     elif page == "numerology.html":
         assert_contains_all(
             visible,
-            ["ทักษา", "กาลกิณี", "LINE OA", "มาตรา 22"],
+            ["ทักษา", "กาลกิณี", "LINE OA", "มาตรา 22", "คัดลอกส่ง LINE OA", "เจ้าของกิจการ"],
             page,
         )
         assert_contains_any(visible, ["ผลรวม 10", "10 หลัก"], page, "10-digit sum output")

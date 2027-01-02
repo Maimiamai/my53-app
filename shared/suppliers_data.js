@@ -614,8 +614,8 @@ export const ONBOARDING_COMPARISON = [
   },
   {
     dimension: '3. ภาษีเงินได้ & ค่าใช้จ่าย',
-    individual: 'ขายซิม/เบอร์ถือเป็นการขายสินค้า ม.40(8) หักเหมา 60% หรือตามจริง (ระวัง: นายหน้าล้วนถูกจัดเป็น ม.40(2))',
-    juristic: 'เสียภาษีเงินได้นิติบุคคล (CIT) จากกำไรสุทธิ (มีสิทธิอัตรา SME) ต้องมีใบกำกับ/บิลต้นทุนครบชุด',
+    individual: 'ขายซิม/เบอร์ถือเป็นการขายสินค้า ม.40(8) ต้องยื่นครึ่งปี ภ.ง.ด.94 (ก.ค.–ก.ย.) และประจำปี ภ.ง.ด.90 (ม.ค.–มี.ค.) · กับดักสำคัญ: ซิมทุนต่ำกำไรสูงคุ้มที่จะหักเหมา 60% แต่เบอร์คัดเกรดแพง (ทุน >60%) ต้องมีบิลต้นทุนจากยี่ปั๊วจึงจะหักตามจริงได้ (นายหน้าล้วนถูกจัดเป็น ม.40(2))',
+    juristic: 'เสียภาษีเงินได้นิติบุคคล (CIT) จากกำไรสุทธิ (มีสิทธิอัตรา SME) ต้องมีใบกำกับ/บิลต้นทุนครบชุดและยื่น ภ.ง.ด.51 ครึ่งปี + ภ.ง.ด.50 ประจำปี',
   },
   {
     dimension: '4. ภาษีมูลค่าเพิ่ม (VAT 7%)',
@@ -628,9 +628,9 @@ export const ONBOARDING_COMPARISON = [
     juristic: 'แยกเอกสารขายสินค้า (WHT 0%) ออกจากใบแจ้งหนี้ค่าบริการ/ค่านายหน้า (WHT 3% เมื่อจ่ายให้นิติบุคคลหรือผู้รับจ้าง)',
   },
   {
-    dimension: '6. กฎหมาย e-Payment (สรรพากร)',
-    individual: 'รับโอนเข้าบัญชีเกิน 3,000 ครั้ง/ปี หรือตั้งแต่ 400 ครั้งและยอดรวม >= 2 ล้านบาท/ปี ธนาคารรายงานกรมสรรพากรอัตโนมัติ',
-    juristic: 'ใช้เกณฑ์รายงาน e-Payment เดียวกัน จึงต้องแยกบัญชีธนาคารร้านค้าออกจากบัญชีส่วนตัวและบริษัทอื่นชัดเจน',
+    dimension: '6. กฎหมาย e-Payment & บัญชีพิเศษแพลตฟอร์ม',
+    individual: 'แพลตฟอร์มรายได้ >1,000 ลบ./ปี (Shopee, Lazada, TikTok Shop) ส่งรายงาน "บัญชีพิเศษ" ตรงให้กรมสรรพากรเพื่อ Data Matching แม้ยอดโอนยังไม่ถึงเกณฑ์ e-Payment ธนาคาร (3,000 ครั้ง/ปี หรือ >= 400 ครั้งและ >= 2 ล้านบาท/ปี)',
+    juristic: 'ใช้เกณฑ์บัญชีพิเศษแพลตฟอร์มและ e-Payment เดียวกัน จึงต้องแยกบัญชีธนาคารร้านค้าออกจากบัญชีส่วนตัวและบริษัทอื่นชัดเจน',
   },
   {
     dimension: '7. การแยกความรับผิด (Liability Firewall)',
@@ -682,7 +682,226 @@ export const VERIFICATION_FIELD_CHECKLIST = [
     detail: 'ช่วยคุมหลักฐาน e-Payment และลดผลกระทบหากเกิดเหตุตรวจสอบบัญชีบุคคลที่สาม (AOC 1441)',
     critical: true,
   },
+  {
+    id: 'chk_recycled_claim',
+    category: 'เคลม/เบอร์วน',
+    title: 'ยืนยันเงื่อนไขเคลม/เปลี่ยนซิมภายใน 7 วันกรณีซิมชำรุดหรือเบอร์วน',
+    detail: 'สอบถามผู้ขายให้ชัดว่าหากซิมเปิดไม่ติดหรือพบปัญหาเบอร์วน (ติด LINE เก่า, Whoscall หรือสายทวงหนี้) สามารถเปลี่ยนซิมใหม่ระดับใกล้เคียงได้หรือไม่',
+    critical: true,
+  },
+  {
+    id: 'chk_cost_bill_rule',
+    category: 'ภาษี/หักตามจริง',
+    title: 'ตรวจความพร้อมบิลต้นทุนสำหรับเบอร์ราคาสูง (กรณีต้นทุน >60%)',
+    detail: 'เบอร์คัดเกรดแพงที่ต้นทุนเกิน 60% ของราคาขายต้องมีบิลต้นทุนจากยี่ปั๊วจึงจะหักค่าใช้จ่ายตามจริง ม.40(8)/นิติบุคคล ได้ (ไม่ติดกับดักหักเหมา 60%)',
+    critical: true,
+  },
 ];
+
+export const VENDOR_INQUIRY_SCRIPT = [
+  'สวัสดีครับ/ค่ะ สนใจสอบถามเงื่อนไขรับซิมเปล่าเติมเงิน (ยังไม่ลงทะเบียน) เพื่อนำมาจำหน่ายต่อครับ/ค่ะ ขอสอบถาม 6 ข้อสั้น ๆ ดังนี้:',
+  '1) ซิมชุดนี้ยืนยันเป็นลายลักษณ์อักษรได้ไหมว่ายังไม่เคยลงทะเบียนชื่อใครมาก่อน 100%?',
+  '2) วันหมดอายุเปิดใช้งานหน้าซอง (Activation Expiry) เหลือกี่เดือน (ต้องการอย่างน้อย 6-12 เดือน)?',
+  '3) มีขั้นต่ำสั่งซื้อ (MOQ) และราคาส่งกี่ซิม หรือมีเงื่อนไขฝากขาย/ตัดสต็อก (Consignment / Dropship) ทดลองตลาดไหม?',
+  '4) ทางร้านออกใบเสร็จรับเงินหรือใบกำกับภาษีที่ระบุเลข ICCID / Lot และรายการซิมเพื่อใช้เป็นหลักฐานต้นทุนทางภาษี (ม.40(8) / นิติบุคคล) ได้หรือไม่?',
+  '5) หากพบซิมชำรุดเปิดไม่ติด หรือพบปัญหาเบอร์วน (LINE เก่า/Whoscall/สายทวงหนี้) ภายใน 7 วัน มีเงื่อนไขเคลมหรือเปลี่ยนซิมระดับใกล้เคียงอย่างไร?',
+  '6) บัญชีธนาคารสำหรับรับโอนเงินเป็นชื่อตรงกับร้านค้า/นิติบุคคลผู้ขายหรือไม่ครับ/ค่ะ?',
+  'ขอบคุณครับ/ค่ะ รบกวนแจ้งรายการและเงื่อนไขเบื้องต้นเพื่อให้ทางเราพิจารณาได้เลย',
+].join('\n');
+
+export const INVENTORY_CSV_HEADERS = [
+  'phone_number',
+  'carrier',
+  'sim_iccid',
+  'ownership_mode',
+  'vendor_name',
+  'has_cost_invoice',
+  'cost_thb',
+  'target_price_thb',
+  'activation_expiry',
+  'expiry_status',
+  'sale_status',
+  'notes',
+];
+
+function parseIsoDateUtcMs(dateStr) {
+  const s = String(dateStr || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const parts = s.split('-').map(Number);
+  const [y, m, d] = parts;
+  if (m < 1 || m > 12 || d < 1 || d > 31) return null;
+  const ms = Date.UTC(y, m - 1, d);
+  const check = new Date(ms);
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) {
+    return null;
+  }
+  return ms;
+}
+
+export function classifyActivationExpiry(expiryDateStr, referenceDateStr = null) {
+  const expiryMs = parseIsoDateUtcMs(expiryDateStr);
+  if (expiryMs === null) {
+    return {
+      ok: false,
+      status: 'unknown',
+      daysLeft: null,
+      label: 'ยังไม่ระบุวันหมดอายุ',
+    };
+  }
+
+  let refMs = null;
+  if (referenceDateStr !== null && referenceDateStr !== undefined && String(referenceDateStr).trim() !== '') {
+    refMs = parseIsoDateUtcMs(referenceDateStr);
+  }
+  if (refMs === null) {
+    const now = new Date();
+    refMs = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  }
+
+  const daysLeft = Math.round((expiryMs - refMs) / 86400000);
+  if (daysLeft < 0) {
+    return { ok: true, status: 'expired', daysLeft, label: 'หมดอายุแล้ว' };
+  }
+  if (daysLeft <= 30) {
+    return { ok: true, status: 'critical', daysLeft, label: 'เร่งระบาย (<=30 วัน)' };
+  }
+  if (daysLeft <= 60) {
+    return { ok: true, status: 'warning', daysLeft, label: 'ใกล้หมดอายุ (31-60 วัน)' };
+  }
+  return { ok: true, status: 'safe', daysLeft, label: 'ปกติ (>60 วัน)' };
+}
+
+function escapeCsvCell(rawValue) {
+  let str = String(rawValue === null || rawValue === undefined ? '' : rawValue);
+  if (str.startsWith('=') || str.startsWith('@')) {
+    str = `'${str}`;
+  }
+  if (/[",\r\n]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+export function buildInventoryCsv(rows = [], referenceDateStr = null) {
+  const safeRows = Array.isArray(rows) ? rows : [];
+  const lines = [INVENTORY_CSV_HEADERS.join(',')];
+
+  for (let i = 0; i < safeRows.length; i += 1) {
+    const r = safeRows[i] || {};
+    const exp = classifyActivationExpiry(r.activationExpiry, referenceDateStr);
+    const values = [
+      r.phoneNumber || '',
+      r.carrier || '',
+      r.simIccid || '',
+      r.ownershipMode === 'consignment' ? 'consignment' : 'owned',
+      r.vendorName || '',
+      r.hasCostInvoice ? 'yes' : 'no',
+      Number.isFinite(Number(r.costThb)) ? String(Number(r.costThb)) : '0',
+      Number.isFinite(Number(r.targetPriceThb)) ? String(Number(r.targetPriceThb)) : '0',
+      r.activationExpiry || '',
+      exp.status,
+      r.saleStatus || 'in_stock',
+      r.notes || '',
+    ];
+    lines.push(values.map(escapeCsvCell).join(','));
+  }
+
+  return `\uFEFF${lines.join('\r\n')}`;
+}
+
+function splitCsvLines(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field);
+      field = '';
+    } else if (ch === '\r') {
+      if (text[i + 1] === '\n') i += 1;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else if (ch === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  if (field !== '' || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+export function parseInventoryCsv(csvText) {
+  const cleaned = String(csvText || '').replace(/^\uFEFF/, '');
+  const matrix = splitCsvLines(cleaned).filter((cols) => cols.some((c) => c.trim() !== ''));
+  if (matrix.length < 2) return [];
+
+  const headerIndex = {};
+  matrix[0].forEach((h, idx) => {
+    headerIndex[String(h || '').trim().toLowerCase()] = idx;
+  });
+
+  const getCell = (cols, name) => {
+    const idx = headerIndex[name];
+    if (idx === undefined || idx >= cols.length) return '';
+    return String(cols[idx] || '').trim();
+  };
+
+  const results = [];
+  for (let r = 1; r < matrix.length; r += 1) {
+    const cols = matrix[r];
+    const phoneNumber = getCell(cols, 'phone_number');
+    if (!phoneNumber) continue;
+
+    const rawOwner = getCell(cols, 'ownership_mode').toLowerCase();
+    const ownershipMode = rawOwner === 'consignment' ? 'consignment' : 'owned';
+    const rawInvoice = getCell(cols, 'has_cost_invoice').toLowerCase();
+    const hasCostInvoice = rawInvoice === 'yes' || rawInvoice === 'true' || rawInvoice === '1';
+    const rawCost = Number(getCell(cols, 'cost_thb'));
+    const rawPrice = Number(getCell(cols, 'target_price_thb'));
+    const rawStatus = getCell(cols, 'sale_status').toLowerCase();
+    const saleStatus = ['in_stock', 'reserved', 'sold'].includes(rawStatus) ? rawStatus : 'in_stock';
+
+    results.push({
+      phoneNumber,
+      carrier: getCell(cols, 'carrier') || 'AIS',
+      simIccid: getCell(cols, 'sim_iccid'),
+      ownershipMode,
+      vendorName: getCell(cols, 'vendor_name'),
+      hasCostInvoice,
+      costThb: Number.isFinite(rawCost) && rawCost >= 0 ? rawCost : 0,
+      targetPriceThb: Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0,
+      activationExpiry: getCell(cols, 'activation_expiry'),
+      saleStatus,
+      notes: getCell(cols, 'notes'),
+    });
+  }
+  return results;
+}
 
 export function filterSuppliers({
   tier = 'all',
