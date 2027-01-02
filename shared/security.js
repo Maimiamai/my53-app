@@ -6,6 +6,8 @@ const decoder = new TextDecoder();
 
 export const ADMIN_COOKIE_NAME = 'my53_admin';
 export const ADMIN_SESSION_TTL_SEC = 43200; // 12 hours
+export const PIN_COOKIE_NAME = 'my53_pin';
+export const PIN_SESSION_TTL_SEC = 604800; // 7 days
 export const RETENTION_DAYS = 90;
 export const MAX_BODY_BYTES = 16384;
 
@@ -243,6 +245,74 @@ export async function verifyAdminRequest(request, env) {
   if (!userMatch) return { ok: false, reason: 'user_mismatch' };
 
   return { ok: true, username: payload.sub, jti: typeof payload.jti === 'string' ? payload.jti : null };
+}
+
+export function isPinConfigured(env) {
+  return Boolean(env && typeof env.SITE_PIN === 'string' && env.SITE_PIN.length > 0);
+}
+
+async function getPinKeyBytes(env) {
+  if (!isPinConfigured(env)) return null;
+  const extra = (typeof env.SESSION_SECRET === 'string' && env.SESSION_SECRET.length >= 16) ? env.SESSION_SECRET : '';
+  return deriveKeyBytes(`${env.SITE_PIN}:${extra}`, 'work.miary.uk:my53:site-pin:v1');
+}
+
+export async function createPinCookie(env) {
+  const keyBytes = await getPinKeyBytes(env);
+  if (!keyBytes) return null;
+  const nowSec = Math.floor(Date.now() / 1000);
+  const payload = {
+    scope: 'site',
+    iat: nowSec,
+    exp: nowSec + PIN_SESSION_TTL_SEC,
+    jti: crypto.randomUUID(),
+    v: 1,
+  };
+  const payloadB64 = bytesToBase64Url(encoder.encode(JSON.stringify(payload)));
+  const sigBytes = await hmacSha256Raw(keyBytes, payloadB64);
+  const sigB64 = bytesToBase64Url(sigBytes);
+  const token = `${payloadB64}.${sigB64}`;
+  return `${PIN_COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${PIN_SESSION_TTL_SEC}`;
+}
+
+export function clearPinCookie() {
+  return `${PIN_COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
+}
+
+export async function verifyPinRequest(request, env) {
+  if (!isPinConfigured(env)) return { ok: false, reason: 'not_configured' };
+  const keyBytes = await getPinKeyBytes(env);
+  if (!keyBytes) return { ok: false, reason: 'not_configured' };
+
+  const cookies = parseCookies(request.headers.get('Cookie') || '');
+  const token = cookies[PIN_COOKIE_NAME];
+  if (!token || typeof token !== 'string') return { ok: false, reason: 'missing_cookie' };
+
+  const parts = token.split('.');
+  if (parts.length !== 2) return { ok: false, reason: 'malformed_cookie' };
+
+  const [payloadB64, sigB64] = parts;
+  const expectedSigBytes = await hmacSha256Raw(keyBytes, payloadB64);
+  const expectedSigB64 = bytesToBase64Url(expectedSigBytes);
+  const sigMatch = await timingSafeStringEqual(sigB64, expectedSigB64);
+  if (!sigMatch) return { ok: false, reason: 'bad_signature' };
+
+  const payloadBytes = base64UrlToBytes(payloadB64);
+  if (!payloadBytes) return { ok: false, reason: 'bad_payload' };
+
+  let payload;
+  try {
+    payload = JSON.parse(decoder.decode(payloadBytes));
+  } catch {
+    return { ok: false, reason: 'invalid_json' };
+  }
+
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (!payload || payload.v !== 1 || payload.scope !== 'site' || typeof payload.exp !== 'number' || payload.exp <= nowSec) {
+    return { ok: false, reason: 'expired' };
+  }
+
+  return { ok: true, jti: typeof payload.jti === 'string' ? payload.jti : null };
 }
 
 export function isSameOrigin(request) {

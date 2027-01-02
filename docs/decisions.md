@@ -39,6 +39,10 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `my53-db-temp` | `4d1fc5f7-fa0b-448c-940f-3c92c5e85e7e` | `MY53` (`work.miary.uk`) | Temporary 18-question insider survey + page visits/IP analytics + MY00 section 6 audit logs (90-day retention; Asia Pacific; replaced inactive `miary-auth-preview` `1eeb1010-9241-49d8-a95f-de6a8e396994`) | Export `JSON`/`CSV`/`Markdown` from `admin.html`, then safe to delete/recycle once MY53 survey collection ends |
 
+## 2027-01-02 — Add Server-Side `SITE_PIN` Edge Gate (Exempt `/survey`)
+- **Decision:** Add root Cloudflare Pages Functions middleware (`functions/_middleware.js`) plus `POST /api/pin/unlock` and `POST /api/pin/lock` backed by encrypted secret `SITE_PIN` (7-day HMAC-SHA256 `HttpOnly; Secure; SameSite=Strict` cookie, 5-attempt/15-min brute-force lockout in D1 `login_attempts`). Always exempt `/survey` (`/survey`, `/survey.html`), `/visit.js`, `/admin` (protected by its own Username/Password login), and `/api/*`.
+- **Reason:** Keeps Mia's main research site private behind her own PIN while allowing survey respondents to open `https://work.miary.uk/survey` directly with zero friction. No secrets committed to GitHub.
+
 ## 2027-01-02 — Add All-Page Visit & IP Tracking (`page_visits`)
 - **Decision:** Add a `page_visits` table (`migrations/0002_page_visits.sql`), `POST /api/visit`, and a single shared `visit.js` beacon on all public routes (`/`, `/survey`, `/market`, `/questions`, `/venn`; excluded from `/admin`), surfaced with KPIs, filters, CSV export, and delete controls inside `admin.html`.
 - **Reason:** Captures IP, coarse geo, ISP/ASN, `?ref=`, and passive device/in-app browser info for every public visit — even before a respondent clicks Next in `/survey` — while keeping a 90-day retention policy (`expires_at`), per-IP rate limiting (120 writes/hour), and strict admin-only viewing per `MY00` section 6.
