@@ -1,5 +1,13 @@
 ## Resume here
-<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T12:18:00+07:00","assistant":"Antigravity","summary":"เพิ่มระบบล็อกหน้าหลักด้วย PIN (SITE_PIN) ฝั่งเซิร์ฟเวอร์ โดยยกเว้น https://work.miary.uk/survey ให้เปิดได้ทันทีไม่ต้องใส่รหัส (PR #9 รอตั้งค่า SITE_PIN ใน Cloudflare Secrets แล้ว merge)","next":"Mia enters SITE_PIN in Cloudflare Pages Secrets, then merge PR #9 and verify live PIN gate on / and open access on /survey.","blockers":["Awaiting Mia to save SITE_PIN secret in Cloudflare Pages Dashboard"],"handbook":null} -->
+<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T12:50:00+07:00","assistant":"Antigravity","summary":"ขยายฐานข้อมูลตลาดและกฎหมายบน work.miary.uk/market เป็น 8 โมเดลผู้ขายจริงในไทย (เพิ่มยี่ปั๊ว MBK/ฟอร์จูน, ฝากขายไร้สต็อก, TikTok Live/LINE OA), กฎหมายครบ 15 ฉบับค้นหาได้ และ 10 กฎเหล็ก Safe Seller Shield ระหว่างรอคำตอบ 18 ข้อจาก /survey","next":"Wait for the vending-company insider to finish https://work.miary.uk/survey, export responses from /admin, then build the tailored red-to-green launch readiness checklist.","blockers":[],"handbook":null} -->
+
+### 2027-01-02 12:50 (+07:00) — [Antigravity]
+- **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-reseller-and-15-laws-db` -> PR #10 -> `main`)
+- **Goal:** Expand MY53's market-operations and legal-compliance database while waiting for the 18 `/survey` responses.
+- **Completed work:**
+  - Expanded `docs/market_operations_and_legal_map_th.md` and `market.html` to **8 real Thailand reseller models**, a 2568–2569 price/markup table, **15 searchable weighted Thai statutes/regulations**, and a **10-point Safe Seller Operational Shield**
+  - Updated `README.md` and `docs/decisions.md`
+- **Next concrete action:** Collect insider answers via `https://work.miary.uk/survey`, export from `/admin`, and turn confirmed items into the final live launch checklist.
 
 ### 2027-01-02 12:18 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-site-pin-gate` -> PR #9 -> `main`)

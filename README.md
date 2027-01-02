@@ -17,7 +17,7 @@ Visual Thai-first guide explaining Thailand's mobile SIM card taxonomy, transfer
 | Path | Description |
 | :--- | :--- |
 | `index.html` | Visual SIM Family Tree Guide (v2, transfer-first 100%, STEP 1–4, printable CSS) |
-| `market.html` | Real-world Thai SIM seller channels (Shopee/Lazada, mall shops, lucky-number sites, carriers, vending), 7-law weighted map, and copyable 6-question Lawyer Brief |
+| `market.html` | Real-world Thai SIM reseller database (8 models including MBK/Fortune wholesalers, consignment, TikTok Live/O2O), 15-law searchable weighted map, 10-point Safe Seller Shield, and copyable 6-question Lawyer Brief |
 | `questions.html` | Dedicated 40-question interactive due-diligence hub (6 stakeholder categories, progress bar, search, critical-only filter, localStorage answer notes, copy/print) |
 | `survey.html` | Mobile-first 18-question Story Stepper survey (2x2 large buttons, per-step Cloudflare D1 auto-save, resume & offline retry queue) |
 | `admin.html` | Custom Username/Password protected admin report portal (responses, step-by-step save logs, edge/device metadata, Markdown/CSV/JSON export, 90-day purge, MY00 §6 audit logs) |

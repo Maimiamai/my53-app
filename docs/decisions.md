@@ -39,6 +39,10 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `my53-db-temp` | `4d1fc5f7-fa0b-448c-940f-3c92c5e85e7e` | `MY53` (`work.miary.uk`) | Temporary 18-question insider survey + page visits/IP analytics + MY00 section 6 audit logs (90-day retention; Asia Pacific; replaced inactive `miary-auth-preview` `1eeb1010-9241-49d8-a95f-de6a8e396994`) | Export `JSON`/`CSV`/`Markdown` from `admin.html`, then safe to delete/recycle once MY53 survey collection ends |
 
+## 2027-01-02 — Expand `MY53` Market & Legal Database (8 Reseller Models, 15 Laws, 10-Point Shield)
+- **Decision:** Expand `market.html` and `docs/market_operations_and_legal_map_th.md` from 5 → **8 Thailand reseller models** (adding MBK/Fortune wholesalers, zero-stock consignment/dropship, and TikTok Live/O2O + LINE OA) and from 7 → **15 weighted Thai statutes/regulations** (adding Consumer Protection exaggerated claims M.22/47, COD Dee-Delivery, e-Payment tax reporting, AMLO/AOC 1441 mule-account freeze protection, Computer Crime Act M.14(1), Civil Code right-of-use, NBTC auction/MNP rules, and Trademark Act), plus a searchable law filter and **10-point Safe Seller Operational Shield**.
+- **Reason:** Ensures Mia builds an exhaustive compliance reference database while waiting for the 18 `/survey` responses from the vending-company insider.
+
 ## 2027-01-02 — Add Server-Side `SITE_PIN` Edge Gate (Exempt `/survey`)
 - **Decision:** Add root Cloudflare Pages Functions middleware (`functions/_middleware.js`) plus `POST /api/pin/unlock` and `POST /api/pin/lock` backed by encrypted secret `SITE_PIN` (7-day HMAC-SHA256 `HttpOnly; Secure; SameSite=Strict` cookie, 5-attempt/15-min brute-force lockout in D1 `login_attempts`). Always exempt `/survey` (`/survey`, `/survey.html`), `/visit.js`, `/admin` (protected by its own Username/Password login), and `/api/*`.
 - **Reason:** Keeps Mia's main research site private behind her own PIN while allowing survey respondents to open `https://work.miary.uk/survey` directly with zero friction. No secrets committed to GitHub.
