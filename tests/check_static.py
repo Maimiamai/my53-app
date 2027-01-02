@@ -32,6 +32,7 @@ NEW_STRICT_FILES = [
     "shared/numerology.js",
     "shared/marketing_compliance.js",
     "shared/legal_templates.js",
+    "nav_ui.js",
     "tests/run_unit_tests.mjs",
     "tests/check_static.py",
     "tests/smoke_browser.py",
@@ -210,6 +211,8 @@ def check_js_and_html_syntax_and_dom():
     js_files = []
     if (ROOT / "visit.js").exists():
         js_files.append((ROOT / "visit.js", False))
+    if (ROOT / "nav_ui.js").exists():
+        js_files.append((ROOT / "nav_ui.js", False))
     for folder in ("shared", "functions"):
         p = ROOT / folder
         if p.exists():
@@ -262,6 +265,7 @@ def check_balanced_on_new_js():
         "shared/legal_templates.js",
         "tests/run_unit_tests.mjs",
         "visit.js",
+        "nav_ui.js",
     ]
     for rel in targets:
         p = ROOT / rel

@@ -27,7 +27,7 @@ Visual Thai-first guide explaining Thailand's mobile SIM card taxonomy, transfer
 | `venn.html` | Interactive 3-Circle Venn Feasibility Map + Profit/Hidden-Cost Simulator + Corporate Rep Checklist |
 | `sim_types_guide_th.pdf` | Pre-rendered 3-page A4 Portrait print-ready PDF (`339 KB`) |
 | `migrations/0001_init.sql`, `migrations/0002_page_visits.sql` | Cloudflare D1 (SQLite) schema for `survey_sessions`, `survey_answers`, `survey_step_events`, `login_attempts`, `audit_logs`, and `page_visits` |
-| `visit.js` | Shared lightweight passive visit beacon loaded by public pages (`/`, `/survey`, `/market`, `/suppliers`, `/numerology`, `/templates`, `/questions`, `/venn`; excluded from `/admin`) |
+| `visit.js`, `nav_ui.js` | Shared lightweight scripts: passive visit beacon on public pages (excluded from `/admin`), and mobile hamburger drawer + fixed Scroll-to-Top button on the 7 main pages (excluded from `/survey` and `/admin`) |
 | `shared/security.js`, `shared/survey_data.js` | Shared Web Crypto auth/validation helpers and core 18-question schema outside `/functions` |
 | `shared/suppliers_data.js` | Track 1 pure-JS ES module: supplier tiers, 11 structured vendor records, Individual vs Juristic comparison data, 9-item checklist, `VENDOR_INQUIRY_SCRIPT`, activation-expiry classifier, RFC-4180 CSV builder/parser, filtering, and MOQ/cost estimator |
 | `shared/numerology.js` | Track 2 pure-JS ES module: 8-cycle Thaksa rules, 10-digit/7-digit sums & recursive roots, `00–99` 2-digit pair catalog, 6 `CAREER_PRESETS`, birth-date/day-night mapping, scorer, `buildLineCustomerSummary`, and batch screener |
