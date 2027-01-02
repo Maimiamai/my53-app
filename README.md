@@ -42,6 +42,7 @@ This project is deployed on Cloudflare Pages (`my53-app` → `https://work.miary
 - **Required Encrypted Secrets (Pages → Settings → Variables and Secrets):**
   - `ADMIN_USERNAME`
   - `ADMIN_PASSWORD`
+  - `SITE_PIN` (protects `/`, `/market`, `/questions`, `/venn`, PDF, and repo static files at the edge; `/survey` remains public without a PIN)
 - **Optional Secrets / Env Vars:** `SESSION_SECRET`, `SURVEY_TOKEN_SECRET`, `IP_HASH_SALT`, `INVITE_CODE`
 - **GitHub Pages:** Static preview only (`functions/` APIs do not run on GitHub Pages).
 

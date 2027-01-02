@@ -1,5 +1,14 @@
 ## Resume here
-<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T01:12:00+07:00","assistant":"Antigravity","summary":"เพิ่มระบบนับผู้เข้าชมและเก็บ IP Address ทุกหน้าสาธารณะ (/, /survey, /market, /questions, /venn) ลงตาราง page_visits ใน my53-db-temp พร้อมแผงสถิติ ตาราง IP ฟิลเตอร์ และส่งออก CSV ในหน้า /admin","next":"Refresh https://work.miary.uk/admin to inspect live page visits, unique IPs, and submitted survey answers.","blockers":[],"handbook":null} -->
+<!-- MY00:STATUS {"schemaVersion":1,"project":"MY53","updatedAt":"2027-01-02T12:18:00+07:00","assistant":"Antigravity","summary":"เพิ่มระบบล็อกหน้าหลักด้วย PIN (SITE_PIN) ฝั่งเซิร์ฟเวอร์ โดยยกเว้น https://work.miary.uk/survey ให้เปิดได้ทันทีไม่ต้องใส่รหัส (PR #9 รอตั้งค่า SITE_PIN ใน Cloudflare Secrets แล้ว merge)","next":"Mia enters SITE_PIN in Cloudflare Pages Secrets, then merge PR #9 and verify live PIN gate on / and open access on /survey.","blockers":["Awaiting Mia to save SITE_PIN secret in Cloudflare Pages Dashboard"],"handbook":null} -->
+
+### 2027-01-02 12:18 (+07:00) — [Antigravity]
+- **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-site-pin-gate` -> PR #9 -> `main`)
+- **Goal:** Require a server-side PIN (`SITE_PIN`) to access main pages (`/`, `/market`, `/questions`, `/venn`, PDF, etc.) while keeping `https://work.miary.uk/survey` completely open without a PIN.
+- **Completed work:**
+  - Added `PIN_COOKIE_NAME`, `PIN_SESSION_TTL_SEC`, `isPinConfigured`, `createPinCookie`, `clearPinCookie`, and `verifyPinRequest` in `shared/security.js`
+  - Added root `functions/_middleware.js` serving a calm Thai PIN entry screen (`401`, `Cache-Control: no-store`, `X-Robots-Tag: noindex, nofollow`) on all non-exempt routes, exempting `/survey*`, `/visit.js`, `/admin*`, `/api/*`, `/favicon.ico`, and `/robots.txt`
+  - Added `functions/api/pin/unlock.js` (constant-time SHA-256 `timingSafeEqual`, 5-failure/15-min lockout in `login_attempts` under `pin:<ip_hash>`, audit log) and `functions/api/pin/lock.js`
+- **Next concrete action:** Mia enters `SITE_PIN` in Cloudflare Pages `my53-app` -> Settings -> Variables and secrets, then merge PR #9 and verify live behavior.
 
 ### 2027-01-02 01:12 (+07:00) — [Antigravity]
 - **Repo / Branch:** `Maimiamai/my53-app` (`antigravity/my53-page-visits-tracking` -> PR #8 -> `main`)
